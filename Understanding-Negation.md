@@ -49,17 +49,23 @@ Justification:
 
 # Team A
 
-## Summarizer (by the Thursday before)
+## Summarizer
+(by the Thursday before)
 
-## Presenter (by Tuesday before class)
+## Presenter
+(by Tuesday before class)
 
-## Discussion Lead (by Tuesday before class)
+## Discussion Lead
+(by Tuesday before class)
 
 
 # Team B
 
-## Summarizer (by Tuesday)
+## Summarizer
+(by Tuesday)
 
-## Scribe (by Wednesday)
+## Scribe
+(by Wednesday)
 
-## Discussion Lead (by Thursday before class)
+## Discussion Lead
+(by Thursday before class)
