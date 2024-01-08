@@ -5,47 +5,50 @@ See [[schedule|Paper-Discussion-‐-Schedule]] and [[roles|Paper-Discussion-‐-
 ## Background
 These are papers and other resources that will help understand and frame the research topic. 
 
-1. A paper.
+1. Roser Morante and Walter Daelemans. 2012. [ConanDoyle-neg: Annotation of negation cues and their scope in Conan Doyle stories](http://www.lrec-conf.org/proceedings/lrec2012/pdf/221_Paper.pdf). In Proceedings of the Eighth International Conference on Language Resources and Evaluation (LREC'12), pages 1563–1568, Istanbul, Turkey. European Language Resources Association (ELRA).A paper.
 
-   One-sentence summary: Blah.
+   Short summary: This paper introduces ConanDoyle-neg, a corpus of English stories by Conan Doyle with negation annotations (negation cues, scope, and negated event or property). The authors detail the annotation guidelines and annotation process. They also provide many examples.
 
-2. Another paper.
+2. Eduardo Blanco and Dan Moldovan. 2011. [Semantic Representation of Negation Using Focus Detection](https://aclanthology.org/P11-1059). In Proceedings of the 49th Annual Meeting of the Association for Computational Linguistics: Human Language Technologies, pages 581–589, Portland, Oregon, USA. Association for Computational Linguistics.
 
-   One-sentence summary: Blah.
+   Short summary: This paper introduces the task of focus detection to represent negation. The authors only work with verbal negations from PropBank and only consider as candidate foci a semantic role of a verb. The modeling is simple classification with decision trees.
 
-3. Another paper.
+3. Md Mosharaf Hossain, Luke Holman, Anusha Kakileti, Tiffany Kao, Nathan Brito, Aaron Mathews, and Eduardo Blanco. 2022. [A Question-Answer Driven Approach to Reveal Affirmative Interpretations from Verbal Negations](https://aclanthology.org/2022.findings-naacl.37). In Findings of the Association for Computational Linguistics: NAACL 2022, pages 490–503, Seattle, United States. Association for Computational Linguistics.A paper.
 
-   One-sentence summary: Blah.
+   Short summary: This paper builds upon focus detection and rewrites the focus of negation with a plausible alternative that fits the affirmative counterpart. The annotation effort (AFIN) relies on annotators writing and answering questions. The experiments fine-tune transformers for detecting the focus (classification) and generating affirmative interpretations.
+
+4. Thinh Hung Truong, Timothy Baldwin, Karin Verspoor, and Trevor Cohn. 2023. [Language models are not naysayers: an analysis of language models on negation benchmarks](https://aclanthology.org/2023.starsem-1.10). In Proceedings of the 12th Joint Conference on Lexical and Computational Semantics (*SEM 2023), pages 101–114, Toronto, Canada. Association for Computational Linguistics.
+
+   Short Summary: This paper analyzes the ability of modern pre-trained LLMs to deal with negation. The conclusion is that they do not.
+
+5. Salud María Jiménez-Zafra, Roser Morante, María Teresa Martín-Valdivia, and L. Alfonso Ureña-López. 2020. [Corpora Annotated with Negation: An Overview](https://aclanthology.org/2020.cl-1.5). Computational Linguistics, 46(1):1–52.
+
+   Short Summary: This is paper is a detailed survey of all corpora available with negation annotations. They include many languages and many tasks related to negation.
 
 
 ## Interesting papers to be discussed
-These are the main papers to be discussed. Teams will choose papers from this list, but they may suggest additional papers to the instructor to be added.
+These are the main papers to be discussed. Teams will choose papers from this list. Teams may also suggest additional papers to the instructor to be added.
 
 
-1. A paper.
+1. Md Mosharaf Hossain and Eduardo Blanco. 2022. [Leveraging Affirmative Interpretations from Negation Improves Natural Language Understanding](https://aclanthology.org/2022.emnlp-main.393). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 5833–5847, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
-   One-sentence summary: Blah.
+2. Abhilasha Ravichander, Matt Gardner, and Ana Marasovic. 2022. [CONDAQA: A Contrastive Reading Comprehension Dataset for Reasoning about Negation](https://aclanthology.org/2022.emnlp-main.598). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 8729–8755, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
-2. Another paper.
-
-   One-sentence summary: Blah.
-
-3. Another paper.
-
-   One-sentence summary: Blah.
+3. Rituraj Singh, Rahul Kumar, and Vivek Sridhar. 2023. [NLMs: Augmenting Negation in Language Models](https://aclanthology.org/2023.findings-emnlp.873). In Findings of the Association for Computational Linguistics: EMNLP 2023, pages 13104–13116, Singapore. Association for Computational Linguistics.
 
 # Paper Choices
 ## Team A choice:
 
-> This is a paper
+> Md Mosharaf Hossain and Eduardo Blanco. 2022. [Leveraging Affirmative Interpretations from Negation Improves Natural Language Understanding](https://aclanthology.org/2022.emnlp-main.393). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 5833–5847, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
-Justification:
+Justification: The paper skips formalisms and instead takes an empirical approach. The approach does not require manual annotations (although it uses parallel corpora already available). The experiments demonstrate better results in a handful of natural language understanding tasks (extrinsic evaluation).
 
 ## Team B choice:
 
-> This is another paper
+> Abhilasha Ravichander, Matt Gardner, and Ana Marasovic. 2022. [CONDAQA: A Contrastive Reading Comprehension Dataset for Reasoning about Negation](https://aclanthology.org/2022.emnlp-main.598). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 8729–8755, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
-Justification:
+Justification: The paper presents a very cool question-answering dataset that requires reasoning with negation. The creation process is clear, and there is plenty of room of improvement for more robust models (and smaller models too).
+
 
 # Team A
 
@@ -69,3 +72,5 @@ Justification:
 
 ## Discussion Lead
 (by Thursday before class)
+
+
