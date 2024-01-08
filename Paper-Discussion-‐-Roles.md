@@ -9,7 +9,7 @@ The descriptions of teams, roles, and duties are as follows:
 
 * Team B. After selecting another paper for the topic:
   * Summarizer: Publishes a written summary of the second paper by Tuesday.
-  * Scribe: Publishes the minutes of the discussion from Tuesday by Wednesday.
+  * Scribe: Publishes the minutes of the discussion from Tuesday by Wednesday and of the discussion from Thursday by Friday.
   * Discussion Lead: Leads the topic discussion (briefly presents the second paper, compares both papers, briefly introduces an additional paper on the topic, shares additional ideas from related topics, etc.).
 
 While the two teams assigned to a topic are primarily responsible for the topic, all students will:
