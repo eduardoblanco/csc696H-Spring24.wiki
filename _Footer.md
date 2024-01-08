@@ -1,1 +1,1 @@
-[[Home]]
+[[CSC 696H‐002 - Spring 2024|Home]]
