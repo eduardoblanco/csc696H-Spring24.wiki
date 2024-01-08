@@ -45,7 +45,7 @@ Justification:
 
 > This is another paper
 
-JustificationÑ
+Justification:
 
 # Team A
 
