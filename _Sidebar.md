@@ -1,6 +1,8 @@
+---
 [[Home]]
+---
 
-#### First Half - Paper Discussion
+### First Half - Paper Discussion
   - [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]
   - [[Schedule|Paper-Discussion-‐-Schedule]]
   - Topics
@@ -11,7 +13,8 @@
     - [[Ground Truth, Ground Truths, and Evaluation]]
     - [[Language and Other Modalities]]
     - [[TBD]]
+---
     
-#### Second Half - Research Projects
+### Second Half - Research Projects
   - [[Teams and Role Assignments|Projects-‐-Teams]]
   - [[Schedule|Projects-‐-Schedule]]
