@@ -1,10 +1,12 @@
 # Teams and Roles
 
 The descriptions of teams, roles, and duties are as follows:
+
 * Team A. After selecting one paper for the topic:
   * Summarizer: Publishes a written summary of the paper by the Thursday before.
   * Presenter: Delivers a presentation of the paper (45 minutes) on Tuesday.
   * Discussion Lead: Comes prepared with a list of discussion points, questions, and potential improvements; leads the discussion after the presentation on Tuesday.
+
 * Team B. After selecting another paper for the topic:
   * Summarizer: Publishes a written summary of the second paper by Tuesday.
   * Scribe: Publishes the minutes of the discussion from Tuesday by Wednesday.
