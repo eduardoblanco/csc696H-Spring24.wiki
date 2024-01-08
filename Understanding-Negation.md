@@ -52,6 +52,9 @@ Justification: The paper presents a very cool question-answering dataset that re
 
 # Team A
 
+> Md Mosharaf Hossain and Eduardo Blanco. 2022. [Leveraging Affirmative Interpretations from Negation Improves Natural Language Understanding](https://aclanthology.org/2022.emnlp-main.393). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 5833–5847, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
+
+
 ## Summarizer
 (by the Thursday before)
 
@@ -63,6 +66,9 @@ Justification: The paper presents a very cool question-answering dataset that re
 
 
 # Team B
+
+> Abhilasha Ravichander, Matt Gardner, and Ana Marasovic. 2022. [CONDAQA: A Contrastive Reading Comprehension Dataset for Reasoning about Negation](https://aclanthology.org/2022.emnlp-main.598). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 8729–8755, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
+
 
 ## Summarizer
 (by Tuesday)
