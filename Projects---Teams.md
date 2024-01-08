@@ -1,4 +1,4 @@
-| Team | Students | Topic |
+| Project | Students | Topic |
 | --- | --- | --- |
 | 1 |  | 
 | 2 |  | 
