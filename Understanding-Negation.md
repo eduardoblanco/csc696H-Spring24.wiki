@@ -2,9 +2,19 @@ See [[schedule|Paper-Discussion-‐-Schedule]] and [[roles|Paper-Discussion-‐-
 
 # Papers
 
-1. This is a paper
-2. This is another paper
-3. This is another paper
+## Background
+These are papers and other resources that will help understand and frame the research topic. 
+
+1.
+1.
+1.
+
+## Interesting papers about the topic
+These are the main papers to be discussed. Teams will choose papers from this list, but they may suggest additional papers to the instructor to be added.
+
+1. 
+1. 
+1. 
 
 # Paper Choices
 ## Team A choice:
