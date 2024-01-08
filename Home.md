@@ -3,6 +3,7 @@
 ## Logistics
 * See syllabus and other official stuff in [d2l](https://d2l.arizona.edu/) (announcements, grades, etc.).
 * Read about how to edit this wiki [here](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github).
+* Navigate the wiki using the sidebar to the right.
 
 ## Organization
 
