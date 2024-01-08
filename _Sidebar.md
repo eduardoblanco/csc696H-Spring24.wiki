@@ -1,2 +1,7 @@
-[[Home]]
-[[Paper-Discussion-‐-Schedule]]
+- [[Home]]
+  - Paper Discussion
+    - [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]
+    - [[Schedule|Paper-Discussion-‐-Schedule]]
+  - Research Projects
+    - [[Teams|Projects---Teams]]
+    - [[Schedule|Projects---Schedule]]
