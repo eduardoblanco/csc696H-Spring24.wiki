@@ -5,16 +5,34 @@ See [[schedule|Paper-Discussion-‐-Schedule]] and [[roles|Paper-Discussion-‐-
 ## Background
 These are papers and other resources that will help understand and frame the research topic. 
 
-1.
-1.
-1.
+1. A paper.
+
+   One-sentence summary: Blah.
+
+2. Another paper.
+
+   One-sentence summary: Blah.
+
+3. Another paper.
+
+   One-sentence summary: Blah.
+
 
 ## Interesting papers about the topic
 These are the main papers to be discussed. Teams will choose papers from this list, but they may suggest additional papers to the instructor to be added.
 
-1. 
-1. 
-1. 
+
+1. A paper.
+
+   One-sentence summary: Blah.
+
+2. Another paper.
+
+   One-sentence summary: Blah.
+
+3. Another paper.
+
+   One-sentence summary: Blah.
 
 # Paper Choices
 ## Team A choice:
@@ -27,7 +45,7 @@ Justification:
 
 > This is another paper
 
-Justification
+JustificationÑ
 
 # Team A
 
