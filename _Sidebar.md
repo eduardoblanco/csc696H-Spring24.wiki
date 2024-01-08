@@ -1,7 +1,7 @@
 - [[Home]]
-  - Paper Discussion
+  - First Half - Paper Discussion
     - [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]
     - [[Schedule|Paper-Discussion-‐-Schedule]]
-  - Research Projects
+  - Second Half - Research Projects
     - [[Teams|Projects---Teams]]
     - [[Schedule|Projects---Schedule]]
