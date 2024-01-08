@@ -56,13 +56,13 @@ Justification: The paper presents a very cool question-answering dataset that re
 
 
 ## Summarizer
-(by the Thursday before)
+(Eduardo Blanco, by the Thursday before)
 
 ## Presenter
-(by Tuesday before class)
+(Eduardo Blanco, by Tuesday before class)
 
 ## Discussion Lead
-(by Tuesday before class)
+(Eduardo Blanco, by Tuesday before class)
 
 
 # Team B
@@ -71,15 +71,16 @@ Justification: The paper presents a very cool question-answering dataset that re
 
 
 ## Summarizer
-(by Tuesday)
+(Eduardo Blanco, by Tuesday)
 
 ## Scribe
-(by Wednesday)
+(Eduardo Blanco, by Wednesday)
 
 ## Discussion Lead
-(by Thursday before class)
+(Eduardo Blanco, by Thursday before class)
 
-Additional papers on the topic:
+
+### Additional papers on the topic:
 
 1. Rituraj Singh, Rahul Kumar, and Vivek Sridhar. 2023. [NLMs: Augmenting Negation in Language Models](https://aclanthology.org/2023.findings-emnlp.873). In Findings of the Association for Computational Linguistics: EMNLP 2023, pages 13104–13116, Singapore. Association for Computational Linguistics.
 
