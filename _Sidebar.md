@@ -7,7 +7,6 @@
   - [[Schedule|Paper-Discussion-‐-Schedule]]
   - Topics
     - [[Understanding Negation]]
-      - [[Background|Understanding-Negation#background]]
     - [[Commonsense Knowledge]]
     - [[Answering Tricky Questions]]
     - [[Natural Language Inference]]
