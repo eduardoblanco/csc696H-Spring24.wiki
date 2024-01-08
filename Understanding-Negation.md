@@ -37,13 +37,13 @@ These are the main papers to be discussed. Teams will choose two papers from thi
 1. Rituraj Singh, Rahul Kumar, and Vivek Sridhar. 2023. [NLMs: Augmenting Negation in Language Models](https://aclanthology.org/2023.findings-emnlp.873). In Findings of the Association for Computational Linguistics: EMNLP 2023, pages 13104–13116, Singapore. Association for Computational Linguistics.
 
 # Paper Choices
-## Team A choice:
+## Team A choice
 
 > Md Mosharaf Hossain and Eduardo Blanco. 2022. [Leveraging Affirmative Interpretations from Negation Improves Natural Language Understanding](https://aclanthology.org/2022.emnlp-main.393). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 5833–5847, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
 Justification: The paper skips formalisms and instead takes an empirical approach. The approach does not require manual annotations (although it uses parallel corpora already available). The experiments demonstrate better results in a handful of natural language understanding tasks (extrinsic evaluation).
 
-## Team B choice:
+## Team B choice
 
 > Abhilasha Ravichander, Matt Gardner, and Ana Marasovic. 2022. [CONDAQA: A Contrastive Reading Comprehension Dataset for Reasoning about Negation](https://aclanthology.org/2022.emnlp-main.598). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 8729–8755, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
