@@ -1,6 +1,6 @@
 See [[schedule|Paper-Discussion-‐-Schedule]] and [[roles|Paper-Discussion-‐-Roles]].
 
-# Papers
+# Reading List
 
 ## Background
 These are papers and other resources that will help understand and frame the research topic. 
@@ -18,7 +18,7 @@ These are papers and other resources that will help understand and frame the res
    One-sentence summary: Blah.
 
 
-## Interesting papers about the topic
+## Interesting papers to be discussed
 These are the main papers to be discussed. Teams will choose papers from this list, but they may suggest additional papers to the instructor to be added.
 
 
