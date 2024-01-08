@@ -159,9 +159,18 @@ Here are some question I plan to discuss:
 ## Scribe
 (Eduardo Blanco, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
+### Minutes from Tuesday, 01/16/2024
+1. Eduardo Blanco presented the paper chosen by Team A.
+1. 
+
+### Minutes from Thursday, 01/18.2024
+1. Eduardo Blanco presented the paper chosen by Team A.
+1. 
 
 ## Discussion Lead
 (Eduardo Blanco, by Thursday before class)
+
+Here are the slides.
 
 
 ### Additional papers on the topic
