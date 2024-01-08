@@ -18,6 +18,7 @@ While the two teams assigned to a topic are primarily responsible for the topic,
 
 ## Assignments
 
+Each team consists of three students:
 * Team 1: Student 1, Student 2, and Student 3
 * Team 2: Student 4, Student 5, and Student 6
 * Team 3: Student 7, Student 8, and Student 9
