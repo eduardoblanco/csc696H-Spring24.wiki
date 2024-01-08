@@ -2,7 +2,15 @@
   - First Half - Paper Discussion
     - [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]
     - [[Schedule|Paper-Discussion-‐-Schedule]]
-    - [[Topics|Paper-Discusion---Topics]]
+    - Topics
+      - [[Understanding Negation]]
+      - [[Commonsense Knowledge]]
+      - [[Answering Tricky Questions]]
+      - [[Natural Language Inference]]
+      - [[Ground Truth, Ground Truths, and Evaluation]]
+      - [[Language and Other Modalities]]
+      - [[TBD]]
+    
   - Second Half - Research Projects
     - [[Teams|Projects---Teams]]
     - [[Schedule|Projects---Schedule]]
