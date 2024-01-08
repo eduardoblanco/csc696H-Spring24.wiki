@@ -1,6 +1,6 @@
 # Teams and Roles
 
-The description of teams, roles, and duties are as follows:
+The descriptions of teams, roles, and duties are as follows:
 * Team A. After selecting one paper for the topic:
   * Summarizer: Publishes a written summary of the paper by the Thursday before.
   * Presenter: Delivers a presentation of the paper (45 minutes) on Tuesday.
