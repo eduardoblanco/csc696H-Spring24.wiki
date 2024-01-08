@@ -1,3 +1,5 @@
+# Teams and Roles
+
 The description of teams, roles, and duties are as follows:
 * Team A. After selecting one paper for the topic:
   * Summarizer: Publishes a written summary of the paper by the Thursday before.
@@ -12,3 +14,11 @@ While the two teams assigned to a topic are primarily responsible for the topic,
 * Read both papers;
 * Come prepared to participate in the discussion with questions, including among others (a) muddy points that are not clear and (b) potential improvements; and
 * Actively participate in the discussion.
+
+
+## Assignments
+
+* Team 1: Student 1, Student 2, and Student 3
+* Team 2: Student 4, Student 5, and Student 6
+* Team 3: Student 7, Student 8, and Student 9
+* Team 4: Student 10, Student 11, and Student 12
