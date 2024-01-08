@@ -4,6 +4,8 @@
 * See syllabus and other official stuff in [d2l](https://d2l.arizona.edu/) (announcements, grades, etc.).
 * Read about how to edit this wiki [here](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github).
 
+## Organization
+
 ### First Half: Paper Discussions
 
 In the first half of the class (Weeks 1-7, each week consists of a Tuesday and Thursday session), we will cover one research topic per week. Students will be assigned to teams and a rotating role within the team. Each week two teams will be responsible for the topic, but the entire class will do the readings and participate in the discussions.
