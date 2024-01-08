@@ -22,3 +22,5 @@ While the two teams assigned to a topic are primarily responsible for the topic,
 * Team 2: Student 4, Student 5, and Student 6
 * Team 3: Student 7, Student 8, and Student 9
 * Team 4: Student 10, Student 11, and Student 12
+
+Students shall not skip their duties when they are assigned a role. Students may skip their duties without penalty once (and only once) when they are not assigned a role if (and only if) they inform the instructor before the class (Tuesday or Thursday by 1:30pm). In other words, students need not be prepared for discussing one (and only one) topic if a role is not assigned to them and they inform the instructor before the discussion is scheduled to take place.
