@@ -12,3 +12,5 @@
       - [[TBD]]
     
   - Second Half - Research Projects
+    - [[Teams and Role Assignments|Projects-‐-Teams]]
+    - [[Schedule|Projects-‐-Schedule]]
