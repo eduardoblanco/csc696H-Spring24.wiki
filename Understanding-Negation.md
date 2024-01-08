@@ -1,3 +1,5 @@
+See [[schedule|Paper-Discussion-‐-Schedule]] and [[roles|Paper-Discussion-‐-Roles]].
+
 # Papers
 
 1. This is a paper
