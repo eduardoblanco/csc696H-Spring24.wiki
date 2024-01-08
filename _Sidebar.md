@@ -14,11 +14,6 @@
     - [[Language and Other Modalities]]
     - [[TBD]]
 ---
-
-
-  ### Heading
-</details>
----
     
 ### Second Half - Research Projects
   - [[Teams and Role Assignments|Projects-‐-Teams]]
