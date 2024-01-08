@@ -164,7 +164,7 @@ Here are some question I plan to discuss:
 (Eduardo Blanco, by Thursday before class)
 
 
-### Additional papers on the topic:
+### Additional papers on the topic
 
 1. Rituraj Singh, Rahul Kumar, and Vivek Sridhar. 2023. [NLMs: Augmenting Negation in Language Models](https://aclanthology.org/2023.findings-emnlp.873). In Findings of the Association for Computational Linguistics: EMNLP 2023, pages 13104–13116, Singapore. Association for Computational Linguistics.
 
