@@ -3,7 +3,7 @@ See [[schedule|Paper-Discussion-‐-Schedule]] and [[roles|Paper-Discussion-‐-
 # Reading List
 
 ## Background
-These are papers and other resources that will help understand and frame the research topic. 
+These are papers and other resources that will help understand and frame the research topic. This readings are optional but provide context to understand the "interesting papers" listed below. 
 
 1. Roser Morante and Walter Daelemans. 2012. [ConanDoyle-neg: Annotation of negation cues and their scope in Conan Doyle stories](http://www.lrec-conf.org/proceedings/lrec2012/pdf/221_Paper.pdf). In Proceedings of the Eighth International Conference on Language Resources and Evaluation (LREC'12), pages 1563–1568, Istanbul, Turkey. European Language Resources Association (ELRA).A paper.
 
@@ -27,7 +27,7 @@ These are papers and other resources that will help understand and frame the res
 
 
 ## Interesting papers to be discussed
-These are the main papers to be discussed. Teams will choose papers from this list. Teams may also suggest additional papers to the instructor to be added.
+These are the main papers to be discussed. Teams will choose two papers from this list. Teams may also suggest additional papers to the instructor to be added.
 
 
 1. Md Mosharaf Hossain and Eduardo Blanco. 2022. [Leveraging Affirmative Interpretations from Negation Improves Natural Language Understanding](https://aclanthology.org/2022.emnlp-main.393). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 5833–5847, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
