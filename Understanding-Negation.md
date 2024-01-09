@@ -155,6 +155,103 @@ Here are some question I plan to discuss:
 ## Summarizer
 (Eduardo Blanco, by Tuesday)
 
+This paper present a new question-answering benchmark that requires reasoning with negation. Rather that attempting to come up with a formal representation of negation, the authors use a task (answering questions) where the passage (i.e., the text to get answer from) includes negation.
+
+1. Introduction
+  * Negation is fundamental to human communication.
+  * Several previous work have pointed out that state-of-the-art models consistently underperform when negation is present (see examples in [[Background|Understanding-Negation#background]].
+  * First large-scale reading comprehension dataset
+     Q: Reading comprehension == Question answering?
+     Q: What is the threshold for large-scale?
+  * Figure 1 summarizes the creation process. Three modification: paraphrase the negated statement, modify the scope of the negation, undo the negation. Crowdworking; they answer the same question given the three version of the passage.
+  * Size: 14,182 questions, 200 unique negation cues.
+     * Q: What is a contrastive dataset? Do questions have negation or only the passages?
+  * Experiments with several known / existing models on the benchmarks. There is plenty of room for improvement (== humans do much better).
+
+2. CondaQA Data Collection
+  * Desiderata:
+    1. Many negations (contrast with some work in [[Background|Understanding-Negation#background]], where they only deal with verbs.
+    2. Questions should "require" dealing with the negation. Counterexample: "P: A doorless shower with brown tile. Q: What color is the tile? A: brown." (There is a negation, but it is irrelevant to answer the question).
+    3. Contrastive groups: closely related passages but with different answers to the same question.
+
+       Q: How do you check for "close relatedness"?
+    4. "Questions should probe the extent to which models are sensitive to how the negation is expressed."
+
+       Q: I don't get the difference with (3): "The dataset should feature contrastive groups: passages that are closely-related, but that may admit different answers to questions, in order to reduce models’ reliance on potential spurious cues in the data and to enable more robust evaluation"
+
+       Can you have one without the other?
+
+  * Overview: get passages from Wikipedia, crowdworkers choose one out of ten passages, crowdworkers make three edits, crowdworkers ask questions, crowdworkers answer questions using the original passage and the three edited passages.
+
+    1. Passage Selection. Passages from Wikipedia containing negation (one or more words (e.g., "in the absence of"). The negation cues come from previous works. It is a strength that they include many part-of-speech tags.
+       Q: A list? Figure 3 in the appendices provides some details but it is unclear where the list comes from.
+
+    1. Crowdworker recruitment. I hadn't heard of Crowdaq before. There is a nice description but no justification. The decision are sound though.
+       Q: Why a small pool?
+
+    1. Contrastive Dataset Construction. They use Amazon Mechanical Turk. This is (perhaps?) the most important part of the construction process. High-level steps:
+
+       * Crowdworkers choose one out of ten passages shown to them. It is unclear what the benefits are and the criteria they use to make choices??
+
+       * Crowdworkers make three edits:
+          * paraphrase (rewrite without changing the meaning),
+          * scope (rewrite so that the scope is different; changes meaning), and
+          * affirmative (get rid of the negation and "fix" whatever else is needed (e.g., didn't go -> went).
+
+          Q: Why these three? Where is the proof that these (and other steps) satisfies the desiderata?
+
+       * Crowdworkers asks three questions about the "implications of the negated statement in the original Wikipedia". They pay more to "creative workers". What is a such a worker, and how do they know?
+
+          Q: What is a "implication of the negated statement"?
+
+          Q: They pay more to "creative workers". What is a such a worker, and how do they know?
+       
+       * Crowdworkers answer questions. Answers are: Yes/No/don't know (a label) OR a span from the question OR a span from the answer.
+
+       * It took 7 months of work (employing 36 crowdworkers!). That is a lot of work.
+    
+    1. Data Cleaning and Validation
+       * They have 5 crowdworkers verify answers. Goal: "construct a high quality evaluation with fewer ambiguous examples." It looks like targeting the ambiguous (harder??) examples would be interesting too.
+       * They kept in CondaQA only the examples that are verified by four out of the five crowdworkers.
+
+          Q: Verification vs. Validating vs. Reannotating. Q: Is it fair to give the verifier the (previously annotated) answer and ask whether it is correct? It is unclear whether they do this or ask for the answer without showing the previously annotated answer.
+
+3. CondaQA Data Analysis
+  * A new dataset deserves a good analysis. Otherwise the reader just doesn't know how "cool" it is. They make several points:
+    1. Basic statistics (Table 1): number of passages and questions, length, and so on.
+    1. A lot of negation cues (two hierarchies: kind (single_world, affixal, multiword) and the token type). Figure 2 is very cool and uses (relatively) little space to make their point.
+    1. Many inference strategies are required to answer the question (Table 2 and 12). This is crucial to justify that the problem is hard.
+    1. Many editing strategies. But I miss the frequency.
+
+       Q: I don't understand why the affirmative edit does not change the answer. But that could actually be good to avoid spurious artifacts.
+          > "We find that the affirmative edits change the answers of 77.7% of questions
+from the original Wikipedia passage
+
+    1. No edit artifacts based on "simple" models.
+
+4. Baseline Performance on CondaQA
+
+  * They present results with several models. They call them "baselines" because all the models are borrowed from previous work. They do run the experiments and explore several ways to train them (with CondaQA and other datasets).
+  * Two evaluation metrics: accuracy and group consistency (== Do you get right all the answers in these group?)
+  * "Human accuracy is 91.94%, with a consistency score of 81.58%."
+
+5. Results
+  * Table 4:
+     * UnifiedQA is pre-trained with a lot of question-answering datasets
+     * More parameters is not necessarily better (could be justified with better results)
+     * Fully Supervised == Train with CondaQA (training / dev splits, of course)
+     * Few-shot: no training with CondaQA but a handful of examples in the prompt/instruction (Recall that UnifiedQA is already trained with a lot of QA datasets)
+     * Zero-shot: no training with CondaQA and no examples in the prompt/instruction (but UnifiedQA is already trained with a lot of QA datasets)
+     * Summary of their numbers:
+        * UnifiedQA is by far the best; the larger the better (73.26)
+        * Zero-Shot with super large UnifiedQA (11B) is almost the best (73.11)
+        * Consistency is bad (40.02). So models are not good at least at some point with negation. They may always default to the same answer?
+        * LLMs with no QA fine-tuning underperform (66.28, most much lower).
+
+6. Analysis
+  * They look at a few errors and provide some high-level insights into the kind of errors made. This analysis can be automated: we know that the model made an error comparing with the ground truth, and then they look at question length, whether answers change within a group, etc. This analysis is very different than the one under "Commonsense inferences" (Table 2 and 12).
+
+       
 
 ## Scribe
 (Eduardo Blanco, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
