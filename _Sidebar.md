@@ -1,5 +1,5 @@
 ---
-[[Home]]
+### [[Home]]
 ---
 
 ### First Half - Paper Discussion
