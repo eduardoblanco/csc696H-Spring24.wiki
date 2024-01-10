@@ -112,7 +112,9 @@ Justification: The paper presents a very cool question-answering dataset that re
 ## Presenter
 (Eduardo Blanco, by Tuesday before class)
 
-Here are the slides.
+Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/13881637/2022.emnlp-main.393-12.pdf) used to present.
+
+
 
 
 ## Discussion Lead
