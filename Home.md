@@ -16,5 +16,5 @@ In the first half of the class (Weeks 1-7, each week consists of a Tuesday and T
 
 In the second half of the class (Weeks 8-14), students will work on their research projects. Students will work in pairs unless the instructors approves an exception request. Students will:
 * Introduce their project to the class by publishing a written summary and delivering a presentation.
-* Present a project follow-up to the class by publishing a written summary and delibering a presentation.
+* Present a project follow-up to the class by publishing a written summary and delivering a presentation.
 * Submit a final report.
