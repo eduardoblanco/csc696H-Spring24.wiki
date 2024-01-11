@@ -34,9 +34,9 @@ And the mapping to names to student IDs is as follows:
 | Student 1  | First name and Last name |
 | Student 2  |
 | Student 3  |
-| Student 4  |
-| Student 5  |
-| Student 6  |
+| Student 4  | Sara Song
+| Student 5  | Devesh Sawant
+| Student 6  | Elliot Justice
 | Student 7  |
 | Student 8  |
 | Student 9  |
