@@ -24,7 +24,7 @@ Each team consists of three students:
 | Team | Students |
 | --- | --- |
 | Team 1 | Student 1, Student 2, and Student 3
-| Team 2 | Student 4, Student 5, and Student 6
+| Team 2 | Sara Song, Devesh Sawant, and Elliot Justice
 | Team 3 | Student 7, Student 8, and Student 9
 | Team 4 | Student 10, Student 11, and Student 12
 
