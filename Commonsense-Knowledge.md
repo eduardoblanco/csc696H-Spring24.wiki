@@ -1,1 +1,141 @@
-TBD
+See [[schedule|Paper-Discussion-‐-Schedule]] and [[roles|Paper-Discussion-‐-Roles]].
+
+# Reading List
+
+## Background
+
+These are papers and other resources that will help understand and frame the research topic. This readings are optional but provide context to understand the "interesting papers" listed below. 
+
+1. Ernest Davis and Gary Marcus. 2015. Commonsense reasoning and commonsense knowledge in artificial intelligence. Commun. ACM 58, 9 (September 2015), 92–103. https://doi.org/10.1145/2701413
+
+   Short Summary: High-level introduction to the topic, including a discussion of why the problem is difficult and unsolved. Plenty of nice thoughts without hype.
+
+1. Lenat, Douglas B. "CYC: A large-scale investment in knowledge infrastructure." Communications of the ACM 38.11 (1995): 33-38. [paper](https://dl.acm.org/doi/abs/10.1145/219717.219745)
+
+   Lenat, Douglas B., Mayank Prakash, and Mary Shepherd. "CYC: Using common sense knowledge to overcome brittleness and knowledge acquisition bottlenecks." AI magazine 6.4 (1985): 65-65. [paper](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/510/0).
+
+   Short Summary: Cyc. The above are obviously old papers. Everybody has an opinion about Cyc and you should at least know what it is. Podcast [interview](https://www.youtube.com/watch?v=3wMKoSRbGVs) (for what is worth, some statements seem inaccurate to me), and [the company](https://cyc.com/).
+
+1. Robyn Speer, Joshua Chin, and Catherine Havasi. 2017. "[ConceptNet 5.5: An Open Multilingual Graph of General Knowledge](https://arxiv.org/abs/1612.03975)." In proceedings of AAAI 31.
+
+   Short summary: ConceptNet. Another classic. [Browse](https://conceptnet.io/) the knowledge base andd play with it with [HuggingFace](https://huggingface.co/datasets/conceptnet5) if you are going to use it (easy Python interface).
+
+1. Sap, Maarten, et al. "Atomic: An atlas of machine commonsense for if-then reasoning." Proceedings of the AAAI conference on artificial intelligence. Vol. 33. No. 01. 2019. [paper](https://dl.acm.org/doi/10.1609/aaai.v33i01.33013027)
+
+   Short Summary: Large effort to crowdsource commonsense (== human effort) knowledge. Think about what kind of knowledge is not in ATOMIC.
+
+1. Liwei Jiang, Antoine Bosselut, Chandra Bhagavatula, and Yejin Choi. 2021. [“I’m Not Mad”: Commonsense Implications of Negation and Contradiction](https://aclanthology.org/2021.naacl-main.346). In Proceedings of the 2021 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 4380–4397, Online. Association for Computational Linguistics.
+
+   Shore Summary: Enhances ATOMIC to include commonsense rules including negation. They also crowdsource. Think about what else you can do with commonsense and negation.
+
+
+## Interesting papers to be discussed
+
+These are the main papers to be discussed. Teams will choose two papers from this list. Teams may also suggest additional papers to the instructor to be added.
+
+1. Raghav Jain, Daivik Sojitra, Arkadeep Acharya, Sriparna Saha, Adam Jatowt, and Sandipan Dandapat. 2023. [Do Language Models Have a Common Sense regarding Time? Revisiting Temporal Commonsense Reasoning in the Era of Large Language Models](https://aclanthology.org/2023.emnlp-main.418). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 6750–6774, Singapore. Association for Computational Linguistics.
+
+   Justification: Some people appear to think that Large Language Models are super smart. This paper proves otherwise, at least when it comes to temporal commonsense reasoning. It has plenty of references and ideas about how to check if "model X has capability Y." An obvious topic of discussion is how to make models better.
+
+1. Peter West, Chandra Bhagavatula, Jack Hessel, Jena Hwang, Liwei Jiang, Ronan Le Bras, Ximing Lu, Sean Welleck, and Yejin Choi. 2022. [Symbolic Knowledge Distillation: from General Language Models to Commonsense Models](https://aclanthology.org/2022.naacl-main.341). In Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 4602–4625, Seattle, United States. Association for Computational Linguistics.
+
+   Justification: Rather than ask crowdworkers to write commonsense knowledge for us, we can get it from a Large Language Model if we are careful. Getting it from humans is fine, but it is tedious. On paper it is better to get it from a machine. But how can you trust what the model says? Doesn't the paper above claims that they are not good?
+
+1. Zhou, W., Lee, D. H., Selvam, R. K., Lee, S., & Ren, X. (2020, October). Pre-training Text-to-Text Transformers for Concept-centric Common Sense. In International Conference on Learning Representations. [paper](https://openreview.net/forum?id=3k20LAiHYL2)
+
+   Justification: Neat (and not too complicated!) pre-training (self-supervision) ideas to make LLMs more robust when it comes to commonsense. Coming up with better ways could be a project. Coming up with a more thorough evaluation could be a project too. Why only "concept-sentric common sense"? [Note: This is an ICLR paper, so we get to see the reviews and all the revisions.]
+
+
+### More interesting papers
+
+These papers are also interesting, but I think the three above will make a more productive discussion. They will be relevant if you choose to work on this topic for your project. All of them are doable project after we discuss the topic.
+
+1. Xin Miao, Yongqi Li, and Tieyun Qian. 2023. [Generating Commonsense Counterfactuals for Stable Relation Extraction](https://aclanthology.org/2023.emnlp-main.344). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 5654–5668, Singapore. Association for Computational Linguistics.
+
+   Short Summary: Commonsense knowledge, specifically counterfactuals, is beneficial to extract relations.
+
+1. Yash Kumar Lal, Niket Tandon, Tanvi Aggarwal, Horace Liu, Nathanael Chambers, Raymond Mooney, and Niranjan Balasubramanian. 2022. [Using Commonsense Knowledge to Answer Why-Questions](https://aclanthology.org/2022.emnlp-main.79). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 1204–1219, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
+
+   Short Summary: Automatically generated commonsense is useful to answer why-questions. Also relevant to [[Answering-Tricky-Questions]]
+
+1. Hyounghun Kim, Abhay Zala, and Mohit Bansal. 2022. [CoSIm: Commonsense Reasoning for Counterfactual Scene Imagination](https://aclanthology.org/2022.naacl-main.66). In Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 911–923, Seattle, United States. Association for Computational Linguistics.
+
+   Short Summary: Generating commonsense from text is cool, but from text and images is cooler. Not only that, they actually reason about what would happen if something else happens (counterfactuasls). Also relevant to [[Language-and-Other-Modalities]]
+
+# Paper Choices
+## Team A choice
+
+(Team A will choose a paper from "Interesting papers to be discussed" by the Tuesday before)
+
+> (Citation)
+
+Justification: (Brief justification of the choice).
+
+## Team B choice
+
+(Team B will choose another paper from "Interesting papers to be discussed" by the Thursday before)
+
+
+> (Citation)
+
+Justification: (Brief justification of the choice).
+
+
+# Team A
+
+> (Citation again)
+
+## Summarizer
+(First and Last Name, by the Thursday before)
+
+(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+
+
+## Presenter
+(First and Last Name by Tuesday before class)
+
+(Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
+
+
+## Discussion Lead
+(First and Last Name, by Tuesday before class)
+
+(List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
+
+
+# Team B
+
+> (Citation again)
+
+
+## Summarizer
+(First and Last Name, by Tuesday)
+
+(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+
+
+## Scribe
+(First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
+
+### Minutes from Tuesday, 01/16/2024
+(Minutes of the discussion from Tuesday)
+
+
+### Minutes from Thursday, 01/18.2024
+(Minutes of the discussion from Thursday)
+
+
+## Discussion Lead
+(First and Last name, by Thursday before class)
+
+(List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
+
+
+### Additional papers on the topic
+
+(List of any papers or resources that the Discussion Lead used to prepare or plans to discuss, including short summaries)
+
+1. (Citation)
+
+   Short summary: (Short summary of the paper / resource)
+
