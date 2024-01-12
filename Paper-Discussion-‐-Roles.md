@@ -25,7 +25,7 @@ Each team consists of three students:
 | --- | --- |
 | Team 1 | Student 1, Student 2, and Student 3
 | Team 2 | Sara Song, Devesh Sawant, and Elliot Justice
-| Team 3 | Student 7, Student 8, and Student 9
+| Team 3 | Bhavya Sharma, Student 8, and Student 9
 | Team 4 | Student 10, Student 11, and Student 12
 
 And the mapping to names to student IDs is as follows:
@@ -37,7 +37,7 @@ And the mapping to names to student IDs is as follows:
 | Student 4  | Sara Song
 | Student 5  | Devesh Sawant
 | Student 6  | Elliot Justice
-| Student 7  |
+| Student 7  | Bhavya Sharma
 | Student 8  |
 | Student 9  |
 | Student 10 |
