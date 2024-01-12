@@ -19,8 +19,6 @@ These are the main papers to be discussed. Teams will choose two papers from thi
 
 1. (Citation to a paper)
 
-   Short summary: (This is a brief summary of the paper. 1-3 sentences).
-
 # Paper Choices
 ## Team A choice
 
