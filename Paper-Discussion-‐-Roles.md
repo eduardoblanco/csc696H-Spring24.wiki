@@ -38,7 +38,7 @@ And the mapping to names to student IDs is as follows:
 | Student 5  | Devesh Sawant
 | Student 6  | Elliot Justice
 | Student 7  | Bhavya Sharma
-| Student 8  | Jabob Quintero
+| Student 8  | Jacob Quintero
 | Student 9  | P. Jay Schaffer
 | Student 10 | Urvika Gola
 | Student 11 | Oghenevovwe Ikumariegbe
