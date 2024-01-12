@@ -62,6 +62,11 @@ These papers are also interesting, but I think the three above will make a more 
 
    Short Summary: Generating commonsense from text is cool, but from text and images is cooler. Not only that, they actually reason about what would happen if something else happens (counterfactuasls). Also relevant to [[Language-and-Other-Modalities]]
 
+1. Mehar Bhatia and Vered Shwartz. 2023. [GD-COMET: A Geo-Diverse Commonsense Inference Model](https://aclanthology.org/2023.emnlp-main.496). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 7993–8001, Singapore. Association for Computational Linguistics.
+
+   Short Summary: Commonsense is not universal. The authors adapt methods to generate commonsense to be location-aware.
+
+
 # Paper Choices
 ## Team A choice
 
