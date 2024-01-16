@@ -23,7 +23,7 @@ While the two teams assigned to a topic are primarily responsible for the topic,
 Each team consists of three students:
 | Team | Students |
 | --- | --- |
-| Team 1 | MohammadHossein Rezaei, Mayank Singh, and Reza (Rey) Sanayei
+| Team 1 | Reza (Rey) Sanayei, MohammadHossein Rezaei, and Mayank Singh
 | Team 2 | Sara Song, Devesh Sawant, and Elliot Justice
 | Team 3 | Bhavya Sharma, Jacob Quintero, and P. Jay Schaffer
 | Team 4 | Urvika Gola, Oghenevovwe Ikumariegbe, and Tugay Bilgis
@@ -31,9 +31,9 @@ Each team consists of three students:
 And the mapping to names to student IDs is as follows:
 | Student ID | Name |
 | --- | --- |
-| Student 1  | MohammadHossein Rezaei
-| Student 2  | Mayank Singh
-| Student 3  | Reza (Rey) Sanayei
+| Student 1  | Reza (Rey) Sanayei
+| Student 2  | MohammadHossein Rezaei
+| Student 3  | Mayank Singh
 | Student 4  | Sara Song
 | Student 5  | Devesh Sawant
 | Student 6  | Elliot Justice
