@@ -81,7 +81,7 @@ Justification: (Brief justification of the choice).
 (Team B will choose another paper from "Interesting papers to be discussed" by the Thursday before)
 
 
-> (Citation)
+> Raghav Jain, Daivik Sojitra, Arkadeep Acharya, Sriparna Saha, Adam Jatowt, and Sandipan Dandapat. 2023. [Do Language Models Have a Common Sense regarding Time? Revisiting Temporal Commonsense Reasoning in the Era of Large Language Models](https://aclanthology.org/2023.emnlp-main.418). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 6750–6774, Singapore. Association for Computational Linguistics.
 
 Justification: (Brief justification of the choice).
 
@@ -110,7 +110,7 @@ Justification: (Brief justification of the choice).
 
 # Team B
 
-> (Citation again)
+> Raghav Jain, Daivik Sojitra, Arkadeep Acharya, Sriparna Saha, Adam Jatowt, and Sandipan Dandapat. 2023. [Do Language Models Have a Common Sense regarding Time? Revisiting Temporal Commonsense Reasoning in the Era of Large Language Models](https://aclanthology.org/2023.emnlp-main.418). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 6750–6774, Singapore. Association for Computational Linguistics.
 
 
 ## Summarizer
@@ -131,7 +131,7 @@ Justification: (Brief justification of the choice).
 
 
 ## Discussion Lead
-(First and Last name, by Thursday before class)
+(Elliot Justice , by Thursday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
