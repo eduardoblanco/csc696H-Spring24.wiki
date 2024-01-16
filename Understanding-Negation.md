@@ -264,7 +264,7 @@ from the original Wikipedia passage
 
 1. Getting more (sentence with negation, affirmative interpretation) could yield better results with NLU tasks (or at least it is probably worth checking it). This could include sentiment and other NLU tasks (presumably any, but we don't know that). This is just an hypothesis. It would need to be tested.
 
-1. It is possible that larger and better transformers (compared to RoBERTa) do not benefit at all from the Affirmative interpretations.
+1. It is possible that larger and better transformers (compared to RoBERTa) do not benefit at all from the affirmative interpretations.
 
 1. ChatGPT (and probaly any simple prompt with any LLM) appears to not be robust enough to get more pairs:
    <img width="686" alt="Screenshot 2024-01-16 at 4 33 31 PM" src="https://github.com/eduardoblanco/csc696H-Spring24/assets/9103274/a10f55fc-5052-44c0-ad14-e1b52dc233ee">
