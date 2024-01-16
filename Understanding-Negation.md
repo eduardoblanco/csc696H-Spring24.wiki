@@ -259,8 +259,22 @@ from the original Wikipedia passage
 (Eduardo Blanco, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/16/2024
-1. Eduardo Blanco presented the paper chosen by Team A.
-1. 
+
+1. We clarified that the sentences in Norwegian and Spanish are only used to get (sentence with negation, affirmative interpretation) pairs, and that everything in a pair is in English. The other languages are "proxies" to get the pairs we care about.
+
+1. Getting more (sentence with negation, affirmative interpretation) could yield better results with NLU tasks (or at least it is probably worth checking it). This could include sentiment and other NLU tasks (presumably any, but we don't know that). This is just an hypothesis. It would need to be tested.
+
+1. It is possible that larger and better transformers (compared to RoBERTa) do not benefit at all from the Affirmative interpretations.
+
+1. ChatGPT (and probaly any simple prompt with any LLM) appears to not be robust enough to get more pairs:
+   <img width="686" alt="Screenshot 2024-01-16 at 4 33 31 PM" src="https://github.com/eduardoblanco/csc696H-Spring24/assets/9103274/a10f55fc-5052-44c0-ad14-e1b52dc233ee">
+
+1. A cool (and obvious?) enhancement would be to improve machine translation. A paper under Background makes an analysis and concludes that translating sentences that contain negation is harder than sentences that do not. The "affirmative interpretation generator," if redesigned to generate the affirmative interpretations in a second language, is also a machine translation system.
+
+1. The affirmative interpretations are fine. But it remains to be seen whether any paraphrase of the negation (regardless of whether it contains negation) is also beneficial. Showing that the output of a paraphraser (e.g., T5 fine0tuned for paraphrasing) is worse that the affirmative interpretation generator (e.g. T5 for paraphrasing and finetuned to generate affirmative interpretations) would strengthen the paper.
+
+[incomplete, to be completed by Wednesday]
+
 
 ### Minutes from Thursday, 01/18.2024
 1. Eduardo Blanco presented the paper chosen by Team A.
@@ -269,7 +283,7 @@ from the original Wikipedia passage
 ## Discussion Lead
 (Eduardo Blanco, by Thursday before class)
 
-Here are the slides.
+1. Why only one affirmative interpretation per negation? Aren't there many ways to convey the same meaning without negation?
 
 
 ### Additional papers on the topic
