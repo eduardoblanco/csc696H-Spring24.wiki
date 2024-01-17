@@ -308,6 +308,15 @@ Below "pair" means (sentence with negation, affirmative interpretation) pair.
 ## Discussion Lead
 (Eduardo Blanco, by Thursday before class)
 
+I plan to use
+[slides](https://github.com/eduardoblanco/csc696H-Spring24/files/13969822/02_understanding_negation_discussion.pdf) and
+my annotated version of
+[CondaQA](https://github.com/eduardoblanco/csc696H-Spring24/files/13969854/2022.emnlp-main.598-23.pdf)
+and
+[NLMs: Augmenting Negation in Language Models](https://github.com/eduardoblanco/csc696H-Spring24/files/13969843/2023.findings-emnlp.873-3.pdf).
+Additionally, analysis [paper on negation and vision-and-language models](https://github.com/eduardoblanco/csc696H-Spring24/files/13969842/2021.blackboxnlp-1.27-3.pdf).
+
+
 ### Warm-up: More questions about Tuesday's paper
 
 1. Why only one affirmative interpretation per negation? Aren't there many ways to convey the same meaning without negation?
