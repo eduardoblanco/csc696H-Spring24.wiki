@@ -115,8 +115,6 @@ Justification: The paper presents a very cool question-answering dataset that re
 Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/13881637/2022.emnlp-main.393-12.pdf) used to present.
 
 
-
-
 ## Discussion Lead
 (Eduardo Blanco, by Tuesday before class)
 
@@ -260,11 +258,35 @@ from the original Wikipedia passage
 
 ### Minutes from Tuesday, 01/16/2024
 
+Below "pair" means (sentence with negation, affirmative interpretation) pair.
+
+1. The extrinsic evaluation using NLU tasks makes the paper much stronger.
+
+1. 150k pairs is fine, but there is no justification for that number. The 1% yield is rather disappointing (Table 1). Idea: come up with a method that gets more pairs from the same parallel data (14M parallel sentences).
+
+1. The paper only deals with English (except for using other languages as a proxy to get the pairs.
+
+1. Positive vs. Affirmative. _Positive_ has an "accepted meaning" already in the field (positive sentiment == good). Affirmative means "without negation." As long as you are consistent within a paper everything is fine, but redefining a term that is generally understood to mean something else is not a good idea.
+
 1. We clarified that the sentences in Norwegian and Spanish are only used to get (sentence with negation, affirmative interpretation) pairs, and that everything in a pair is in English. The other languages are "proxies" to get the pairs we care about.
 
 1. Getting more (sentence with negation, affirmative interpretation) could yield better results with NLU tasks (or at least it is probably worth checking it). This could include sentiment and other NLU tasks (presumably any, but we don't know that). This is just an hypothesis. It would need to be tested.
 
+1. The same approach to get pairs can be used with parallel corpora in another language (English - another language) as long as you have a negation cue detector, a machine translation system, and parallel corpora.
+
 1. It is possible that larger and better transformers (compared to RoBERTa) do not benefit at all from the affirmative interpretations.
+
+1. The approach is task-agnostic and model-agnostic. However, the paper only provides evidence for a handful of NLU tasks and RoBERTa. Showing that it works with more tasks and more models would strengthen the paper.
+
+1. There is no empirical evidence that the 150k pairs are needed to train the affirmative interpretations generator. Does training it with 5k / 10k / however many pairs yield the same results? There is no reason to train with 150k unless it is beneficial.
+
+1. The quality analysis of the 150k adds value despite it has no influence in the NLU results. The NLU results is what really matters; learning from noisy pairs is fine. High-quality pairs without improvements in NLU would be worse than low-quality pairs with better results in NLU tasks.
+
+1. When it comes to the affirmative interpretation generator, the novelty is the idea to train one and getting the data to train it. The actual training is easy: huggingface and some gpus / running time.
+
+1. "Sometimes this happens" is not a very strong statement in a paper. Is it once? 10% of the time? 99%? There was some disagreement about whether looking at a relatively small (say 100) examples and saying "in 10% of these 100 examples X happens" is much stronger. The jury is out.
+
+1. "Gold standard" is a "perfect quality" dataset. Whether a gold standard really exists is up to discussion.
 
 1. ChatGPT (and probaly any simple prompt with any LLM) appears to not be robust enough to get more pairs:
    <img width="686" alt="Screenshot 2024-01-16 at 4 33 31 PM" src="https://github.com/eduardoblanco/csc696H-Spring24/assets/9103274/a10f55fc-5052-44c0-ad14-e1b52dc233ee">
@@ -272,6 +294,9 @@ from the original Wikipedia passage
 1. A cool (and obvious?) enhancement would be to improve machine translation. A paper under Background makes an analysis and concludes that translating sentences that contain negation is harder than sentences that do not. The "affirmative interpretation generator," if redesigned to generate the affirmative interpretations in a second language, is also a machine translation system.
 
 1. The affirmative interpretations are fine. But it remains to be seen whether any paraphrase of the negation (regardless of whether it contains negation) is also beneficial. Showing that the output of a paraphraser (e.g., T5 fine0tuned for paraphrasing) is worse that the affirmative interpretation generator (e.g. T5 for paraphrasing and finetuned to generate affirmative interpretations) would strengthen the paper.
+
+1. Table 4: The qualitative analysis does show that blending is beneficial. However, it is possible that a generator trained without blending (i.e., only with the 3k pairs from AFIN) yields the same or better results for sentiment analysis. If so, the whole paper would (kind of) fall apart. The whole point of the paper is that the 150k are useful.
+
 
 [incomplete, to be completed by Wednesday]
 
