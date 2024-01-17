@@ -308,7 +308,67 @@ Below "pair" means (sentence with negation, affirmative interpretation) pair.
 ## Discussion Lead
 (Eduardo Blanco, by Thursday before class)
 
+### Warm-up: More questions about Tuesday's paper
+
 1. Why only one affirmative interpretation per negation? Aren't there many ways to convey the same meaning without negation?
+
+   > I didn't fill the tank last time.
+
+   Affirmative Interpretations:
+      * Last time I put some gas in the tank
+      * Last time I only bought a few gallons of gas
+      * and so on
+
+1. Today we have multilingual models. Generating affirmative interpretations in some languages may be easier than in others. It is possible that training with affirmative interpretations in multiple languages is beneficial.
+
+1. Can you make the decoder of a text generator not use negation (== have a hard rule that removes negation from the vocabulary). That may be a good strategy to automatically generate as many affirmative interpretations as you want (without needing parallel corpora, a negation cue detector, or a machine translation system. In other words: Can you get a system to paraphrase to never use negation? If you can, you have a better way to generate affirmative interpretations. Here is [a paper](https://aclanthology.org/2021.acl-long.9/) that makes sure that some tokens are in the input (what you would need is to ban negation cues!). If interested on this, look for work on _contrained decoding_.
+
+
+### CondaQA: Quick presentation of the paper
+
+I will use this annotated version of the paper. Some questions are borrowed from the summary. This usually won't happen, but I have all the roles this week so it is difficult to have solid boundaries.
+
+Points to be discussed. Good or bad?
+
+1. CondaQA major steps:
+
+   1. The original passage comes from Wikipedia.
+
+   1. Crowdworkers choose which passage (out of ten they want to work on.
+
+   1. Crowdworkers maker edits
+
+   1. Crowdworkers write questions
+
+   1. Crowdworkers answer questions
+
+1. CondaQA has many negation types (Figure 2)
+
+1. Section 4 is titled "Baseline Performance on CondaQA." Aren't baselines too simple?
+
+1. Accuracy and Group Consistency. Which one is more informative?
+
+1. Table 4:
+
+   1. Which column is the most important?
+
+   1. Understanding the requirements to get each to work (params and what was used to pretrain the models).
+
+Working with CondaQA is a cool project. Ideas?
+
+
+### More discussion topics
+
+1. Whatever LLMs know about negation was learned without specific components for negation (masking tokens, next sentence prediction, etc.). Can we use self-supervision to do better with negation? Here is a nice paper doing this: [NLMs: Augmenting Negation in Language Models](https://aclanthology.org/2023.findings-emnlp.873). Main idea:
+   1. Get pairs (sent1, sent2) from Wikipedia
+   2. Add negation to sent2 (with some rules, let's call it no_sent2)
+   3. Use (sent1, sent2) and (sent1, no_sent2) as a source of self-supervision to pretrain LLMs.
+
+   Let's discuss improvements!
+
+1. Many papers just point out what the problem with negation is. You do not need strong results (solutions) to have contributions. Pointing out issues makes for cool contributions too. And these papers are great sources of "cool research to work on." I plan to go over how we would approach the problem of whether multimodal problems / models face challenges with negation. Relevant paper: [Investigating Negation in Pre-trained Vision-and-language Models](https://aclanthology.org/2021.blackboxnlp-1.27).
+
+
 
 
 ### Additional papers on the topic
