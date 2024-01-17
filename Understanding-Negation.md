@@ -369,8 +369,6 @@ Working with CondaQA is a cool project. Ideas?
 1. Many papers just point out what the problem with negation is. You do not need strong results (solutions) to have contributions. Pointing out issues makes for cool contributions too. And these papers are great sources of "cool research to work on." I plan to go over how we would approach the problem of whether multimodal problems / models face challenges with negation. Relevant paper: [Investigating Negation in Pre-trained Vision-and-language Models](https://aclanthology.org/2021.blackboxnlp-1.27).
 
 
-
-
 ### Additional papers on the topic
 
 1. Rituraj Singh, Rahul Kumar, and Vivek Sridhar. 2023. [NLMs: Augmenting Negation in Language Models](https://aclanthology.org/2023.findings-emnlp.873). In Findings of the Association for Computational Linguistics: EMNLP 2023, pages 13104–13116, Singapore. Association for Computational Linguistics.
