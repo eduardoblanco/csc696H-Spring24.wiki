@@ -91,9 +91,34 @@ Justification: (Brief justification of the choice).
 > Peter West, Chandra Bhagavatula, Jack Hessel, Jena Hwang, Liwei Jiang, Ronan Le Bras, Ximing Lu, Sean Welleck, and Yejin Choi. 2022. [Symbolic Knowledge Distillation: from General Language Models to Commonsense Models](https://aclanthology.org/2022.naacl-main.341). In Proceedings of the 2022 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies, pages 4602–4625, Seattle, United States. Association for Computational Linguistics.
 
 ## Summarizer
-(First and Last Name, by the Thursday before)
+(Rey Sanayei)
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+1. Introduction
+   * Symbolic commonsense knowledge graphs have supplemented pre-trained language models with commonsense capabilities, enabling many downstream applications (e.g., interactive learning).
+
+  * The Common pipeline for commonsense model construction is from–human–to–corpus–to–machine (commonsense models trained from human-authored knowledge graphs). High-quality, human-authored knowledge is expensive to scale. Thus, a cheaper yet effective alternative is highly sought after.
+
+ * Main idea: Transfer knowledge from a large, general language model (the "teacher") to a smaller, more specialized commonsense model (the "student"). This pipeline goes from–machine–to–corpus–to–machine.
+
+ * The authors show that their machine generated corpus exceeds the human generated corpus in scale, accuracy, and diversity with respect to 7 commonsense inference types that the study has focused on.
+
+ * The resulting commonsense model surpasses the human-trained equivalent while being smaller and more efficient. It is even more accurate in commonsense production than its own teacher(GPT-3). 
+
+2. Overview and Key Findings
+    * Definition: Knowledge Distillation = a method for compressing a large or complicated teacher distribution into a smaller/simpler student distribution. Knowledge is transferred to the student by encouraging it to match teacher predictions.
+
+    * The ideal teacher is a commonsense expert, but GPT-3 can approximate such a teacher, off-the-shelf, via prompting. Thus, The paper calls this the loose teacher, where the knowledge is generated and transferred from GPT-3, without critical assessment of correctness.
+
+   *  The authors introduce a critic model, a textual classifier learned on human judgements, to assess the correctness and confidence of the knowledge that is transferred.
+   * Findings:
+    1. Learning symbolic knowledge from language models can be framed as a symbolic extension to knowledge distillation
+    2. Symbolic knowledge distillation constructs a high quality knowledge graph at scale (an effective critic model is key)
+    3. A critical teacher results in a higher quality student (quality matters)
+    4. Critical teacher or not, a student can outperform the knowledge source
+    5. Machines can win over humans for automatic knowledge graph construction (in scale, quality, and diversity)
+ 
+3. Machine-to-Corpus Verbalization 
+TBD
 
 
 ## Presenter
