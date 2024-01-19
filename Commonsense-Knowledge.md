@@ -93,63 +93,46 @@ Justification: (Brief justification of the choice).
 ## Summarizer
 (Rey Sanayei)
 
-1. Introduction
-  * Symbolic commonsense knowledge graphs have supplemented pre-trained language models with commonsense capabilities, enabling many downstream applications (e.g., interactive learning).
+### 1. Introduction
+  - Symbolic commonsense knowledge graphs have supplemented pre-trained language models with commonsense capabilities, enabling many downstream applications (e.g., interactive learning).
+  - The Common pipeline for commonsense model construction is from–human–to–corpus–to–machine (commonsense models trained from human-authored knowledge graphs). High-quality, human-authored knowledge is expensive to scale. Thus, a cheaper yet effective alternative is highly sought after.
+  - Main idea: Transfer knowledge from a large, general language model (the "teacher") to a smaller, more specialized commonsense model (the "student"). This pipeline goes from–machine–to–corpus–to–machine.
+  - The authors show that their machine-generated corpus exceeds the human-generated corpus in scale, accuracy, and diversity for 7 commonsense inference types that the study has focused on.
+  - The resulting commonsense model surpasses the human-trained equivalent while being smaller and more efficient. It is even more accurate in commonsense production than its teacher(GPT-3).
 
- * The Common pipeline for commonsense model construction is from–human–to–corpus–to–machine (commonsense models trained from human-authored knowledge graphs). High-quality, human-authored knowledge is expensive to scale. Thus, a cheaper yet effective alternative is highly sought after.
+### 2. Overview and Key Findings
+  - **Definition**: Knowledge Distillation = a method for compressing a large or complicated teacher distribution into a smaller/simpler student distribution. Knowledge is transferred to the student by encouraging it to match teacher predictions.
+  - The ideal teacher is a commonsense expert, but GPT-3 can approximate such a teacher off-the-shelf via prompting. Thus, The paper calls this the loose teacher, where the knowledge is generated and transferred from GPT-3 without critically assessing correctness.
+  - The authors introduce a critic model, a textual classifier learned from human judgments, to assess the correctness and confidence of the transferred knowledge.
+  - **Findings**:
+    1. Learning symbolic knowledge from language models can be framed as a symbolic extension of knowledge distillation.
+    2. Symbolic knowledge distillation constructs a high-quality knowledge graph at scale (an effective critic model is vital).
+    3. A critical teacher results in a higher quality student (quality matters).
+    4. Critical teacher or not, a student can outperform the knowledge source.
+    5. Machines can win over humans for automatic knowledge graph construction (in scale, quality, and diversity).
 
- * Main idea: Transfer knowledge from a large, general language model (the "teacher") to a smaller, more specialized commonsense model (the "student"). This pipeline goes from–machine–to–corpus–to–machine.
+### 3. Machine-to-Corpus Verbalization
+  - The process starts with using few-shot prompting a loose teacher (GPT-3) on the ATOMIC if-then corpus. The corpus links events to relations, so the goal is to generate a resulting inference.
+  - The authors have used only 7 of the 23 relations in the corpus for their investigation.
+  - **Verbalization** is applied to the data in 2 steps: generating underlying events, then full examples (inference given the event).
+  - The resulting knowledge graphs were diverse both in lexical and information-theoretic measures. Furthermore, the manual qualitative assessment of the resulting corpora shows that although they are somewhat less acceptable by human ratings, their larger scale translates to a significantly higher number of accurate examples.
 
- * The authors show that their machine-generated corpus exceeds the human-generated corpus in scale, accuracy, and diversity for 7 commonsense inference types that the study has focused on.
+### 4. Making the Teacher More Critical
+  - Since we need a robust teacher model to maximize the quality of the generated knowledge graph and resulting student model, the authors multiply in a critic model, resulting in a critical teacher product of experts.
+  - Surprisingly, the filtered corpora have proportionally more diverse examples.
 
- * The resulting commonsense model surpasses the human-trained equivalent while being smaller and more efficient. It is even more accurate in commonsense production than its teacher(GPT-3). 
+### 5. Corpus-to-Machine: Distillation
+  - The final step is to train a compact model (GPT2-XL) on the generated natural language knowledge graph.
+  - Surprisingly, the smallest student model outperforms its parent model.
+  - While the critic-less student model is slightly outperformed by COMET 2022 (the model trained on human-authored graphs), the critic-enhanced models were able to surpass it.
+  - For the on-demand inference task, where a single high-quality inference for some input event/relation is required, the resulted model COMET DISTIL is the best available model.
+  - **Future work**: the feasibility of generation for other aspects of commonsense and knowledge (e.g., physical or temporal commonsense) needs to be studied.
 
-2. Overview and Key Findings
-  * Definition: Knowledge Distillation = a method for compressing a large or complicated teacher distribution into a smaller/simpler student distribution. Knowledge is transferred to the student by encouraging it to match teacher predictions.
-
-  * The ideal teacher is a commonsense expert, but GPT-3 can approximate such a teacher off-the-shelf via prompting. Thus, The paper calls this the loose teacher, where the knowledge is generated and transferred from GPT-3 without critically assessing correctness.
-
-  * The authors introduce a critic model, a textual classifier learned from human judgments, to assess the correctness and confidence of the transferred knowledge.
-  * Findings:
-  1. Learning symbolic knowledge from language models can be framed as a symbolic extension of knowledge distillation
-  2. Symbolic knowledge distillation constructs a high-quality knowledge graph at scale (an effective critic model is vital)
-  3. A critical teacher results in a higher quality student (quality matters)
-  4. Critical teacher or not, a student can outperform the knowledge source
-  5. Machines can win over humans for automatic knowledge graph construction (in scale, quality, and diversity)
- 
-3. Machine-to-Corpus Verbalization 
- * The process starts with using few-shot prompting a loose teacher (GPT-3) on the ATOMIC if-then corpus. The corpus links events to relations, so the goal is to generate a resulting inference.
- * The authors have used only 7 of the 23 relations in the corpus for their investigation.
-      Q: X
-
- * Verbalization is applied to the data in 2 steps: generating underlying events, then full examples (inference given the event)
-
- * The resulting knowledge graphs were diverse both in lexical and information-theoretic measures. Furthermore, the manual qualitative assessment of the resulting corpora shows that although they are somewhat less acceptable by human ratings, their larger scale translates to a significantly higher number of accurate examples.
-
-4. Making the Teacher More Critical 
- * Since we need a robust teacher model to maximize the quality of the generated knowledge graph and resulting student model, the authors multiply in a critic model, resulting in a critical teacher product of experts.
- * Surprisingly, the filtered corpora have proportionally more diverse examples.
- 
-5. Corpus-to-Machine: Distillation 
-   * The final step is to train a compact model (GPT2-XL) on the generated natural language knowledge graph.
-
-   * Surprisingly, the smallest student model outperforms its parent model.
-
-   * While the critic-less student model is slightly outperformed by COMET 2022 (the model trained on human-authored graphs), the critic-enhanced models were able to surpass it.  
-
-   * For the on-demand inference task, where a single high-quality inference for some input event/relation is required, the resulted model COMET DISTIL is the best available model.
-
-   * Future work: the feasibility of generation for other aspects of commonsense and knowledge (e.g., physical or temporal commonsense) needs to be studied. 
-
-6. Related Work
-   * Commonsense Knowledge Graphs (CKG) were previously either generated manually (like ATOMIC) or were extracted using syntactic parses (TransOMCS ) or pattern matching (CausalBank). This paper offers a generative solution.
-
-   * Extracting Knowledge from LMs: Previous works used models for automatic knowledge graph completion but trained the models on existing resources; this paper's corpora were generated without these. Other works mine commonsense knowledge directly from off-the-shelf LMs but lack in quality at scale.
-
-
-   * Knowledge Distillation: While other works utilize knowledge distillation for generation, the work here is unique in distilling specific information from a general language model. 
-
-   * Data Generation: Manual data generation is expensive. Previous works on automatic generation were focused on extractive methods that scale but are noisy and limited in format. Some works try automatic data synthesis by fine-tuning LMs on existing labeled data but are limited by data quality.
+### 6. Related Work
+  - **Commonsense Knowledge Graphs (CKG)** were previously either generated manually (like ATOMIC) or were extracted using syntactic parses (TransOMCS ) or pattern matching (CausalBank). This paper offers a generative solution.
+  - **Extracting Knowledge from LMs**: Previous works used models for automatic knowledge graph completion but trained the models on existing resources; this paper's corpora were generated without these. Other works mine commonsense knowledge directly from off-the-shelf LMs but lack in quality at scale.
+  - **Knowledge Distillation**: While other works utilize knowledge distillation for generation, the work here is unique in distilling specific information from a general language model.
+  - **Data Generation**: Manual data generation is expensive. Previous works on automatic generation were focused on extractive methods that scale but are noisy and limited in format. Some works try automatic data synthesis by fine-tuning LMs on existing labeled data but are limited by data quality.
 
 
 ## Presenter
