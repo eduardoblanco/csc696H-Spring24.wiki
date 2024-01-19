@@ -159,7 +159,7 @@ Justification: (Brief justification of the choice).
 
 
 ## Scribe
-(First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
+(Devesh Sawant, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/16/2024
 (Minutes of the discussion from Tuesday)
