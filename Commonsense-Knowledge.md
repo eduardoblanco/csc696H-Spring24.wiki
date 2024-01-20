@@ -140,12 +140,24 @@ Justification: (Brief justification of the choice).
 
 (Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
 
-
 ## Discussion Lead
-(First and Last Name, by Tuesday before class)
+(Mayank Singh, by Tuesday before class)
 
-(List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
-
+- What is the point of ATOMIC completion? Where does it help? There are no extrinsic evaluations in this paper.
+- They only work with 7 relations from ATOMIC. Why? They say because they are causal. What are the other relations in ATOMIC?
+- "Unfortunately Y is an exponential set, intractable to sum over in Eq 1. Kim and Rush (2016) address this problem by simply taking the mode of P_t over Y, truncating most of the teacher distribution to the most likely sequence and discarding information." Why do they mention the work of Kim and Rush? How is the sampling interpretation better/different?
+- "This ability to select information is one explicit benefit of the sampling-based interpretation of Eq. 2: while Eq. 1 uses continuous logits over existing data, sampling gives discrete control over transferred information, by selecting which samples are elicited and used." Are you really sampling if you are selecting? Does the Eq. 2 still follow? What is the meaning of "Eq. 1 uses continuous logits over existing data"?
+- "For the general language model GPT-3, We encourage domain/quality with prompting, and sample truncation (Holtzman et al., 2020)." Where are they doing this? Do they mention anywhere in the paper?
+- "Using a Product of Experts (Hinton, 2002) between the loose teacher P_t_L and and the critic A(x), we define a critical teacher: P_t(x) ∝ P_t_L(x|p) · A(x)." What is p?
+- The authors measure diversity using BLEU, entropy and unique tokens. Are there other methods to do this?  
+- The key part in the paper is the critic model. If it wasn't there, the results were sub-par. Couldn't one build a critic model for ATOMIC20? "The resulting commonsense model achieves the most accurate commonsense KG completions." Is this true?
+- They build a model to critic the output of the loose teacher. The new model is much smaller, but it's trained to detect errors. It's checking for logical misalignments, and implausible events. How does this model learn to detect implausibility, logical misalignments from human inputs? Could GPT-3 itself do the job? After producing the output, we could ask GPT-3 to critic itself.
+- They ablate the critic model which is very nice. In Table 5, why does the random predictor have such a high average precision? 
+- Diversity of filtered output
+    - "One concern is that the critic may keep only similar “safe” examples, lacking novelty." Why would filtering only lead to safe examples?
+    - "As we filter, we surprisingly observe proportionally more diverse examples." Why?
+- "Some CKGs are automatically constructed: TransOMCS (Zhang et al., 2020a) extracts 18.48M tuples from syntactic parses and CausalBank (Li et al., 2020) extracts 314M cause-effect pairs by pattern-matching. In contrast, we generate commonsense." Is this true? Are they "generating" commonsense? Why are other methods not "generating"?
+- "Yet, models are trained on existing resources; ATOMIC10x is generated without these." Is this a valid statement to make?
 
 # Team B
 
