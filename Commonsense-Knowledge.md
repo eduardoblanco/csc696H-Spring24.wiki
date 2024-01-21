@@ -165,7 +165,7 @@ Justification: (Brief justification of the choice).
 
 
 ## Summarizer
-(First and Last Name, by Tuesday)
+(Sarah Song, by Tuesday)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
