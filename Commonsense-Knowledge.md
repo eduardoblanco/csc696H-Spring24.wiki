@@ -167,7 +167,52 @@ Justification: (Brief justification of the choice).
 ## Summarizer
 (Sarah Song, by Tuesday)
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+### 1. Introduction
+- Temporal reasoning = awareness of time + understanding of time with respect to different events, actions 
+- Enhancing temporal reasoning of language models is important : Natural language comprehension requires deep understanding of time, and having robust temporal reasoning can help performance on various downstream tasks
+- Yet, no comprehensive analysis on benchmarking exists. 
+- Paper proposes to do (1) Benchmarking : evaluate with 8 LMs on 6 datasets (2) Analysis across different temporal reasoning categories (3) Analysis of LLMs on temporal aspects 
+- Research questions : General performance of LLMs on temporal commonsense reasoning, analysis on different temporal commonsense task performance, ambiguity / long time frames impact on performance 
+
+### 2. Related Works
+- Temporal Reasoning : Recent expansion in temporal reasoning -- new datasets to improve temporal understanding (NLI, QA), developing time awareness in training process, representations for LM, knowledge graphs 
+- Benchmarking LLMs: Benchmarking done in various tasks, but temporal common sense is not yet explored 
+
+### 3. Benchmark Setup
+- Datasets and Tasks: 6 datasets that cover most of the temporal commonsense reasoning styles (Event Duration, Event Ordering, Frequency,  Stationary, Typical Time)
+- Prompting techniques: Zero-shot, Few-shot, Chain-of-Thought(CoT), Code Prompts; to prompt Code Gen LM 
+- Language Models: 
+  - Models for in-context learning: GPT-J, GPT Neo, Llama, OPT 
+  - Instruction find tuned models: FLAN-T5, BLOOMZ, Dolly
+  - RLHF model: GPT-3.5
+  - Code Generation LMs: SantaCoder, CodeGen2
+
+### 4. Results
+- Model-based analysis 
+  - GPT-3.5 performs well, FLAN-T5 and BLOOMZ performs well : trained on larger dataset is likely to be reason, also previous studies shows multilingual LLMs are better at instruction following and in-context learning. 
+  - Code Generation LMs : does not do well compared to normal text prompts.
+- Prompt-based analysis: CoT helps in complex temporal reasoning tasks like BIG-bench.
+- Temporal Task-based analysis
+  - Event frequency, duration : Used MC-TACO dataset. LLMs perform well on these tasks
+  - Event ordering : low performance, but improvement when CoT is used -> reasoning is required to successfully do this task
+  - Stationary task : performance drop across all models, CoT prompting does not help
+  - Typical Time : most difficult for all models, struggles with reasoning over exact timing.
+- Temporal Aspect-based analysis
+  - Future event reasoning is more challenging than past event reasoning: 200 random instances for past, future events were extracted from TimeDial dataset. Better performance on past events could be due to the fact that the training data contains more past events
+  - Reasoning over longer timeframes show better performance: Extract 200 random instances from sec/min/hour/day/>day from TimeDial. Better performance with longer timeframes 
+  - Reasoning over longer context is difficult: Based on # of words in context, extract 200 instances from TimeDial. Performance decreases as context length increases. 
+  - Exact temporal expressions is more challenging than ambiguous ones: Extract 200 instances from MC-TACO of exact timings vs. ambiguous temporal expressions. Shows that models struggle reasoning over specific time periods. 
+  - Multiple events ordering, state understanding is challenging: Extract 200 instances from MC-TACO dataset for each combination of (single/multiple) events and type of temporal reasoning. Models struggle at stationary and event ordering tasks when there are multiple events, compared to other temporal reasoning tasks. 
+
+### 5. Comparison with Fine-Tuned models and Human Performance
+- Human Evaluation: Use 100 random samples for TNLI, BIG-bench, TimeQA. 3 annotators created baselines. For other datasets, use existing human baseline. As result, except MC-TACO, most of the tasks show that human baseline outperforms LLMs substantially.
+- Fine Tuned Model Baselines: For MC-TACO, the LLMs perform better than the fine tuned models (I wonder how this is possible, what are some characteristics of this dataset that causes the LLM to be better than doing task specific training?). For rest of the datasets, finetuned models excel the LLMs. 
+
+### 6. Conclusion
+- Identified areas that LLMs struggle : temporal state of events, precise timings, multiple temporal events, prediction of future events
+- This benchmarking and analysis will help us have better understanding of the strength/weaknesses of the LLMs in temporal reasoning 
+
+
 
 
 ## Scribe
