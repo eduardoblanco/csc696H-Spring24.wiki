@@ -142,9 +142,9 @@ Justification: (Brief justification of the choice).
 
 ## Discussion Lead
 (Mayank Singh, by Tuesday before class)
-
+- The paper is framed as Knowledge Distillation but the basic idea is simpler. They do further crowd-worker annotations for ATOMIC through GPT-3. The paper could have been framed as "ATOMIC expansion through GPT-3". But I guess this is a better way to sell the paper. As expected through automatic expansion, the quality isn't good so they apply a trick to improve this quality.
 - What is the point of ATOMIC completion? Where does it help? There are no extrinsic evaluations in this paper.
-- They only work with 7 relations from ATOMIC. Why? They say because they are causal. What are the other relations in ATOMIC?
+- The authors only work with 7 relations from ATOMIC. Why? They say because they are causal. What are the other relations in ATOMIC?
 - "Unfortunately Y is an exponential set, intractable to sum over in Eq 1. Kim and Rush (2016) address this problem by simply taking the mode of P_t over Y, truncating most of the teacher distribution to the most likely sequence and discarding information." Why do they mention the work of Kim and Rush? How is the sampling interpretation better/different?
 - "This ability to select information is one explicit benefit of the sampling-based interpretation of Eq. 2: while Eq. 1 uses continuous logits over existing data, sampling gives discrete control over transferred information, by selecting which samples are elicited and used." Are you really sampling if you are selecting? Does the Eq. 2 still follow? What is the meaning of "Eq. 1 uses continuous logits over existing data"?
 - "For the general language model GPT-3, We encourage domain/quality with prompting, and sample truncation (Holtzman et al., 2020)." Where are they doing this? Do they mention anywhere in the paper?
