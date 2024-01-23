@@ -230,6 +230,22 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 (Elliot Justice , by Thursday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
+Temporal Reasoning QA
+
+1. In their analysis for Code Generation LLMs, the authors only use zero shot prompting and not few-shot prompting and don't explain the omission, why would you omit this for a CG LLM? Is it something the models don't easily capture (see appendix B for sample CGLLM Prompts used). In a similar vein, they also only evaluate 3 models with the TimeQA Data set 
+
+2. In an appendix, the authors say they chose the LLM's mostly because they were newer. However most of the models fall under an **Autoregressive Decoder** architecture and they don't examine any BERT derived models (which I believe is an encoder/decoder). Throughout most of their tables, FLAN-T5 does (encoder-decoder) reasonably better than the AR-Decoders. Could their choice of model architecture be negatively impacting their results? They also briefly mention how Unified QA is the current best model for Q/A prompting but never examine it which is strange for similar reasons
+
+3. Of the data sets used for benchmarking , only one set (MC-TAC) contains all 5 temporal types mentioned in the paper and its also the only set with Frequency and Event Duration types. The authors don't to any breakdown on how the models preform by each event type but since Event Ordering and Typical They mention in 4.2 that Event Ordering that mixed results across the board, but Frequency and Duration have some of the best? This seems strange to me
+4. 
+5. 
+
+Compare/Contrast QA
+1. The Temporal Common sense paper is primarily about benchmarking and they don't do any pre-training/tuning from what I can tell. Since they can't do any pre-training on GPT 3.5, would engaging in pre-training have allowed the models to out-preform GPT like it does in the Distilling paper?
+2.
+3.
+4.
+5.
 
 
 ### Additional papers on the topic
