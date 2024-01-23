@@ -136,9 +136,9 @@ Justification: (Brief justification of the choice).
 
 
 ## Presenter
-(First and Last Name by Tuesday before class)
+(MohammadHossein Rezaei by Tuesday before class)
 
-(Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
+Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/13881637/2022.emnlp-main.393-12.pdf)[annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/14028735/2022.naacl-main.341.2.pdf) used to present.
 
 ## Discussion Lead
 (Mayank Singh, by Tuesday before class)
