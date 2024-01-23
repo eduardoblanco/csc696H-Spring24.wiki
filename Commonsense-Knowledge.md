@@ -242,7 +242,7 @@ Temporal Reasoning QA
 
 Compare/Contrast QA
 1. The Temporal Common sense paper is primarily about benchmarking and they don't do any pre-training/tuning from what I can tell. Since they can't do any pre-training on GPT 3.5, would engaging in pre-training have allowed the models to out-preform GPT like it does in the Distilling paper?
-2.
+2. The results of both papers are likely highly dependent on the quality of their prompts, and from examples on social media one can often see that models respond very differently to different prompts for the same question. Temporal Common sense briefly mentions a technique called Dynamic Prompting (see Citation 1 below) that may help deal with this. What other way could we do to address the static nature of the prompts used in these works?
 3.
 4.
 5.
@@ -252,7 +252,16 @@ Compare/Contrast QA
 
 (List of any papers or resources that the Discussion Lead used to prepare or plans to discuss, including short summaries)
 
-1. (Citation)
+1. Jiachang Liu, Dinghan Shen, Yizhe Zhang, Bill Dolan,
+Lawrence Carin, and Weizhu Chen. 2021. What
+makes good in-context examples for gpt-3? [arXiv
+preprint arXiv:2101.06804](https://arxiv.org/abs/2101.06804)
 
-   Short summary: (Short summary of the paper / resource)
+   Short summary: "In practice, we observe that the
+performance of GPT-3 tends to fluctuate with different choices of in-context examples. As shown
+in Table 1, the variance of the empirical results with distinct in-context examples can be significant. The results are highly sensitive to the examples. Our work aims to carefully examine this issue to gain a deeper understanding on how to better select in-context examples to unleash GPT-3’s
+few-shot capabilities and further improve its performance."
+
+
+
 
