@@ -245,10 +245,10 @@ Note that **Q** is short for Question. **POV** is short for Point of view.
 * **Weak point of paper**: for generating the common sense dataset (ATOMIC10x) they **cherry picked 100 high quality examples and randomly sampled 10 events for every batch**  in the few shot prompting procedure for the teacher model.
    * No comparison about which prompting is better or worse. Only few shot prompting is reported. 
 * **Q:** if 5 more relations are added to the dataset analysis along with the 7 types of causal relations, would that be a good paper? 
-    * **Answer:** not really a paper but an okay project. 
+   * **Answer:** not really a paper but an okay project. 
 * Why did they choose 7 causal relations when there are 23 relations common sense?  
-   *Probably didn't get good results on those so did not report it?
-*** Q:** Why only 165K events? Why not generate a  million or so? Not clarified.
+   * Probably didn't get good results on those so did not report it?
+* **Q**: Why only 165K events? Why not generate a  million or so? Not clarified.
 * **Interesting observation**: the sampled generic name replacement in the event relations during prompting improved quality. 
 * **Q**: Any other better method for measuring diversity instead of BLEU/cross entropy. 
 
@@ -257,11 +257,10 @@ Note that **Q** is short for Question. **POV** is short for Point of view.
     *One way is to pick the usual metrics used by previous researchers even though not necessarily appropriate  for the task or measuring what the researchers intend to measure.
 
 * **Q**: Which one matters more  no. of accurate examples or high percentage of accuracy? 
-    * One Answer: they cannot claim to be more accurate as no extrinsic evaluation. They filtered out the bad stuff and obtain a high number of good examples if they can obtain better performance.  
-
-    * **Discussion**: is there any direct application of such a common sense knowledge graph? Other than answer QA that can be done through GPT3? 
-     *Point Of View: From a business perspective, hard to justify due to business constraints and established LLMs with polished APIs working well enough.  
-     *Another Point Of View: Showing that the data is useful in terms of intrinsic evaluation has utility which might not necessarily be applicable directly. Also makes explicit the knowledge for benchmarking.
+    * **One Answer**: they cannot claim to be more accurate as no extrinsic evaluation. They filtered out the bad stuff and obtain a high number of good examples if they can obtain better performance.  
+    * **Discussion**: is there any direct application of such a common sense knowledge graph? Other than answer QA that can be done through GPT3?
+    * **Point Of view**: From a business perspective, hard to justify due to business constraints and established LLMs with polished APIs working well enough.  
+    * Another **point Of view**: Showing that the data is useful in terms of intrinsic evaluation has utility which might not necessarily be applicable directly. Also makes explicit the knowledge for benchmarking.
 
  
 
