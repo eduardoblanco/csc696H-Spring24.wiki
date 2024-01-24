@@ -218,11 +218,11 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 ## Scribe
 (Devesh Sawant, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
-### Minutes from Tuesday, 01/16/2024
+### Minutes from Tuesday, 01/23/2024
 (Minutes of the discussion from Tuesday)
 
 
-### Minutes from Thursday, 01/18.2024
+### Minutes from Thursday, 01/25/2024
 (Minutes of the discussion from Thursday)
 
 
