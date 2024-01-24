@@ -217,11 +217,12 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 
 ## Scribe
 (Devesh Sawant, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
+Note that **Q** is short for Question. **POV** is short for Point of view.
 
 ### Minutes from Tuesday, 01/23/2024
-* What they call "Knowledge distillation" (fancy terminology) has been done some time ago – they use a language model as a classifier and they use some 10k samples for training instead of whole dataset. 
+* What they call "_Knowledge distillation_" (fancy terminology) has been done some time ago – they use a language model as a classifier and they use some 10k samples for training instead of whole dataset. 
 * Looks like they  tried this student learning teacher method but found the performance wasn't good enough so they tried to patch it by using a critic model later.
-*  "Low hanging fruit" criticisms in paper:
+*  **"Low hanging fruit"** criticisms in paper:
    * Not  a knowledge graph, just generated text
    *  Symbolic means "reasoning with symbols" not just if then relation in ATOMIC.
    * Title is complicated with critic model but it is much simpler than that
@@ -250,6 +251,34 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 *** Q:** Why only 165K events? Why not generate a  million or so? Not clarified.
 * **Interesting observation**: the sampled generic name replacement in the event relations during prompting improved quality. 
 * **Q**: Any other better method for measuring diversity instead of BLEU/cross entropy. 
+
+* **Unique tokens** in machine generated ATOMIC10x – not as impressive as it looks as the **unique tails** count is not as large as the unique tokens for the generated events compared to the original human authored dataset (ATOMIC20). 
+* Discussion on the **diversity analysis** of the dataset – need to justify the metrics chosen and their actual impact. 
+    *One way is to pick the usual metrics used by previous researchers even though not necessarily appropriate  for the task or measuring what the researchers intend to measure.
+
+* **Q**: Which one matters more  no. of accurate examples or high percentage of accuracy? 
+    * One Answer: they cannot claim to be more accurate as no extrinsic evaluation. They filtered out the bad stuff and obtain a high number of good examples if they can obtain better performance.  
+
+    * **Discussion**: is there any direct application of such a common sense knowledge graph? Other than answer QA that can be done through GPT3? 
+     *Point Of View: From a business perspective, hard to justify due to business constraints and established LLMs with polished APIs working well enough.  
+     *Another Point Of View: Showing that the data is useful in terms of intrinsic evaluation has utility which might not necessarily be applicable directly. Also makes explicit the knowledge for benchmarking.
+
+ 
+
+* **Discussion lead Questions**: 
+    * Why can't  the critic model filter  the original ATOMIC 2020 dataset? 
+       * **Answer** 1#: Don't see a point for a critic that represents a human (essentially a machine model) to filter a  human authored model. 
+       * **Answer** 2#: There is utility since the human authored dataset might have noise, inconsistencies etc.  
+    * "As we filter, we surprisingly observe proportionally more diverse examples." Why would filtering only filter out safe examples? Whats the intuition? 
+       * **Answer** 1#: Probably Safe answers are similarly generated events that won't be filtered by critic. However, they observed the opposite result. They theorize that the bad examples are similar issues and the critic are flltering that. 
+    * Could GPT-3 act as a critic? 
+       * **Answer** 1#: TO a certain extent, yes – has been demonstrated for some tasks (negation) 
+       * The critic demonstrates 94% accuracy on evaluation – but it is weird that performance on a common sense task will be _that_ accurate. Some questions are hard to answer in common sense even for humans.
+
+
+
+
+
 
 
 
