@@ -302,8 +302,35 @@ Below "pair" means (sentence with negation, affirmative interpretation) pair.
 
 
 ### Minutes from Thursday, 01/18.2024
-1. Eduardo Blanco presented the paper chosen by Team A.
-1. 
+
+Main topics of discussion:
+
+#### More discussion of "Leveraging Affirmative Interpretations"
+
+1. There are many valid affirmative interpretations for a sentence with negation. Using more than one may be beneficial.
+1. Generating the affirmative interpretation in a new language may be beneficial. Today we have multilingual models. A machine translation system that does not use negation would solve this.
+1. Idea to generate as many affirmative interpretations as you want: modify the decoder to not use negation. Advantages: no need for parallel corpora, negation cue detector, or machine translation. Question: can this be learned or hard coding the words to be banned is fine?
+
+      Keyword for those interested: Constrained decoding. [MentionFlags](https://aclanthology.org/2021.acl-long.9/) is a neat idea to ensure a token in the input also appears in the output. Can you change it to make sure certain tokens are never in the output (regardless of whether they are in the input)? There are other (and perhaps more elegant) solutions for constrained decoding.
+
+
+#### CondaQA
+1. This paper presents a new corpus. To justify a new workshop you need to show how it is different than others and that it is difficult (== not easily solvable with existing models).
+
+1. The steps to create CondaQA are fine. But they have limitations:
+   1. Wikipedia has only polished English, but it may not be representative of English.
+   1. Crowdworkers choosing passages may mean that they choose the easiest one. But some negations should not be edited (good example in the paper)
+   2. Crowdworkers writing questions and edited passages may result in "artficial" natural languages. Out there in the real world people ask questions when they do not know the answer. Crowdworkers had the answer in from of them.
+
+      Idea: Figure out a way to get "genuine" questions whose answers require dealing with negation. "Genuine" means from reddit, quora, or any other source. The point is not to pay somebody to write a question. In [this paper](https://aclanthology.org/2022.naacl-main.345/), we have a bunch of rules to retrieve yes-no questions from dialogues. We basically make the point that this strategy is better than what previous work did (pay crowdworkers to ask and answer yes-no questions). Can you do the something similar?
+
+1. Accuracy vs. Consistency. Accuracy per label will also be interesting. Consistency is a more restrictive metric.
+
+1. UnifiedQA is pretrained on many question-answer pairs (~1M). Direct comparison with transformers that are not pretrained with QA data may not be fair.
+
+
+#### Pretraining LMs to understand negation
+
 
 ## Discussion Lead
 (Eduardo Blanco, by Thursday before class)
