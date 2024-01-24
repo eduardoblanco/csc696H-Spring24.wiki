@@ -49,7 +49,7 @@ These are the main papers to be discussed. Teams will choose two papers from thi
 
 (Team A will choose a paper from "Interesting papers to be discussed" by the Tuesday before)
 
-> Xinyan Yu, Sewon Min, Luke Zettlemoyer, and Hannaneh Hajishirzi. 2023. [CREPE: Open-Domain Question Answering with False Presuppositions](https://aclanthology.org/2023.acl-long.583). In Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 10457–10480, Toronto, Canada. Association for Computational Linguistics.
+> Najoung Kim, Phu Mon Htut, Samuel R. Bowman, and Jackson Petty. 2023. (QA)2: Question Answering with Questionable Assumptions: Question Answering with Questionable Assumptions. In Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 8466–8487, Toronto, Canada. Association for Computational Linguistics
 
 Justification: We are interested in how AI deals with ambiguity and uncertainty in questions, especially when the premise of a question might not be accurate or is open to interpretation.
 
