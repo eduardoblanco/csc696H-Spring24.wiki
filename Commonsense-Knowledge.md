@@ -138,7 +138,7 @@ Justification: (Brief justification of the choice).
 ## Presenter
 (MohammadHossein Rezaei by Tuesday before class)
 
-Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/13881637/2022.emnlp-main.393-12.pdf)[annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/14028735/2022.naacl-main.341.2.pdf) used to present.
+Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/14028735/2022.naacl-main.341.2.pdf) used to present.
 
 ## Discussion Lead
 (Mayank Singh, by Tuesday before class)
