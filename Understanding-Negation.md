@@ -331,6 +331,27 @@ Main topics of discussion:
 
 #### Pretraining LMs to understand negation
 
+Getting better results with CondaQA or any other task that requires "negation understanding" is fine. But it would be much better to figure out a way to pretrain any language model to do better with negation. That language model could be used to do better in any (all?) benchmark that requires negation understanding.
+
+The "NLMs: Augmenting Negation in Language Models" is an approach to do this. The idea is simple:
+1. Get two sentences from Wikipedia: (sent1, sent2)
+2. Add negation to sent2 and call it no_sent2
+3. Pretrain the transformer to figure out whether sent1 is followed (in the original text) by sent2 or no_sent2.
+
+It is a bit more complicated in terms of defining losses and the like, but that's the general idea
+
+The idea is cool and there are many possible improvements:
+1. It seems weird that they only work with ~25k pair since they are working with the whole Wikipedia
+1. Add negation via prompting or some other strategy. They rely on rules.
+1. I think they only add negation to the verb. But there are many other ways to add negation (e.g., substitute the subject with "no one").
+1. Remove negation in addition to add it
+1. Add and remove negation in the first sentence, not only the second one.
+1. You may need more context (e.g., sent3) to figure out whether sent2 or no_sent2 is the correct one
+1. Create more self-supervision with the affirmative interpretations we have discussed early. If you swap a sentence with negation with an affirmative interpretation, you are getting an extra "positive" example.
+
+#### Final thoughts
+Very briefly presented an analysis paper that shows that multimodal models (vision + language) also struggle with negation. An analysis paper is a great project if you can identify serious problems. You can also get inspiration from an "analysis" paper and come up with better models to do better (i.e., partially alleviate the problem the analysis paper points out).
+
 
 ## Discussion Lead
 (Eduardo Blanco, by Thursday before class)
