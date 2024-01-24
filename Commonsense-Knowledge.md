@@ -297,15 +297,14 @@ Temporal Reasoning QA
 1. In their analysis for Code Generation LLMs, the authors only use zero shot prompting and not few-shot prompting and don't explain the omission, why would you omit this for a CG LLM? Is it something the models don't easily capture (see appendix B for sample CGLLM Prompts used). In a similar vein, they also only evaluate 3 models with the TimeQA Data set 
 
 2. In an appendix, the authors say they chose the LLM's mostly because they were newer. However most of the models fall under an **Autoregressive Decoder** architecture and they don't examine any BERT derived models (which I believe is an encoder/decoder). Throughout most of their tables, FLAN-T5 does (encoder-decoder) reasonably better than the AR-Decoders. Could their choice of model architecture be negatively impacting their results? They also briefly mention how Unified QA is the current best model for Q/A prompting but never examine it which is strange for similar reasons
-
 3. Of the data sets used for benchmarking , only one set (MC-TAC) contains all 5 temporal types mentioned in the paper and its also the only set with Frequency and Event Duration types. The authors don't to any breakdown on how the models preform by each event type but since Event Ordering and Typical They mention in 4.2 that Event Ordering that mixed results across the board, but Frequency and Duration have some of the best? This seems strange to me
-4. 
-5. 
+4. "Table 6 also includes evaluation results for the best-performing fine-tuned models from the papers introducing each dataset" This part makes it sound like the authors also evaluated additional models not reported/itemized under any of their figures. Why not just fine tune the models they actually chose to evaluate here? There is also not discussion as far as I can see about how they approach fine tuning, while the section they do have just mentions some of the models they already evaluate? What were they actually fine tuning?
+5. For Past/Future analysis, they only metric a single data set, and even then only using 200 samples and then claim that "past reasoning is better than future reasoning". This hardly seems enough to make any conclusion
 
 Compare/Contrast QA
 1. The Temporal Common sense paper is primarily about benchmarking and they don't do any pre-training/tuning from what I can tell. Since they can't do any pre-training on GPT 3.5, would engaging in pre-training have allowed the models to out-preform GPT like it does in the Distilling paper?
 2. The results of both papers are likely highly dependent on the quality of their prompts, and from examples on social media one can often see that models respond very differently to different prompts for the same question. Temporal Common sense briefly mentions a technique called Dynamic Prompting (see Citation 1 below) that may help deal with this. What other way could we do to address the static nature of the prompts used in these works?
-3.
+3. The pair of works focus on two types of common sense, conceptual and temporal, though there is also a third type for spatial not discussed. What other types of reasoning can we identify that don't fit under these three categories? 
 4.
 5.
 
