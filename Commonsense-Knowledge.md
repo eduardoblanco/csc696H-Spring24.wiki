@@ -219,7 +219,41 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 (Devesh Sawant, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/23/2024
-(Minutes of the discussion from Tuesday)
+* What they call "Knowledge distillation" (fancy terminology) has been done some time ago – they use a language model as a classifier and they use some 10k samples for training instead of whole dataset. 
+* Looks like they  tried this student learning teacher method but found the performance wasn't good enough so they tried to patch it by using a critic model later.
+*  "Low hanging fruit" criticisms in paper:
+   * Not  a knowledge graph, just generated text
+   *  Symbolic means "reasoning with symbols" not just if then relation in ATOMIC.
+   * Title is complicated with critic model but it is much simpler than that
+   * Did not release the data/model on GitHub etc
+   * Many typos/grammatical errors
+   * Description like the 2.1 section is bit more complicated than was described. _eg_: sampling objective, critical teacher formula.
+   * KL divergence/entropy terms not explained at all in the caption of table 3.
+   * Table 4 – does not explain the difference in sizes between the row 2 and 3 -  caption not explained very well. GPT-J/T5 explanation. Captioning to avoid confusion is important. 
+
+* **Q**: Why they don’t use the GPT3 model for classifying? Use GPT3 for prompting
+* Point: They claim – scale, accuracy and diversity is better– accuracy is sketchy since they only manually validated 3000 examples of ATOMIC(10x) not the whole dataset.
+   * **Question**: What's a **better way to validate a large dataset** too huge for manual validation?  
+   * Another **question**: Better quality data is good, but is it useful for downstream tasks/applications? Is there evidence that generating such large quantity of data would be consistently useful?
+ * Not entirely **automatic** in section 2 (automatic knowledge graph )– training the classifier requires manual validation of 3000 examples. **Counter point**: Automatic only at prediction.
+
+* Q: Why use sampling based objective over the mode based distribution?
+   * They decided with the sampling strategy, but not really clarified clearly.
+   * They also don't know the distribution of GPT-3.
+* Commonsense data is not perfect, even human annotated data has got weird instances as shown in some example on the GitHub. A hard problem as there is no ground truth – the **most viable solution is to show extrinsic evaluation** – it works well enough or not. 
+* **Weak point of paper**: for generating the common sense dataset (ATOMIC10x) they **cherry picked 100 high quality examples and randomly sampled 10 events for every batch**  in the few shot prompting procedure for the teacher model.
+   * No comparison about which prompting is better or worse. Only few shot prompting is reported. 
+* **Q:** if 5 more relations are added to the dataset analysis along with the 7 types of causal relations, would that be a good paper? 
+    * **Answer:** not really a paper but an okay project. 
+* Why did they choose 7 causal relations when there are 23 relations common sense?  
+   *Probably didn't get good results on those so did not report it?
+*** Q:** Why only 165K events? Why not generate a  million or so? Not clarified.
+* **Interesting observation**: the sampled generic name replacement in the event relations during prompting improved quality. 
+* **Q**: Any other better method for measuring diversity instead of BLEU/cross entropy. 
+
+
+
+
 
 
 ### Minutes from Thursday, 01/25/2024
