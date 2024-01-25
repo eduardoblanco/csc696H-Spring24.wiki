@@ -66,6 +66,10 @@ These papers are also interesting, but I think the three above will make a more 
 
    Short Summary: Commonsense is not universal. The authors adapt methods to generate commonsense to be location-aware.
 
+2. Wenting Zhao et al. 2023. [UNcommonsense Reasoning: Abductive Reasoning about Uncommon Situations](https://arxiv.org/pdf/2311.08469.pdf). Preprint.
+
+   Short Summary: The idea is to generate a natural language text to explain an unexpected outcome given some context.
+
 
 # Paper Choices
 ## Team A choice
