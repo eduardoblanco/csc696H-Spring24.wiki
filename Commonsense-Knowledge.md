@@ -300,12 +300,13 @@ Temporal Reasoning QA
 3. Of the data sets used for benchmarking , only one set (MC-TAC) contains all 5 temporal types mentioned in the paper and its also the only set with Frequency and Event Duration types. The authors don't to any breakdown on how the models preform by each event type but since Event Ordering and Typical They mention in 4.2 that Event Ordering that mixed results across the board, but Frequency and Duration have some of the best? This seems strange to me
 4. "Table 6 also includes evaluation results for the best-performing fine-tuned models from the papers introducing each dataset" This part makes it sound like the authors also evaluated additional models not reported/itemized under any of their figures. Why not just fine tune the models they actually chose to evaluate here? There is also not discussion as far as I can see about how they approach fine tuning, while the section they do have just mentions some of the models they already evaluate? What were they actually fine tuning?
 5. For Past/Future analysis, they only metric a single data set, and even then only using 200 samples and then claim that "past reasoning is better than future reasoning". This hardly seems enough to make any conclusion
+6. The authors mention that for the MC-TACO dataset GPT-3.5 matches human performance and even surpasses the finetuned baseline, which suggests under certain conditions LLMs are better. What could be the possible conditions? Could it be the dataset or the finetuned model that causes this difference?
 
 Compare/Contrast QA
 1. The Temporal Common sense paper is primarily about benchmarking and they don't do any pre-training/tuning from what I can tell. Since they can't do any pre-training on GPT 3.5, would engaging in pre-training have allowed the models to out-preform GPT like it does in the Distilling paper?
 2. The results of both papers are likely highly dependent on the quality of their prompts, and from examples on social media one can often see that models respond very differently to different prompts for the same question. Temporal Common sense briefly mentions a technique called Dynamic Prompting (see Citation 1 below) that may help deal with this. What other way could we do to address the static nature of the prompts used in these works?
 3. The pair of works focus on two types of common sense, conceptual and temporal, though there is also a third type for spatial not discussed. What other types of reasoning can we identify that don't fit under these three categories? 
-4.
+4. Would it be possible to apply the Knowledge Distillation approach to generate a corpus that covers various temporal reasoning types? 
 5.
 
 
