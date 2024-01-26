@@ -55,12 +55,10 @@ Justification: We are interested in how AI deals with ambiguity and uncertainty 
 
 ## Team B choice
 
-(Team B will choose another paper from "Interesting papers to be discussed" by the Thursday before)
+> Eunsol Choi, He He, Mohit Iyyer, Mark Yatskar, Wen-tau Yih, Yejin Choi, Percy Liang, and Luke Zettlemoyer. 2018. [QuAC: Question Answering in Context](https://aclanthology.org/D18-1241). In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, pages 2174–2184, Brussels, Belgium. Association for Computational Linguistics.
 
+Justification: We are interested in the QuAC dataset paper as it provides a unique insight into the challenges of contextual, conversational question-answering in NLP.
 
-> (Citation)
-
-Justification: (Brief justification of the choice).
 
 
 # Team A
@@ -87,17 +85,17 @@ Justification: (Brief justification of the choice).
 
 # Team B
 
-> (Citation again)
+> Eunsol Choi, He He, Mohit Iyyer, Mark Yatskar, Wen-tau Yih, Yejin Choi, Percy Liang, and Luke Zettlemoyer. 2018. [QuAC: Question Answering in Context](https://aclanthology.org/D18-1241). In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, pages 2174–2184, Brussels, Belgium. Association for Computational Linguistics.
 
 
 ## Summarizer
-(First and Last Name, by Tuesday)
+(Urvika Gola, by Tuesday)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
 
 ## Scribe
-(First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
+(Oghenevovwe Ikumariegbe, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/16/2024
 (Minutes of the discussion from Tuesday)
@@ -108,7 +106,7 @@ Justification: (Brief justification of the choice).
 
 
 ## Discussion Lead
-(First and Last name, by Thursday before class)
+(Saiful Islam Salim, by Thursday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
