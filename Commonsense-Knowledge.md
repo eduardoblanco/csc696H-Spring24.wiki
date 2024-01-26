@@ -289,20 +289,25 @@ Note that **Q** is short for Question. **POV** is short for Point of view.
 
 
 ### Minutes from Thursday, 01/25/2024
-( incomplete)
-* Point about approach - They evaluate each dataset separately with its own types of temporal aspects. it would have better to combine them into one? or measure the frequency since there is imbalance of dataset.
-* Discussion: They used a couple of code generation LLMs for common sense tasks which seemed weird. THe performance was subpar compare to others, and not surprising for some. The authors may have thought the different code format for the prompts might produce something different.
-* One possible issue: THe LLMs (GPT-3) might  have already seen the task data ( like wikihow) in their training which might explain the higher performance? This phenomenon is called data leakage and is a pressing issue in NLP/ML. One possible way to counter it to prompt the model if the task instance has already been see.
-* **Q**: How much programming is needed for this evaluation paper? Not much, NLP tasks are wrapped up in libraries.
+* Point about approach - They evaluate each dataset separately with its own types of temporal aspects. Would it  better to combine them into one? or measure the frequency since there is imbalance of dataset.
+* Discussion: They used a couple of code generation LLMs for common sense tasks which seemed weird. The performance was subpar compare to others, and not surprising for some. The authors may have thought the different code format for the prompts might produce something different.
+* One possible issue: THe LLMs (GPT-3) might  have already seen the task data ( like wikihow) in their training which might explain the higher performance? This phenomenon is called data leakage and is a pressing issue in NLP/ML.  One possible way to counter it to prompt the model if the task instance has already been see. Another interesting related approach is to figure out the training set of a model and use it to train another one (probably called weight stealing).
+* **Q**: How much programming is needed for this evaluation paper? Not much, NLP tasks are wrapped up in libraries. If doing your project,
 * Can perform similar evaluations on different slice of common sense like spatial common sense
-* **Q**: How to balance out dataset with varied event (temporal types) count so that the dataset is better? Answer 1: Split the dataset fairly 
-* **Idea** -A simpler model but come up with a self-supervision task – fine tune a ROBERTA – if it can do better than GPT3 would be a paper.
-* **Q** : How to generate dataset from  a small dataset – in a coherent manner as training/tuning data for other models?
-* **Q** :Is there any benchmark and dataset for spatial common sense? Need to investigate.
-* Can  Add irrelevant information to the dataset to 'defeat'  the model (adversarial method) and investigate.
-* Common sense rules are  not universal. - rules change based on the location. 
-* Q: How to assemble a dataset better than knowledge distilling approach in symbolic paper?
-*  Some cool ideas for common sense reasoning dataset. Gdcomet, In what context would it be uncommon sense - uncommon.
+* **Q**: Why didn't they choose more encoder and decoder models like FLAN-T5 / BERT? only one encoder and decoder model was tested which gave better results than the other autoregressive models. 
+* **Q**: How to balance out dataset with varied event (temporal types) count so that the dataset is better? Answer 1: The way MC-TACO did it was balanced.
+* People in ML/NLP don't perform multiple runs and analyze confidence interval. 
+* **Idea** -A simpler model but come up with a self-supervision task – fine tune a ROBERTA or a smaller model – if it can do better than GPT3 would be a paper. Also if you can come up with a general pre-training strategy for a model that does well on temporal commonsense or another slice of common sense.
+* **Q** : How to generate dataset from  a small dataset – in a coherent manner as training/tuning data for other models to improve training accuracy? Such that the data is tied together and makes sense in context. Whether some object is found at some place (beer is in the fridge not in the sink). Past work like COMET and ATOMIC haven't dealt with that.
+* **Q** :Is there any benchmark and dataset for spatial common sense? Also need to examining about other types of common sense dataset. Social Norms dataset is one kind of common sense. Also Common sense rules are  not universal. rules change based on the location ,dataset depends on location. 
+* Can add irrelevant information to the dataset to 'defeat'  the model and investigate. eg: can add some stuff to the left hand side of a relation in ATOMIC-likely that rule wouldn't be true/ fail evaluations. Another interesting relate work is in multimodal models that use computer vision models along with Language models to perform natural language tasks.
+* 
+* Q: How to assemble/generate a free dataset better than knowledge distilling approach? Scan/scrape the web but still need to find a way to filter out junk. An approach is to use predefined templates and find instances from the dataset. **Counterargument**: how does that scale? would require some work and possible complications and gotchas in the text.
+*  If a paper points out a problem, can present an approach as the project and solve it without spending time explaining the difficulty of common sense. Also evaluate it on multiple datasets and then make claims, instead of do good on one dataset.
+* **Problem:** how to prompt data such that the dependency between performance and prompt is reduced? The variation in prompt to the same model causes high variance in performance. Usually if your prompt does not match your data then performance will suffe.
+*  Some cool ideas for common sense reasoning project. List of papers in here [https://github.com/eduardoblanco/csc696H-Spring24/wiki/Commonsense-Knowledge#more-interesting-papers](Interesting papers).  
+One of them is location aware commonsense.
+Another paper that explore questions in what context would common sense be uncommon that's posted in the discussion.
 
 ## Discussion Lead
 (Elliot Justice , by Thursday before class)
