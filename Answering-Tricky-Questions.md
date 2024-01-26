@@ -66,9 +66,69 @@ Justification: We are interested in the QuAC dataset paper as it provides a uniq
 > Najoung Kim, Phu Mon Htut, Samuel R. Bowman, and Jackson Petty. 2023. [(QA)2: Question Answering with Questionable Assumptions: Question Answering with Questionable Assumptions](https://aclanthology.org/2023.acl-long.472). In Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 8466–8487, Toronto, Canada. Association for Computational Linguistics.
 
 ## Summarizer
-(First and Last Name, by the Thursday before)
+Bhavya Sharma
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+## 1. Introduction 
+- Explains the challenge in QA systems when encountering questions based on false or unverifiable assumptions.
+- Questionable assumptions  were also seems to remain challenging even for extremely capable general-purpose models.
+- Introduces the concept and development of the (QA)² dataset, which focus on naturally occuring information seeking questionswhich have questionable assumptions and are based on frequent search engines like NQ.
+- Tested models such as Flan-T5-XXL and GPT 3 & 3.5 which moderately perfromed and GPT 3.5 performed best among all.
+
+## 2. Questions with Questionable Assumptions
+- Define presuppositions as assumptions or implications that are taken for granted within a statement or question. They are the background beliefs or understandings that are implicitly accepted as true by a speaker or writer in the course of making an explicit statement or asking a question.
+- Questionable Assumptions of the question are the one which are false and are believed by the asker.
+- Grouped the presuppositions and knowledge related biased propositions together to find the difference between the both and it is challenging and also they share the applicability of the solution.
+- Tabulated the question types , questionable assumptions and acceptable abstractive answers collected from the crowworkers.
+
+## (QA)² Dataset
+- The (QA)² dataset comprises 602 naturally occurring questions, half with questionable assumptions and half typical information-seeking queries which does not have any questionable assumption.
+- A subset of 32 examples is reserved for few-shot tuning.
+- Question Collection - Questions were sourced using API on prefix strings, targeting English "wh-" questions and then an automatic algorithm filtered out duplicates and inappropriate questions, while stylistic issues like lack of punctuation were preserved.
+- Crowdsourcing for Assumption Identification: A binary classification task was designed for crowdsourced workers to flag questionable assumptions.
+- 12,000 questions were annotated, with each divided into sets of 20. Five annotators evaluated each question for the presence of questionable assumptions.
+- Sets included 18 unlabeled and 2 gold-labeled questions for quality control. One gold-labeled question always contained a false assumption, the other did not.
+- Workers underwent a qualification round and were recruited based on performance, with a payment system encouraging accurate and consistent annotations.
+-  After crowdsourcing, expert annotators provided detailed analysis, including verification of questionable assumptions and provision of abstractive answers.
+- Also, annotators provided extractive evidence from online sources for each question, especially for those with questionable assumptions, to support their answers. This included URLs of evidence sources.
+- The annotation process involved transforming questions with questionable assumptions into Yes/No verification queries to assess their validity.
+- A rigorous verification process was applied, with two annotators per question and a third verifier for disagreements. A significant portion of questions (12%) underwent label changes post-adjudication.
+- The final (QA)² dataset contains 602 questions, equally split between those with and without questionable assumptions. Among the questionable ones, most are false, and a few are unverifiable. A subset of 32 questions is set aside for adaptation and diagnostic evaluation.
+- Discussed the need for topical expertise in detecting questionable assumptions and categorizes the types of these assumptions.
+
+## Evalaution 
+- End-to-End Abstractive QA: Evaluates models on providing adequate answers to questions, with a focus on handling questionable assumptions in various ways. Human raters judge the acceptability of model-generated answers.
+
+- Questionable Assumption Detection: A binary task where models determine if a question contains questionable assumptions. It's formatted as a yes/no question, aiding in easier model evaluation.
+
+- Questionable Assumption Verification: Further simplifies the task by assuming the presence of a questionable assumption and asking models to answer a factual yes/no question derived from this assumption.
+
+## Experiments
+- A range of QA-specific and general-purpose language models, including Macaw, REALM, GPT-3, T0, Flan-T5, PaLM, and T-Few, were evaluated in zero-shot, in-context learning, and few-shot tuning settings on three tasks: end-to-end QA, assumption detection, and verification.
+- QA-Specific Models: Macaw and REALM, each with unique features like generating explanations and a Wikipedia-based retriever, were tested in a zero-shot evaluation.
+- General-Purpose Models: Models like GPT-3, T0, and Flan-T5 were evaluatef and shown competitive performance on QA through prompt based approach.
+
+## Results and Discussion 
+- End-to-End Abstractive QA Results: In end-to-end QA, the top-performing model, text-davinci-003, obtained 56% human-judged acceptability. In zero-shot circumstances, the text-davinci series outperformed other models with notable improvements.
+
+- Subtask Performance: Models generally performed around chance level in detecting questionable assumptions. PaLM showed the best performance (64%) but with room for improvement. For verification tasks, models generally performed better, with Flan-PaLM achieving 72% accuracy.
+
+- Correlation with End-to-End Performance: The effectiveness of the detection task as a proxy in model development was demonstrated by the strong correlation it showed with end-to-end QA acceptability.
+
+- Error Analysis: The majority of the errors from the top-performing models were factual errors, followed by answers that were deceptive or lacking in context.
+
+## Related work 
+- Benchmark QA datasets often categorize questions with questionable assumptions as unanswerable. Recent research by Kim et al. (2021) criticizes this categorization, advocating for a more nuanced approach using presuppositions.
+- The (QA)² dataset is seen as a robustness check for QA models, similar to Ribeiro et al. (2020), but with a focus on questions with questionable assumptions.
+- Acknowledges related research in implicit reasoning, fact verification in QA, and other NLP domains. It also notes the relevance of cooperative response generation literature.
+- Concurrent work by Yu et al. (2022) on an open-domain QA dataset further supports the challenges identified in handling questionable assumptions, highlighting the generalizability of these challenges across different question sources.
+
+## Conclusion 
+- The (QA)² dataset is introduced as an evaluation set for QA systems to robustly handle questions with questionable assumptions in open-domain settings.
+- It includes a small adaptation set for few-shot tuning or in-context demonstrations, along with a main evaluation set.
+- Evaluations of existing QA models on tasks derived from (QA)² reveal significant challenges posed by questionable assumptions.
+- Better performance in assumption verification does not always lead to improved end-to-end QA performance, indicating a gap in applying knowledge in models.
+- Detection of underlying assumptions is identified as a key area for improvement in QA systems, as its performance closely correlates with end-to-end QA.
+- The (QA)² dataset aims to serve as a benchmarking tool for advancing QA systems, emphasizing sensitivity to implicit meanings in questions.
 
 
 ## Presenter
