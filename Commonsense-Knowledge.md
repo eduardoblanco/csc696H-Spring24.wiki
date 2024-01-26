@@ -289,8 +289,20 @@ Note that **Q** is short for Question. **POV** is short for Point of view.
 
 
 ### Minutes from Thursday, 01/25/2024
-(Minutes of the discussion from Thursday)
-
+( incomplete)
+* Point about approach - They evaluate each dataset separately with its own types of temporal aspects. it would have better to combine them into one? or measure the frequency since there is imbalance of dataset.
+* Discussion: They used a couple of code generation LLMs for common sense tasks which seemed weird. THe performance was subpar compare to others, and not surprising for some. The authors may have thought the different code format for the prompts might produce something different.
+* One possible issue: THe LLMs (GPT-3) might  have already seen the task data ( like wikihow) in their training which might explain the higher performance? This phenomenon is called data leakage and is a pressing issue in NLP/ML. One possible way to counter it to prompt the model if the task instance has already been see.
+* **Q**: How much programming is needed for this evaluation paper? Not much, NLP tasks are wrapped up in libraries.
+* Can perform similar evaluations on different slice of common sense like spatial common sense
+* **Q**: How to balance out dataset with varied event (temporal types) count so that the dataset is better? Answer 1: Split the dataset fairly 
+* **Idea** -A simpler model but come up with a self-supervision task – fine tune a ROBERTA – if it can do better than GPT3 would be a paper.
+* **Q** : How to generate dataset from  a small dataset – in a coherent manner as training/tuning data for other models?
+* **Q** :Is there any benchmark and dataset for spatial common sense? Need to investigate.
+* Can  Add irrelevant information to the dataset to 'defeat'  the model (adversarial method) and investigate.
+* Common sense rules are  not universal. - rules change based on the location. 
+* Q: How to assemble a dataset better than knowledge distilling approach in symbolic paper?
+*  Some cool ideas for common sense reasoning dataset. Gdcomet, In what context would it be uncommon sense - uncommon.
 
 ## Discussion Lead
 (Elliot Justice , by Thursday before class)
