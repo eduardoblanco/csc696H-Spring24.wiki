@@ -80,7 +80,7 @@ Bhavya Sharma
 - Grouped the presuppositions and knowledge related biased propositions together to find the difference between the both and it is challenging and also they share the applicability of the solution.
 - Tabulated the question types , questionable assumptions and acceptable abstractive answers collected from the crowworkers.
 
-## (QA)² Dataset
+## 3. (QA)² Dataset
 - The (QA)² dataset comprises 602 naturally occurring questions, half with questionable assumptions and half typical information-seeking queries which does not have any questionable assumption.
 - A subset of 32 examples is reserved for few-shot tuning.
 - Question Collection - Questions were sourced using API on prefix strings, targeting English "wh-" questions and then an automatic algorithm filtered out duplicates and inappropriate questions, while stylistic issues like lack of punctuation were preserved.
@@ -95,19 +95,19 @@ Bhavya Sharma
 - The final (QA)² dataset contains 602 questions, equally split between those with and without questionable assumptions. Among the questionable ones, most are false, and a few are unverifiable. A subset of 32 questions is set aside for adaptation and diagnostic evaluation.
 - Discussed the need for topical expertise in detecting questionable assumptions and categorizes the types of these assumptions.
 
-## Evalaution 
+## 4. Evalaution 
 - End-to-End Abstractive QA: Evaluates models on providing adequate answers to questions, with a focus on handling questionable assumptions in various ways. Human raters judge the acceptability of model-generated answers.
 
 - Questionable Assumption Detection: A binary task where models determine if a question contains questionable assumptions. It's formatted as a yes/no question, aiding in easier model evaluation.
 
 - Questionable Assumption Verification: Further simplifies the task by assuming the presence of a questionable assumption and asking models to answer a factual yes/no question derived from this assumption.
 
-## Experiments
+## 5. Experiments
 - A range of QA-specific and general-purpose language models, including Macaw, REALM, GPT-3, T0, Flan-T5, PaLM, and T-Few, were evaluated in zero-shot, in-context learning, and few-shot tuning settings on three tasks: end-to-end QA, assumption detection, and verification.
 - QA-Specific Models: Macaw and REALM, each with unique features like generating explanations and a Wikipedia-based retriever, were tested in a zero-shot evaluation.
 - General-Purpose Models: Models like GPT-3, T0, and Flan-T5 were evaluatef and shown competitive performance on QA through prompt based approach.
 
-## Results and Discussion 
+## 6. Results and Discussion 
 - End-to-End Abstractive QA Results: In end-to-end QA, the top-performing model, text-davinci-003, obtained 56% human-judged acceptability. In zero-shot circumstances, the text-davinci series outperformed other models with notable improvements.
 
 - Subtask Performance: Models generally performed around chance level in detecting questionable assumptions. PaLM showed the best performance (64%) but with room for improvement. For verification tasks, models generally performed better, with Flan-PaLM achieving 72% accuracy.
@@ -116,13 +116,13 @@ Bhavya Sharma
 
 - Error Analysis: The majority of the errors from the top-performing models were factual errors, followed by answers that were deceptive or lacking in context.
 
-## Related work 
+## 7. Related work 
 - Benchmark QA datasets often categorize questions with questionable assumptions as unanswerable. Recent research by Kim et al. (2021) criticizes this categorization, advocating for a more nuanced approach using presuppositions.
 - The (QA)² dataset is seen as a robustness check for QA models, similar to Ribeiro et al. (2020), but with a focus on questions with questionable assumptions.
 - Acknowledges related research in implicit reasoning, fact verification in QA, and other NLP domains. It also notes the relevance of cooperative response generation literature.
 - Concurrent work by Yu et al. (2022) on an open-domain QA dataset further supports the challenges identified in handling questionable assumptions, highlighting the generalizability of these challenges across different question sources.
 
-## Conclusion 
+## 8. Conclusion 
 - The (QA)² dataset is introduced as an evaluation set for QA systems to robustly handle questions with questionable assumptions in open-domain settings.
 - It includes a small adaptation set for few-shot tuning or in-context demonstrations, along with a main evaluation set.
 - Evaluations of existing QA models on tasks derived from (QA)² reveal significant challenges posed by questionable assumptions.
