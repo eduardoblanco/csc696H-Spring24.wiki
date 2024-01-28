@@ -134,7 +134,7 @@ Bhavya Sharma
 ## Presenter
 (Jacob Quintero by Tuesday before class)
 
-(Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
+Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/14076985/2023.acl-long.472.pdf).
 
 
 
