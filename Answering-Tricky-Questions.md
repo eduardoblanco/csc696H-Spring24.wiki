@@ -137,6 +137,7 @@ Bhavya Sharma
 (Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
 
 
+
 ## Discussion Lead
 (First and Last Name, by Tuesday before class)
 
