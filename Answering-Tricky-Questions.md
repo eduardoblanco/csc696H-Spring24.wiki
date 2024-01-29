@@ -152,8 +152,81 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 ## Summarizer
 (Urvika Gola, by Tuesday)
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+### QuAC Overview
+- Dataset Name: QuAC 
+- Content: 14,000 dialogues (dialogs is a a sequence of QnA pairs), 100,000 questions.
+- Participants: Crowd workers imitating the role of students and teachers.
+- Goal: The primary goal for the models trained on the QuAC dataset is to effectively handle nuanced, context-rich conversations.
 
+### Dataset Creation
+Source: Wikipedia articles.
+
+#### How is their dataset creation method unique?
+- Interactive way.
+The student can only see the section's title and the first paragraph of the main article, whereas the teacher has full access to the entire section text. This setup creates a dynamic where the student explores the topic based on limited information, while the teacher guides and informs based on a more comprehensive view.
+- Realistic dialogue creation by crowd workers playing role of students and teachers.
+The authors do not follow previous dialog style QA datasets that semi-automatically generate questions.
+- Students do not know the answers to their questions prior to asking them, which lessens the role of string matching and simple paraphrasing in answering their questions. 
+
+#### Unique Challenges
+- Due to the Nature of Questions: Open-ended, context-dependent, sometimes unanswerable.
+- Due to real-life conversational and contextual nuances.
+
+#### Teacher's Role
+- The teache has full access to the section text, responds by selecting a specific span of text from the section instead of free text. This approach restricts the expressiveness of the teacher's answers but at the same time it simplifies the reliability of the evaluation process.
+- In addition to the answer, teachers adds three dialogue indicators:
+  1. Continuation (deciding whether to encourage follow-ups)
+  2. Affirmation (indicating 'yes', 'no', or 'neither')
+  3. Answerability (whether the question can be answered or not)
+
+#### Dialog Termination Condition
+Dialog terminates when there is no further relevant questions or specfically when the following conditions are met:
+- Until either twelve questions are answered.
+- Or, either the teacher or students opts to end the conversation.
+- Or, more than two questions are categorized unanswerable.
+
+#### Responses
+- Teachers are restricted to answering with specific excerpts from Wikipedia, not free text. They must select an answer as a continuous text span, defined by start and end points (i, j), within the section text.
+- To ensure the responses don't reveal too much information at once, the maximum length of an answer is set to 30 tokens.
+
+### Model’s performance on two different datasets:
+- On SQuAD, the model is close to human performance, lagging by only 6 F1 points. However, on QuAC, the gap widens significantly, with the model trailing 20 F1 points behind the human upper bound. 
+- Being "20 F1 points below" on QuAC suggests a significant performance drop. The model is less accurate in understanding QuAC's dialogues, which are more complex than the SQuAD dataset.
+- There's considerable room for improvement in handling the complexities of QuAC's context-rich, open-ended dialogue scenarios. 
+
+### Collection Details
+
+#### How was the data collected? 
+- Wikipedia articles with catergories such as people, culture, animal, people associated with event, geography, health, celebrity. 
+- Their pilot experiments showed that crowd workers had an easier time asking questions about
+people than about arbitrary topics, in large part because many topics require specialized knowledge to intelligently converse about.
+
+#### How were the dialogs collected?
+- The dialogs were collected using Amazon Mechanical Turk, with criteria for workers being fluency in English.
+- Quantity: Workers were incentivized to engage in longer dialogues as they were paid based on the number of dialogs. Dialogues with fewer than three question-answer pairs were discarded. On average, they paid $0.33 per question, increasing pay per question as dialogs got longer to encourage completion.
+- Quality: To ensure quality, the authors created a qualification task and allowed workers to report their partner for various problems. 
+
+### Train / Dev / Test Differences
+The number of questions in the training set is ~10X as compared to the development and test sets. This is because in the training phase, multiple dialogues about the same section are allowed, and since shorter sections are preferred by the workers. Workers tend to engage more with shorter sections, resulting in a greater quantity of data for model training.
+
+### Dataset Analysis
+- Answer Length: Answers in QuAC average 15 tokens, longer than SQuAD's 3-token answers, due to more open-ended questions in QuAC.
+- Question Complexity: Despite shorter questions than SQuAD, QuAC's questions are complex, requiring context and disallowing paraphrasing from the text.
+- Question Types: QuAC features a mix of question types, with a substantial portion being non-factoid (Factoid questions have simple facts as answers)  and contextually rich.
+- Dialog Context: The context of the dialog strongly influences the location of answers within the text, with early questions focusing on the start of the section. As students generally asked questions from beginning of a section. 
+- General to Specific: Dialogs tend to move from general to more specific questions, reflecting the information-seeking nature of the task.
+- Strategies for Unanswerable Questions: Students may ask for any interesting information when previous questions go unanswered, affecting the strategy for dialog continuation.
+
+### Evaluation
+This setup aims to predict not only the answer spans but also the dialogue acts that are critical for a model's success in simulating human-ly conversational abilities. The introduction of a new metric, the Human Equivalence Score (HEQ) provides a novel way to benchmark system outputs against human performance.
+
+### Results
+The results show that models incorporating dialogue context perform better, but there's still a significant gap compared to human performance, indicating room for improvement.
+
+### Related Work
+- QuAC builds on existing reading comprehension research, focusing on innovations like reducing lexical overlap and handling unanswerable questions.
+- QuAC differs from traditional models by using student curiosity to drive question sequences. 
+- QuAC’s distinctive use of asymmetric information between participants. This approach encourages more exploratory questioning, contrasting with datasets where both participants have equal information access.
 
 ## Scribe
 (Oghenevovwe Ikumariegbe, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
