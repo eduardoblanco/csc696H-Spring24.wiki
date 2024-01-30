@@ -139,9 +139,9 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 
 
 ## Discussion Lead
-(First and Last Name, by Tuesday before class)
+(Jay Schaffer, by Tuesday before class)
 
-(List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
+
 
 
 # Team B
