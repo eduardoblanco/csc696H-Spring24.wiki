@@ -141,7 +141,12 @@ Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/
 ## Discussion Lead
 (Jay Schaffer, by Tuesday before class)
 
-
+- A human performance score is usually provided as a sort of benchmark to meet in other tasks. Why isn’t there one here? Should there be one?
+- For an open domain setting, these naturally occurring questions seem pretty specific to certain topics…
+- Ultimately, is a dataset of 602 examples, only half of which containing questionable assumptions, large enough?
+- Why such poor performance on the verification tasks? Aren't these just straightforward questions?
+- Some questions in the dataset are arguably too general or ambiguous. For example, one question asks “when did horses stop being used,” and they flag this with a false assumption, explaining that “Horses are still used recreationally,” etc. This is fine, except for the fact that the initial question is missing context: used for what? Could there be merit to keeping such ambiguous questions, alongside other questions whose questionable assumptions are more black and white?
+- A great emphasis on introducing datasets to LLMs has been the theme of a few peers so far. What qualities constitute a good/bad dataset? Do we always hope for a dataset to display more room for improvement?
 
 
 # Team B
