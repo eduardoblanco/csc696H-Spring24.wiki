@@ -38,9 +38,9 @@ These are the main papers to be discussed. Teams will choose two papers from thi
 
 (Team A will choose a paper from "Interesting papers to be discussed" by the Tuesday before)
 
-> (Citation)
+> Sawan Kumar and Partha Talukdar. 2020. [NILE : Natural Language Inference with Faithful Natural Language Explanations](https://aclanthology.org/2020.acl-main.771). In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 8730–8742, Online. Association for Computational Linguistics.
 
-Justification: (Brief justification of the choice).
+Justification: The team wanted to look at techniques for improving explainability and traceability in LLM's.
 
 ## Team B choice
 
@@ -54,22 +54,22 @@ Justification: (Brief justification of the choice).
 
 # Team A
 
-> (Citation again)
+> Sawan Kumar and Partha Talukdar. 2020. [NILE : Natural Language Inference with Faithful Natural Language Explanations](https://aclanthology.org/2020.acl-main.771). In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 8730–8742, Online. Association for Computational Linguistics.
 
 ## Summarizer
-(First and Last Name, by the Thursday before)
+(Elliot Justice, by the Thursday before)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
 
 ## Presenter
-(First and Last Name by Tuesday before class)
+(Devesh Sawant Tuesday before class)
 
 (Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
 
 
 ## Discussion Lead
-(First and Last Name, by Tuesday before class)
+(Sarah Song, by Tuesday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
