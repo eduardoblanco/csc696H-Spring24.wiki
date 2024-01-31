@@ -236,9 +236,55 @@ The results show that models incorporating dialogue context perform better, but 
 (Oghenevovwe Ikumariegbe, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/16/2024
-(Minutes of the discussion from Tuesday)
+QA2: Question Answering with Questionable Assumptions
+* Natural questions comes preloaded with questionable assumptions - presuppositions that are false or unable to be verified. Refer to MArie Curie example in the paper.
 
+-> To motivate something, state things clearly. Captions should be written explicitly.
+-> 
+* Work done with Wikipedia article - fixed in context. This paper instead worked in an open-domain setting (support: so the QA model is more robust). They did not give a text to the model to retrieve answers from but instead expected the QA and general purpose LLMS to know the answer.
+QA2 input: Question, verify assumption
+Wiki paper input: Question & passage, verify assumption from the passage
+ *Definition: Expert annotators - the authors themselves. They additionally verify annotation by the crowdworkers.
 
+-> Reviewers' focus on payment of crowdworkers and what counts as a good pay.
+
+*CREPE paper - published around the same time, presented in the same conference, and better than current paper.
+
+* Evaluation tasks - E2E, binary classification and verification (assume an oracle). Difficulty goes down in that order. Bets models underperform in E2E
+* Section 2 defines questionable assumptions - bias a question author has that is taken as true. Examples in the section.
+
+* Definition: Answer type - a classifier telling what kind of answer is expected for a question, for example, a number, a named entiity, a date e.t.c . Back in the day, questions "always" had answers and it helped to know the type prior to answering the question.
+
+* Questionable assumptions: false presuppositions or unverifiable ones.
+
+* Definition: Epistemically biased - knowledge based or subjective, ingrained thoughts. For example, flat Earthers bias.
+
+* Weak point to say- it's difficult to distinguish between the presuppositions. "...distinguishing genuine presuppositions from epistemically biased propositions is empirically challenging."
+Rightly so, to just state that it does not matter distinguishing between them. 
+
+* Linguists: wh-questions include how
+
+* Definition: Naturalistic question - a question a human wrote because they genuinely wanted to know the answer, not being paid to ask a question
+
+* Issues with choice to use Google autocomplete API:
+**Small sample size. Questions extracted are not representative of the billions of questions asked to Google. It's not explicitly stated how the API goes from the billions of questions to the one shown
+** Several good questions with questionable assumptions are likely filtered out due to low frequency by the API
+** The more frequent questions are likely answerable.
+
+-> CREPE: crawled Reddit instead. An argument - Reddit is likely to be used as training corpus for most LLMS.
+-> Why use the API instead of existing QA datasets when the the dataset ended up being really small?
+
+*Are future events unverifiable? Example from paper : "when is steven universe s5 coming to hulu", even if a credible source posted that the show will be streamed on hulu on a certain date, plans change. Hence, it's probably unverifiable until it actually happens.
+More likely verifiable future events: independent sources quoting each other, elections. However, things could still happen.
+A verifiable future event: when the next leap year is?. However, it does not have a questionable assumption.
+Past events could also be unverifiable - how did dinosaurs die out?, what did George Washington do on a particular day?
+Argument: Perhaps an additional category called planned / promised for future events with possible questionable assumptions.
+
+-> Work showing the more you pay crowdworkers, the less quality the dataset will be due to increased number of spammers.
+
+*Argument: The paper did not make a training set also, but just a test set (hypothesize that it might be due to the small size of extracted questions - 6%). So, a smaller test set helps to evaluate faster.
+
+* 
 ### Minutes from Thursday, 01/18.2024
 (Minutes of the discussion from Thursday)
 
