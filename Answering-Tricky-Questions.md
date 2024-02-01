@@ -242,7 +242,7 @@ QA2: Question Answering with Questionable Assumptions
 > To motivate something, state things clearly. Captions should be written explicitly.
 * Work done with Wikipedia article - fixed in context. This paper instead worked in an open-domain setting (support: so the QA model is more robust). They did not give a text to the model to retrieve answers from but instead expected the QA and general purpose LLMS to know the answer.\
 QA2 input: Question, verify assumption \
-Wiki paper input: Question & passage, verify assumption from the passage \
+Wiki paper input: Question & passage, verify assumption from the passage 
 * Definition: Expert annotators - the authors themselves. They additionally verify annotation by the crowdworkers.
 
 > Reviewers' focus on payment of crowdworkers and what counts as a good pay.
