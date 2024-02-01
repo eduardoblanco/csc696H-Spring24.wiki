@@ -249,7 +249,7 @@ Wiki paper input: Question & passage, verify assumption from the passage \
 
 * CREPE paper - published around the same time, presented in the same conference, and better than current paper.
 
-* Evaluation tasks - E2E, binary classification and verification (assume an oracle). Difficulty goes down in that order. Bets models underperform in E2E
+* Evaluation tasks: E2E (end-to-end QA), and binary classification tasks - assumption detection and verification (assume an oracle). Difficulty goes down in that order. Bets models underperform in E2E
 * Section 2 defines questionable assumptions - bias a question author has that is taken as true. Examples in the section.
 
 * Definition: Answer type - a classifier telling what kind of answer is expected for a question, for example, a number, a named entity, a date e.t.c . Back in the day, questions "always" had answers and it helped to know the type prior to answering the question.
@@ -279,21 +279,58 @@ A verifiable future event: when the next leap year is?. However, it does not hav
 Past events could also be unverifiable - how did dinosaurs die out?, what did George Washington do on a particular day?
 Argument: Perhaps an additional category called planned / promised for future events with possible questionable assumptions.
 
-> Work showing the more you pay crowdworkers, the less quality the dataset will be due to increased number of spammers.
+> Work showing the more you pay crowdworkers, the less quality of the dataset due to increased number of spammers.
 
 * The paper did not make a training set also, but just a test set (hypothesize that it might be due to the small size of extracted questions - 6%). To their advantage, a smaller test set helps to evaluate faster.
 
 * CREPE had a training set. The benefit of having a training set is that you get better results with a model that is supervised for a particular task. \
-However, theres no need to train if it's really not needed.
+However, there's no need to train if it's really not needed.
 
 * The questions are gotten from a certain year and they picked models trained before then (Section 5.1).
 
 * Slight ambiguity in this sentence: Two annotators each annotated half of the data, and the two sets of annotations were additionally verified by the other annotator as well as a different third annotator (the verifier).
 Explained: The data is divided into two halves, say section 1 and section 2. Annotator A annotated section 1, annotator B annotated section 2. A checks section 2, B checks section 1 and annotator C checks section 1 and 2. 
 
-* Better ways to compute agreement than raw agreement. A raw agreement score of 88% is not much higher when random chance accounts for 50%.
+* Better ways to compute agreement (e.g. kappa) than raw agreement. A raw agreement score of 88% is not much higher when random chance accounts for 50%.
 (to be completed)
-### Minutes from Thursday, 01/18.2024
+
+* Of the 12,000 examples, only about 6% had a questionable assumption. A majority baselines classifier that detects questionable assumption would have gotten a high accuracy. Analogy: a classifier to predict the weather in Tucson that states "sunny" always would get a high accuracy. 
+
+* Hence, they artificially controlled size and created a balanced dataset- half of the questions have questionable assumptions and the other half does not. However, most of the questionable assumptions are false assumptions, not unverifiable assumptions.
+
+> Observation of topical expertise is obvious.
+
+* E2E answers compared to the gold output might not necessarily have follow up supporting points as in the example in Table 3. "They were held in 2018 and 2022."
+
+* E2E answers can be phrased in a variety of ways, hence the need for human evaluation. A human reviews the answer and decides if it is satisfactory.
+
+* Assumption detection - given a question, does it contain a questionable assumption?
+
+* Assumption verification - given a questionable assumption, can it be verified?
+
+> Ground truth evaluation - how do you know that two different answers are equally correct? Next week's theme on evaluation. All classification tasks do some mapping (putting things into labels).
+
+* Evaluating the models should have been simple. It's running experiments.
+Their goal is not to solve the problem, so no attempt to get better results with the models. Good outcome for them to show that the models are poor at the task.
+Similar to the temporal commonsense paper.
+
+> Baselines as fancy model. Many models evaluated in the first block. Argument: could be a response to a reviewer's comment.
+
+* Authors state that there's correlation between detection and E2E (do good on detection, likely to do good on E2E), but no significant correlation between verification and E2E. Argument : likely to just be a wild guess, no empirical evidence. Not recommended to write in a paper 
+
+* CREPE paper - good idea for comparison for the next class. Similar tasks but vey independent solutions.
+
+* Argument: Their work (evaluation of off-the-shelf models) could still be on the weaker side because the test set is very small.
+
+> Papers have been rejected for a small test set. 
+
+* Getting better numbers could be an interesting problem.
+* Problem idea: Detecting false assumptions about events the models have not seen (never pretrained on). Freezing models at a date and evaluate on facts seen beyond that date. For example, the Wikipedia page on Marie Curie would have likely been included in the pretraining data of the models evaluated on in the paper.
+
+* PS: Marie Curie example is a easy misunderstanding - she worked on radioactivity.
+
+
+### Minutes from Thursday, 01/18/2024
 (Minutes of the discussion from Thursday)
 
 
