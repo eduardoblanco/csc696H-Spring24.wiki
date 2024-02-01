@@ -46,11 +46,9 @@ Justification: The team wanted to look at techniques for improving explainabilit
 
 (Team B will choose another paper from "Interesting papers to be discussed" by the Thursday before)
 
+> Liyan Tang, Yifan Peng, Yanshan Wang, Ying Ding, Greg Durrett, and Justin Rousseau. 2023. [Less Likely Brainstorming: Using Language Models to Generate Alternative Hypotheses](https://aclanthology.org/2023.findings-acl.794). In Findings of the Association for Computational Linguistics: ACL 2023, pages 12532–12555, Toronto, Canada. Association for Computational Linguistics.
 
-> (Citation)
-
-Justification: (Brief justification of the choice).
-
+Justification: This is more recent paper regarding finding less likely outcomes for events.
 
 # Team A
 
@@ -115,17 +113,17 @@ Justification: (Brief justification of the choice).
 
 # Team B
 
-> (Citation again)
+> Liyan Tang, Yifan Peng, Yanshan Wang, Ying Ding, Greg Durrett, and Justin Rousseau. 2023. [Less Likely Brainstorming: Using Language Models to Generate Alternative Hypotheses](https://aclanthology.org/2023.findings-acl.794). In Findings of the Association for Computational Linguistics: ACL 2023, pages 12532–12555, Toronto, Canada. Association for Computational Linguistics.
 
 
 ## Summarizer
-(First and Last Name, by Tuesday)
+(Mayank Singh, by Tuesday)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
 
 ## Scribe
-(First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
+(MohammadHossein Rezaei, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/16/2024
 (Minutes of the discussion from Tuesday)
@@ -136,7 +134,7 @@ Justification: (Brief justification of the choice).
 
 
 ## Discussion Lead
-(First and Last name, by Thursday before class)
+(Reza (Rey) Sanayei, by Thursday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
