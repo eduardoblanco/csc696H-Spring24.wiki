@@ -8,7 +8,7 @@
 | 3 |  6 | Tu 1/30 | Answering tricky questions | Student 7 | Student 8 | Student 9 |
 |   |  7 | Th 2/1  | | | | | Student 10 | Student 11 | Student 12 |
 | 4 |  8 | Tu 2/6  | Natural language inference | Student 6 | Student 5 | Student 4 |
-|   |  9 | Th 2/8  | | | | | Student 1 | Student 2 | Student 3 |
+|   |  9 | Th 2/8  | | | | | Student 3 | Student 2 | Student 1 |
 | 5 | 10 | Tu 2/13 | Ground Truth, Ground Truths, and Evaluation | Student 10 | Student 11 | Student 12 |
 |   | 11 | Th 2/15 | | | | | Student 7 | Student 8 | Student 9 |
 | 6 | 12 | Tu 2/20 | Language and Other Modalities | Student 2 | Student 3 | Student 1 |
