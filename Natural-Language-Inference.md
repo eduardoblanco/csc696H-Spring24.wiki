@@ -60,6 +60,24 @@ Justification: (Brief justification of the choice).
 (Elliot Justice, by the Thursday before)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+### Introduction 
+- The authors explain that they want to create an LLM model that generates a natural language explanation in order to help interrogate how a model reached its conclusion. 
+- They also want to make explantions is a way that they can test/verify how "faithful" a prediction (i.e final model output) when compared to the explanation
+- Authors claim that they generate explanations for each possible decision (Q: what is the "decision"? this sample space seems infinite)
+- They want their technique to not degrade model accuracy while also limit the models sensitivity to the explanation when making the final prediction
+
+### Related Work
+- Definition of "faithfulness": How well the generated explanations correlate with the models decision making
+- `Camburu et. al (2018)` propose going from **premise -> explanation -> label**, in essence biasing their final label on the quality of their explanation  and cite a second paper that shows the explanations generated are more often not consistent with original input
+- Authors complain that making interpretable models is hard, and that others works like Camburu don't impove anything in this area
+- Other works cited mention how the explanation(s) can be used for Q/A systems and computer vision image classification tasks 
+
+### Background + data and model selections
+- Authors choose the Stanford NLI data set because they wanted premise-hypothesis pairs along with a agumentation of this same data set (eSNLI) which include explanations
+- For generating the explanations as part of their model architecture, they choose GPT 2 (GPT 3 was released around the time the paper was published) because they liked its encoder/decoder for text generation and its pre-training ability
+- For determining the explanation classification they choose RoBERTa but don't really explain why, though it seems they wanted a self-supervised learning model
+
+### 
 
 
 ## Presenter
