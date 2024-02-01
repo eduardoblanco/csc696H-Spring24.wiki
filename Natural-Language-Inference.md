@@ -76,8 +76,29 @@ Justification: (Brief justification of the choice).
 - Authors choose the Stanford NLI data set because they wanted premise-hypothesis pairs along with a agumentation of this same data set (eSNLI) which include explanations
 - For generating the explanations as part of their model architecture, they choose GPT 2 (GPT 3 was released around the time the paper was published) because they liked its encoder/decoder for text generation and its pre-training ability
 - For determining the explanation classification they choose RoBERTa but don't really explain why, though it seems they wanted a self-supervised learning model
+- Though not mentioned in this section, they also choose a third data set `MNLI` for a test data set (section 5) while SNLI/eSNLI are used for training
 
-### 
+### Architecture Description 
+- Explain that their approach is to have a model that takes `prediction = model(premise, hypothesis, explanationGenerator(premise, hypothesis))` unlike other models described in **Related Work** which follow a `prediction = model(explanationGenerator(premise, hypothesis))` pattern
+- Explanations fall under three classes: Entailment, contradiction, or neutral (see appendix B for examples of these classes)
+- Authors state that the `explanattion -> label`, the explanations are not the real reason for the models prediction. Their counter arugment is that you can't really test how sensitive these models are to the quality of the explanation but their approach can
+- Authors architecture (NILE) takes a (premise, hypothesis), use a model (GPT 2) to generate an explanation for each of the 3 classes, then use another model (RoBERTa) to figure out which explanation best fits the (premise, hypothesis) before finally giving (premise, hypothesis, best explanation) over to the model that preforms whatever task you want (i.e a Q/A model)
+- Claim: This approach somehow prevents the architecture from producing degenerate explanation 
+- They investigate a few different combinations (figure 3) for how to process the generated explanations to select a "best fit", including one that allows for missing explanations 
+- They describe an alternative approach NILE-NS (ns = negative sampling) in order explore a potential majority-vote bias in the base NILE
+- They describe another approach NILE-PH, where their explanation classifier does not get to use the (premise, hypotheis) to make its predictions 
+
+### Experiments
+- They test 8 different combinations of the NILE architecture and compare it against 2 baselines on the SNLI and MNLI data sets. MNLI was chosen as an additional test set to compare how well the models generalize
+- They cherry pick 100 predictions from both set, and do human evaluation (5 non-experts in NLP, no discussion on how chosen/qualifications)
+- Overall, their results are that NILE and its varints preform better than the ETPA baseline, and have comparable performance to the SemBERT baseline on SNLI, while NILE generally 3% better accuracy, though NILE-PH was the lowest preforming of the NILE variants
+- They also report that the NILE-NS and base NILE variants have much betteraccuracy to the ETPA baseline (SemBERT not evaluated) on MNLI, while NILE-PH only preforms as well as the baseline
+- The report results of how well NILE and NILE-NS behave when the explanation is modified to test how sensitive the system is the the explanations they generate (Table 3 and 4) , the explanations are modified by choosing another explanation at random and replacing it. The NILE-NS variant was least sensitive to this (i.e, preformed better)
+- Though authors wanted to test "faithfulness" of the explanations for the model predictions, the only evaluation of this seems to be the 100 human evaluated samples
+
+### Conclusion 
+"NILE is great, and it makes the model results more testable/verifiable/explainable for humans"
+
 
 
 ## Presenter
