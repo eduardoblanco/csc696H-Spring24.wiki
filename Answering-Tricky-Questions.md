@@ -249,7 +249,7 @@ Wiki paper input: Question & passage, verify assumption from the passage
 
 * CREPE paper - published around the same time, presented in the same conference, and better than current paper.
 
-* Evaluation tasks: E2E (end-to-end QA), and binary classification tasks - assumption detection and verification (assume an oracle). Difficulty goes down in that order. Bets models underperform in E2E
+* Evaluation tasks: E2E (end-to-end QA), and binary classification tasks - assumption detection and verification (assume an oracle). Difficulty goes down in that order. Best models underperform in E2E
 * Section 2 defines questionable assumptions - bias a question author has that is taken as true. Examples in the section.
 
 * Definition: Answer type - a classifier telling what kind of answer is expected for a question, for example, a number, a named entity, a date e.t.c . Back in the day, questions "always" had answers and it helped to know the type prior to answering the question.
@@ -274,9 +274,8 @@ Rightly so, to just state that it does not matter distinguishing between them.
 * Why use the API instead of existing QA datasets when the the dataset ended up being really small?
 
 * Are future events unverifiable? Example from paper : "when is steven universe s5 coming to hulu", even if a credible source posted that the show will be streamed on hulu on a certain date, plans change. Hence, it's probably unverifiable until it actually happens.
-More likely verifiable future events: independent sources quoting each other, elections. However, things could still happen.
-A verifiable future event: when the next leap year is?. However, it does not have a questionable assumption.
-Past events could also be unverifiable - how did dinosaurs die out?, what did George Washington do on a particular day?
+More likely verifiable future events: independent sources quoting each other, elections. However, things could still happen.  
+A verifiable future event: when the next leap year is? However, it does not have a questionable assumption. Past events could also be unverifiable - how did dinosaurs die out?, what did George Washington do on a particular day?  
 Argument: Perhaps an additional category called planned / promised for future events with possible questionable assumptions.
 
 > Work showing the more you pay crowdworkers, the less quality of the dataset due to increased number of spammers.
@@ -365,7 +364,7 @@ Most models perform badly, around 50%
 * Three dialog acts to guide the conversation: follow up, maybe follow up, no follow up
 * Answers are considered gold answers because teacher's answers are spans from the section.
 
-> Evaluation metric considering that teacher's answers could have been different, that is, two teachers could select different spans. For example, in response to first question in the Daffy Duck example, one teacher's answer could have been "first appeared in Porky’s Duck Hunt", while another could say "Porky’s Duck Hunt" \
+> Evaluation metric considering that teacher's answers could have been different, that is, two teachers could select different spans. For example, in response to first question in the Daffy Duck example, one teacher's answer could have been "first appeared in Porky’s Duck Hunt", while another could say "Porky’s Duck Hunt".  
 In the real world, people do not just quote Wikipedia. Instead, abstractive answers (one's own wordings) are more common.
 
 > Make sure you define success early on in your project
@@ -390,9 +389,8 @@ Argument: No follow-up could have led to end of scene in a dialog (reference to 
 > If you display a figure, you need to able to explain it for others to follow
 
 * Figure 5 - importance of context.
-    * (a) shows that most of the questions asked in the first few turns have answers in the first parts of the paragraph (first few chunks). \ Turns 4&5 always have no answers response from teachers - strange. 
-Argument: The teacher-student dialog does not guide the conversation well enough to be informative (completely missing the middle chunks). There might also not be enough domain knowledge for the students to ask questions effectively.
-\ The remaining turns usually have answers in the last few chunks of the section or no answers. \
+    * (a) shows that most of the questions asked in the first few turns have answers in the first parts of the paragraph (first few chunks). Turns 4&5 always have no answers response from teachers - strange. Argument: The teacher-student dialog does not guide the conversation well enough to be informative (completely missing the middle chunks). There might also not be enough domain knowledge for the students to ask questions effectively.  
+The remaining turns usually have answers in the last few chunks of the section or no answers. 
     * (b) shows diagonal steps - they do not go back-and-forth across the answer chunks for answers to a question. Argument: students are limited in context and therefore likely do not dig deep. Sections could be made up of paragraphs. Choice of section is likely because it is easier to work with.
     * (c) is a compressed version of (a)
     * (d) Reading: 21.6% of dialog visited 4 unique answer chunks
