@@ -404,7 +404,7 @@ The remaining turns usually have answers in the last few chunks of the section o
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
-This is the slide I use for the discussion.
+This is the [csc696_discussion_ans_tricky_questions.pdf](https://github.com/eduardoblanco/csc696H-Spring24/files/14145098/csc696_discussion_ans_tricky_questions.pdf) I use for the discussion.
 
 1. How diverse the QA dataset should be in terms of different topic inclusion? Is the size of the dataset enough for training the models to handle questionable assumptions?
 2. What qualities constitute a good/bad dataset? Do we always hope for a dataset to display more room for improvement?
