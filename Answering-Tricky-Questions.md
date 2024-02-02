@@ -292,7 +292,7 @@ However, there's no need to train if it's really not needed.
 Explained: The data is divided into two halves, say section 1 and section 2. Annotator A annotated section 1, annotator B annotated section 2. A checks section 2, B checks section 1 and annotator C checks section 1 and 2. 
 
 * Better ways to compute agreement (e.g. kappa) than raw agreement. A raw agreement score of 88% is not much higher when random chance accounts for 50%.
-(to be completed)
+
 
 * Of the 12,000 examples, only about 6% had a questionable assumption. A majority baselines classifier that detects questionable assumption would have gotten a high accuracy. Analogy: a classifier to predict the weather in Tucson that states "sunny" always would get a high accuracy. 
 
@@ -331,8 +331,75 @@ Similar to the temporal commonsense paper.
 
 
 ### Minutes from Thursday, 01/18/2024
-(Minutes of the discussion from Thursday)
+Comparison between QA2 and QUAC and some questions.
 
+**QA2 paper**
+* Questions where assumptions in the question is false. Refer to Marie Curie example from the paper.
+* To prepare the dataset, they
+    * collected questions with Google Autocomplete API
+    * did some filtering while obtaining the questions
+    * crowdsourced to identify assumptions
+    * verified by expert annotation
+        - provided extractive evidence from online sources
+        - transformed questions for verification
+
+> Can get additional free data by swapping wh-question type in the QA2 dataset. For example, where or why instead of when in the Marie Curie example. Argument: might have filtered out such questions since authors claimed to filter out duplicates.\
+Also, we do not know if most questions were on scientists discovering things.
+
+* Evaluation (in order of difficulty, most difficult first)
+    * End-to-end abstractive QA: the actual question
+    * Detection: detect if there's a questionable assumption in a question
+    * Verification: verify the assumption factually
+Most models perform badly, around 50%
+
+* Conclusion:
+    * Introduced an evaluation set for QA systems to robustly handle questions with questionable assumptions in an open-domain setting. Argument: No distribution shown for the domains their dataset encompasses.
+    * Serves as a benchmark
+    * Most models perform badly on detection.
+
+**QUAC**
+* In comparison with QA2, crowdworkers create the questions.
+* Two types of crowdworkers: 
+    * teachers: guides the dialog and answers questions. The teachers have access to the whole Wikipedia section that's being discussed.
+    * students: ask questions. The students have access to only the title of the section and the first paragraph of the main article.
+* Three dialog acts to guide the conversation: follow up, maybe follow up, no follow up
+* Answers are considered gold answers because teacher's answers are spans from the section.
+
+> Evaluation metric considering that teacher's answers could have been different, that is, two teachers could select different spans. For example, in response to first question in the Daffy Duck example, one teacher's answer could have been "first appeared in Porky’s Duck Hunt", while another could say "Porky’s Duck Hunt" \
+In the real world, people do not just quote Wikipedia. Instead, abstractive answers (one's own wordings) are more common.
+
+> Make sure you define success early on in your project
+
+* Comment: Later in the paper, teachers just gave start and end indices instead of spans. Also, students initially started with just knowing the title of the Wikipedia section. Was not very helpful since students didn't know what to ask.
+
+> Evaluation could be tricky in cases where using exact match does not apply easily. Tomayto, tomayto paper on evaluation (in 2 weeks according to the schedule).
+
+* Follow-up choices guide the dialog which also has an effect of the number of turns.
+
+> Table 1. As an author, you get to define all columns, just make sure you are the only one that checks all as in QUAC's Table 1.
+
+> Stretch of word : dialog acts. Back in the day, dialog acts were categorization of underlying reasons of the turn, for example, if a turn is asking for more details or is providing an example. According to Table 1, multi turn does not entail dialog acts, so it's something different.
+Argument: No follow-up could have led to end of scene in a dialog (reference to plays), might be why it's called dialog acts. What is referred to as Dialog Acts in QUAC could have just been called change of topic, the categories are pretty short for dialog acts.
+
+* Suspicious point: average tokens/question is the same across all dataset splits - what are the chances? Also questions/dialog and % unanswerable have numbers that are very close across all splits.
+
+* Reiterating: sections refer to sections in a Wikipedia article. Answer chunks refer to splits of the section. Each section is divided into 12 answer chunks. Section chunk might have been a less confusing term compared to answer chunk (probably called that way because the answer to a question is in that chunk).
+
+> Statistics for datasets, demography is usually used for people.
+
+> If you display a figure, you need to able to explain it for others to follow
+
+* Figure 5 - importance of context.
+    * (a) shows that most of the questions asked in the first few turns have answers in the first parts of the paragraph (first few chunks). \ Turns 4&5 always have no answers response from teachers - strange. 
+Argument: The teacher-student dialog does not guide the conversation well enough to be informative (completely missing the middle chunks). There might also not be enough domain knowledge for the students to ask questions effectively.
+\ The remaining turns usually have answers in the last few chunks of the section or no answers. \
+    * (b) shows diagonal steps - they do not go back-and-forth across the answer chunks for answers to a question. Argument: students are limited in context and therefore likely do not dig deep. Sections could be made up of paragraphs. Choice of section is likely because it is easier to work with.
+    * (c) is a compressed version of (a)
+    * (d) Reading: 21.6% of dialog visited 4 unique answer chunks
+
+* The graph in Figure 6 mostly flat. Other than yes/no questions, other questions are not impacted by turn number.
+
+(to be completed)
 
 ## Discussion Lead
 (Saiful Islam Salim, by Thursday before class)
