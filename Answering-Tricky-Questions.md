@@ -404,6 +404,14 @@ The remaining turns usually have answers in the last few chunks of the section o
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
+This is the  I use for the discussion.
+
+1. How diverse the QA dataset should be in terms of different topic inclusion? Is the size of the dataset enough for training the models to handle questionable assumptions?
+2. What qualities constitute a good/bad dataset? Do we always hope for a dataset to display more room for improvement?
+3. Why such poor performance on the verification tasks? Aren't these just straightforward questions? How to improve the models’ performance on (QA)2 dataset?
+4. Why topical expertise is needed in detecting questionable assumptions and categorizes the types of these assumptions?
+5. Why the performance on HEQ-Q and HEQ-D is low comparative to other cases?
+6. What are the other types of questions where the LLMs may fail to provide correct or justifiable answers?
 
 ### Additional papers on the topic
 
