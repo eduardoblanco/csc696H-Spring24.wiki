@@ -235,7 +235,7 @@ The results show that models incorporating dialogue context perform better, but 
 ## Scribe
 (Oghenevovwe Ikumariegbe, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
-### Minutes from Tuesday, 01/16/2024
+### Minutes from Tuesday, 01/30/2024
 QA2: Question Answering with Questionable Assumptions
 * Natural questions comes preloaded with questionable assumptions - presuppositions that are false or unable to be verified. Refer to Marie Curie example in the paper.
 
@@ -329,7 +329,7 @@ Similar to the temporal commonsense paper.
 * PS: Marie Curie example is a easy misunderstanding - she worked on radioactivity.
 
 
-### Minutes from Thursday, 01/18/2024
+### Minutes from Thursday, 02/01/2024
 Comparison between QA2 and QUAC and some questions.
 
 **QA2 paper**
@@ -375,10 +375,10 @@ In the real world, people do not just quote Wikipedia. Instead, abstractive answ
 
 * Follow-up choices guide the dialog which also has an effect of the number of turns.
 
-> Table 1. As an author, you get to define all columns, just make sure you are the only one that checks all as in QUAC's Table 1.
+> Table 1. As an author, you get to define all columns, just make sure you are the only one that checks all, as in QUAC's Table 1.
 
 > Stretch of word : dialog acts. Back in the day, dialog acts were categorization of underlying reasons of the turn, for example, if a turn is asking for more details or is providing an example. According to Table 1, multi turn does not entail dialog acts, so it's something different.
-Argument: No follow-up could have led to end of scene in a dialog (reference to plays), might be why it's called dialog acts. What is referred to as Dialog Acts in QUAC could have just been called change of topic, the categories are pretty short for dialog acts.
+Argument: No follow-up could have led to end of scene in a dialog (reference to plays), might be why it's called dialog acts. What is referred to as Dialog Acts in QUAC could have just been called Change of Topic, the categories are pretty short for dialog acts.
 
 * Suspicious point: average tokens/question is the same across all dataset splits - what are the chances? Also questions/dialog and % unanswerable have numbers that are very close across all splits.
 
@@ -397,7 +397,59 @@ The remaining turns usually have answers in the last few chunks of the section o
 
 * The graph in Figure 6 mostly flat. Other than yes/no questions, other questions are not impacted by turn number.
 
-(to be completed)
+* Evaluation between different models, and human performance as well.
+    * Which column is the best? Possibly F1 (all)
+    * Table 4. Columns 2-4 are the different subtasks. F1 column is done over filtered data to remove pairs with low agreement. F1 (all) does not have this filter. (Section 5.4)
+    * Human performance is quite low (74.6 F1). There could be reviews that say that the task isn't very good if humans can't solve it.
+    * Why do they use F1 instead of accuracy when the gold answer is a span from the Wikipedia article? 
+ > Could be problematic because the token-level F1 penalizes based on overlaps with the gold answer. For example, in the first question from the Daffy Duck section, if a system answers "first appeared in" and the gold answer is "first appeared in Porky’s Duck Hunt", the system would get a precision of 1 (all tokens in the span are relevant) and a recall of 3/7 (3 relevant tokens retrieved out of all relevant tokens - tokenized) resulting in an F1 score of 0.6. However, such an answer should receive a score of 0, as it does not contain any truly useful information.
+
+* Question on page 6, last few lines starting on the left side: "...however, since many questions have multiple valid answers, this metric varies significantly with the number of reference annotations. To make oracle human and system performance comparable, given n references, we report the average of the maximum F1 computed from each n − 1 subset with respect to the heldout reference." What does it mean?
+> Multiple valid answers is good, even with spans. For example, answers to when was Marie Curie born? Valid answers from a Wikipedia section are "on 7 November 1867", "7 November 1867", "November 1867", "1867".  
+> Not good practice to write sentences longer than 3 lines.
+Question in training have one gold answer but dev and test have multiple. Argument: likely in an effort to save money. However, it is good to train with whatever and evaluate with more realistic samples as they did. In real world, answers to questions can be phrased in multiple ways.    
+> Empirical question as to if it's better to have more dialogs with a teacher-student pair as they did or to have a longer dialog with one teacher and multiple students.  \
+Comment: Parallelized the process of asking and answering questions because it took too much time for students to ask and for teachers to answer back.
+
+> It's way cooler to get dialog because people genuinely want to learn, not because they are paid to.
+
+Back to the question about page 6's sentence, why have a n-1 holdout when computing maximum validation?
+Comment: To do a form of cross validation. There are n responses and a single system answer, so the maximum F1 is computed for each n-1 subset and an average is computed. 
+* Oracle human is the human upper bound (human performance in Table 4), n references refer to gold answers.
+> Not a good idea to refer to the same thing differently in the same paper.
+> Rephrasing the sentence: "in order to compare the n references in QUAC and a single prediction by the system, we report the average of the maximum F1 computed from each n-1 subset with respect to the heldout reference".
+
+* Are there false assumptions in the dataset?
+    * Teachers get to say "no answer" (unverifiable in context - Wikipedia section). However, no answer could include more than just unverifiable assumption.
+    * In contrast, QA2 did not have a reference passage.
+    * Can get questions with questionable assumption cheaply by transforming their questions that have No as their answer (probably on other QA datasets as well). For example, the question, Was he the star (still referring to the dialog from the Daffy Duck section) to When was Daffy Duck the star in Porky’s Duck Hunt? However, an automatic system for this would be difficult as the transformations can lead to nonsensical questions. Each question would need to be reviewed. So, while it's easier than collection QUAC (crowdsourcing), there's still some work to be done.
+
+**Discussion Lead's Questions**
+* How diverse should QA datasets be?
+   * QA2 does not mention its domain distribution
+   * QUAC has filters to remove non-person entities, so its domain is limited to people or anthropomorphic characters. Its questions likely do not apply to a company, for example. A model trained on QUAC would likely also not do so well with questions on countries, for example, because it has never seen such example while training.
+   * Comment: Students find it easier to ask questions about people.
+   * Comment: Could also depend on the end goal. For example, a healthcare model (eg one to assist an oncologist in detecting cancer) likely does not need sports news data.
+   > Idea: Adapt QUAC to include other topics, that is, make its domain much broader. Wikipedia has different topics, not just on people.
+
+* Is the size of the dataset enough for training the models to handle questionable assumptions?
+    * QA2 had 602 questions
+    * QUAC had about 14K dialogs, and close to 100K questions. Pays them that they train on the questions not the dialogs.
+    * A good size for a dataset in general:
+        * Empirical choice - go into training blindly and test
+        * Test set is more important, 500-1000 examples is reasonable.. You can get by without a training set but not without a test set.  The test set is needed as a benchmark, while after training the model, the training set is not used.
+        * No rule of thumb really. In principle, as long as you see benefits it's worth annotating. 
+        * CREPE is substantially more, in the thousands. 
+* What qualities constitute a good/bad dataset?
+    * Sanity checks need to show a bad performance for a new dataset to be worth it.
+    * New datasets need to show that cookie-cutter models do not solve their tasks.
+    > Do not include a model that solves the problem in your paper while writing it.
+
+* QA2: Why such poor performance on the verification tasks? 
+    * Need good knowledge of the world to answer
+    > Idea: Lack of entailments of an assumption with a respective section or article can be a way of verifying that the assumption is false. \
+Idea 2: Can search on Google and use the resulting Wikipedia page as context. The model can then be prompted, given this Wikipedia article, is this statement true. The number should go up.  \
+Idea 3: The question can be broken into atomic statements and verification could be done based on that. For example, in the Marie Curie example, "discovered Uranium" is an atomic statement that could be used in a Google search "who discovered uranium". The answer of this would have helped to verify the false assumption that Marie Curie discovered Uranium.
 
 ## Discussion Lead
 (Saiful Islam Salim, by Thursday before class)
