@@ -447,7 +447,7 @@ Comment: To do a form of cross validation. There are n responses and a single sy
 
 * QA2: Why such poor performance on the verification tasks? 
     * Need good knowledge of the world to answer. 72 percent is pretty high. Comment: The model was able to compress the knowledge of the world somewhat.
-    > Idea: Lack of entailments of an assumption with a respective section or article can be a way of verifying that the assumption is false. \
+    * Idea: Lack of entailments of an assumption with a respective section or article can be a way of verifying that the assumption is false. \
 Idea 2: Can search on Google and use the resulting Wikipedia page as context. The model can then be prompted, given this Wikipedia article, is this statement true. The accuracy should go up.  \
 Idea 3: The question can be broken into atomic statements and verification could be done based on that. For example, in the Marie Curie example, "discovered Uranium" is an atomic statement that could be used in a Google search "who discovered uranium". The answer of this would have helped to verify the false assumption that Marie Curie discovered Uranium.
 
