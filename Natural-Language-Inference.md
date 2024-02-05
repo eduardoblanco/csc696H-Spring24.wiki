@@ -83,7 +83,7 @@ Justification: This is more recent paper regarding finding less likely outcomes 
 - Authors architecture (NILE) takes a (premise, hypothesis), use a model (GPT 2) to generate an explanation for each of the 3 classes, then use another model (RoBERTa) to figure out which explanation best fits the (premise, hypothesis) before finally giving (premise, hypothesis, best explanation) over to the model that preforms whatever task you want (i.e a Q/A model)
 - Claim: This approach somehow prevents the architecture from producing degenerate explanation 
 - They investigate a few different combinations (figure 3) for how to process the generated explanations to select a "best fit", including one that allows for missing explanations 
-- They describe an alternative approach NILE-NS (ns = negative sampling) in order explore a potential majority-vote bias in the base NILE
+- They describe an alternative approach NILE-NS (ns = negative sampling) that does not use negative sampling (despite its name) in order explore a potential majority-vote bias in the base NILE
 - They describe another approach NILE-PH, where their explanation classifier does not get to use the (premise, hypotheis) to make its predictions 
 
 ### Experiments
