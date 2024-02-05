@@ -79,11 +79,11 @@ Justification: This is more recent paper regarding finding less likely outcomes 
 ### Architecture Description 
 - Explain that their approach is to have a model that takes `prediction = model(premise, hypothesis, explanationGenerator(premise, hypothesis))` unlike other models described in **Related Work** which follow a `prediction = model(explanationGenerator(premise, hypothesis))` pattern
 - Explanations fall under three classes: Entailment, contradiction, or neutral (see appendix B for examples of these classes)
-- Authors state that for the `explanation -> label` paper , the explanations are not the real reason for the models prediction. Their counter argument is that you can't really test how sensitive these models are to the quality of the explanation but their approach can. We interpret the reason as being that because the related work does `prediction = model(explanationGenerator(premise, hypothesis))`, perturbing the generated explanation is the same ae perturbing the original premise/hypothesis pair. Where as in NILE, the explanation is just an additional input to the final predictor.
+- Authors state that the `explanattion -> label`, the explanations are not the real reason for the models prediction. Their counter arugment is that you can't really test how sensitive these models are to the quality of the explanation but their approach can
 - Authors architecture (NILE) takes a (premise, hypothesis), use a model (GPT 2) to generate an explanation for each of the 3 classes, then use another model (RoBERTa) to figure out which explanation best fits the (premise, hypothesis) before finally giving (premise, hypothesis, best explanation) over to the model that preforms whatever task you want (i.e a Q/A model)
 - Claim: This approach somehow prevents the architecture from producing degenerate explanation 
 - They investigate a few different combinations (figure 3) for how to process the generated explanations to select a "best fit", including one that allows for missing explanations 
-- They describe an alternative approach NILE-NS (ns = negative sampling) that does not use negative sampling (despite its name) in order explore a potential majority-vote bias in the base NILE
+- They describe an alternative approach NILE-NS (ns = negative sampling) in order explore a potential majority-vote bias in the base NILE
 - They describe another approach NILE-PH, where their explanation classifier does not get to use the (premise, hypotheis) to make its predictions 
 
 ### Experiments
@@ -108,7 +108,11 @@ Justification: This is more recent paper regarding finding less likely outcomes 
 ## Discussion Lead
 (Sarah Song, by Tuesday before class)
 
-(List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
+1. One reason the authors chose NLI as the task was due to its availability of the dataset. Are there other tasks in NLP that has human explanations annotated, and if so do those tasks also focus on the aspect of explainability? Which NLP tasks benefit from focusing on the faithfulness?
+2. The previous ExplainThenPredict approach is not natural to test the model's sensitivity to explanations because it is possible to infer the **form** of the explanation to determine the label. Is it possible to train Gpre such that it does not have bias to the label-specific forms? 
+3. During finetuning of G, why is the loss function used over only the explanation tokens?
+4. To prevent bias of the explanation forms, NILE adds negative explanations and require the model to score valid instance-explanation pairs higher. How can we detect that a model is having bias, and what are some other methods to prevent biases? 
+5. For LLMs, we often saw from previous papers that the performance can depend on the prompting template, or how much context you give in the prompt, making the model performance seem 'unstable'. How is the faithfulness of LLMs being measured? 
 
 
 # Team B
