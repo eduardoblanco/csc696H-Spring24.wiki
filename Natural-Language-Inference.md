@@ -101,8 +101,8 @@ Justification: This is more recent paper regarding finding less likely outcomes 
 
 ## Presenter
 (Devesh Sawant Tuesday before class)
-
-(Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
+https://drive.google.com/drive/folders/1SOlgmzst1AP90w2OqKlCxW0DKyK9SDsq?usp=sharing
+Annotated paper and slide for reference.
 
 
 ## Discussion Lead
