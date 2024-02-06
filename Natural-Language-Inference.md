@@ -114,8 +114,9 @@ Annotated paper and slide for reference.
 4. To prevent bias of the explanation forms, NILE adds negative explanations and require the model to score valid instance-explanation pairs higher. How can we detect that a model is having bias, and what are some other methods to prevent biases? 
 5. For LLMs, we often saw from previous papers that the performance can depend on the prompting template, or how much context you give in the prompt, making the model performance seem 'unstable'. How is the faithfulness of LLMs being measured? 
 6. The performance of the append explanation processor architecture seems to be better than the others in both the in-domain and out-of-domain evaluations. What could be the reason here? apparently more information on all three labels seem to be useful for LLMS, but they could just be learning biases?
-7. In the in-domain evaluation, they used only the SemBERT model for comparison. Its not immediately clear why they chose 2 (other is ETPA). ALso why only SemBERT? Are these two enough? what other kinds of models would have provided a better evaluation?
+7. In the in-domain evaluation, they used only the SemBERT model for comparison. Its not immediately clear why they chose 2 as the baselines (other is ETPA). ALso why only SemBERT? Are these two enough? what other kinds of models would have provided a better evaluation?
 8. When using MNLI to test NILE's generalization capability, they use Dev (matched) and Dev-mm (mismatched). What are the differences of these two dev sets?
+9. Are the definitions for fatifhfullness and robustness identical? Or is there any difference? Do you think these parameters are the right choice for the problem? What else can be measured?
 
 # Team B
 
