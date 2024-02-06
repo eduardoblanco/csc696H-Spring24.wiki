@@ -126,6 +126,60 @@ Justification: This is more recent paper regarding finding less likely outcomes 
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
+### Introduction
+- The authors build a system to output less likely consequences of given scenarios.
+- 'Less likely' can have two meanings:
+  - Events that are likely to happen but less likely compared to other events.
+  - Events that are impossible but become likely if there is a change in the circumstances.
+- The system 'Brainstorm' is a text generation framework that generates possible outcomes when given a scenario. The authors utilize an indicator variable to tell their system when to generate a likely vs a less likely event.
+-  They use two commonsense reasoning datasets for evaluation and also, build a brain MRI reasoning dataset to evaluate their system with the help of a neurologist.
+
+### Problem Setting
+- Given a premise x = "Tom goes to the gym every day", the authors want to generate a likely outcome like "he becomes healthy" and a less likely outcome like "he gets promotion" depending on a provided indicator variable.
+- "Less likely" means less likely event by human standards. For the model, it is still a likely outcome given the indicator.
+
+### Methodology
+- The authors optimize for three objectives:
+  - Cross Entropy Loss - This is the standard maximum likelihood estimation loss for next token prediction.
+  - Margin Loss - With this loss, they want to assign a lower probability to a human reference output if the indicator is flipped compared to the assigned probability when the indicator was the original value.
+  - Similarity Loss - The goal of this loss is to teach the model the relationship between an indicator and its matching human reference y by contrasting it with human references for the other indicator. When contrastive hypotheses examples aren't available, the authors modify this loss to only work with encoder representations.
+- The final training objective is a linear combination of the above mentioned losses. They call their new model "Brainstorm". They also train a second model Brainstorm' when contrastive examples aren't available that uses the modified similarity loss mentioned above.
+- Baselines -
+  - Training-time methods - These methods depend on some logic during training-time to control output generation.
+    - MLE and MLE-LL - Models trained with only the standard cross-entropy loss. MLE is trained on both 'likely' and 'less likely' events depending on an indicator variable. MLE-LL is only trained on "less likely" events data.
+    - Quark - The current state-of-the-art method. It consists of an LM that is trained to generate text with fewer undesirable properties with the help of a reward function.
+  - Decoding-time methods - These methods depend on changing the probability of generated text to match some constraints.
+    - DExperts - This method combines the logit probabilities of multiple models to modify the probabilities of output tokens.
+    - CD (Contrastive Decoding) - Two models - one trained on 'likely' events and the other trained on 'less likely' events are combined to factor out the tendency of the model trained with 'less likely' events to generate 'likely' events.
+
+### Experimental Settings
+- Commonsense Reasoning
+  - ART - This dataset tests abductive reasoning skills. Each instance in the dataset consists of two observations O1 and O2 where O2 follows O1 and, a likely and a less likely event which happen between the O1 and O2. The goal is to generate a likely event given O1 and O2.
+  - E-CARE - This dataset tests causal reasoning skills. Each instance consists of a premise, a likely and a less likely event, and a causal explanation of the likely event. The goal is pick the likely event of the two provided events, and provide an explanation for the choice.
+- In this paper, the authors ask their models to generate "less likely" events given the instances from the two datasets and then, calculate the fraction of the outputs that are actually "less likely". The outputs are evaluated by humans for "likeliness".
+- MRIInterpret
+  - The authors also create a dataset from radiology reports where each instance consists of the findings from a report and a likely or less likely interpretation of those findings. The authors use phrases such "likely represents", "consistent with", "unrelated to" to identify findings that likely or less likely.
+
+### Evaluation
+- Automatic Evaluation -
+  - They do automatic evaluation by training an LM (DeBerta) to predict whether a given hypothesis is likely or less likely given the premise.
+  - Based on the results, the authors have some findings:
+    - MLE-LL baseline which is trained only on "less likely" hypotheses, outputs "likely" hypotheses half the time. 
+    - The two new losses introduced in this paper help the trained model "Brainstorm" achieve high fractions of less likely hypotheses without losing out on text quality.
+    - The authors combine MLE-LL and Brainstorm with decoding-time methods CD and DExperts. They find worse text quality (measured via model perplexity).
+    - Quark seems to beat the authors' model on both the datasets. To show the value of their model, the authors conduct human evaluation and show that their model generates higher quality outputs.
+- Human Evaluation -
+  - The authors evaluate 100 outputs from each model for relevancy and fluency with the help of crowd-workers. The relevancy criteria has five categories - Likely, Less likely, Contradictory, Repetition, and Irrelevant.
+  - The authors claim to generate much more "less likely" outputs compared to other methods on both datasets. This is true for the E-CARE dataset but their model's (Brainstorm's) "less likely" fraction is slightly less than Quark on the ART dataset.
+  - "Likely" Hypotheses - On the ART dataset, Quark and Brainstorm generate much less "likely" hypotheses compared to MLE-LL. However, they generate the same amount of "likely" hypotheses on E-CARE.
+  - "Repetition" Hypotheses - On the ART dataset, Quark and Brainstorm generate half as much "repetition" hypotheses compared to MLE-LL. On E-CARE, the "repetition" hypotheses are much more and Brainstorm isn't as effective in reducing such hypotheses compared to Quark.
+  - "Contradictory" Hypotheses - On the ART dataset, Quark model generates a significant amount of contradictory hypotheses (51%). However, the Brainstorm model isn't far at 41%.
+- Human Evaluation on MRIInterpret -
+  - The authors evaluate the outputs of MLE, MLE-LL, and Brainstorm' on the instances from the MRIInterpret dataset. The evaluation is performed by a radiologist. The outputs are evaluated for relevancy under three categories - Likely, Less likely, and Irrelevant. The Less likely category is further subdivided into - low, medium, and high matches depending on the rarity of the diagnosis.
+  - The authors compare their models' outputs with human references and find that most human references are classified as high or medium match under the less likely category. Brainstorm' tends to output more hypotheses in the medium to low match subcategories of the same category. The model trained on all data (MLE) tends to output less irrelevant hypotheses as compared to the model that was only trained on less likely data (MLE-LL). 
+
+### Conclusion
+- Simply training on less likely data doesn't help generate less likely interpretations of MRI report findings. To this end, the authors propose a novel contrastive loss method and show that their new method is effective in generating less likely hypotheses for both daily commonsense premises and MRI report findings.
 
 ## Scribe
 (MohammadHossein Rezaei, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
