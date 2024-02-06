@@ -189,6 +189,49 @@ Annotated paper and slide for reference.
 ### Minutes from Tuesday, 01/16/2024
 (Minutes of the discussion from Tuesday)
 
+#### Presentation
+
+- The paper is about answering questions in NLI tasks with high label accuracy and a faithful explanation of the decision.
+- **Explanation's definition:** the rationale behind the decision.
+  - The way they do the explanation is reasonable and provides an actual explanation.
+  - Other papers: People get papers just by using a highlighter. The way they do this is by highlighting parts from both promise and hypothesis.
+- Evaluate faithfulness in addition to accuracy.
+- Their training dataset has the explanations for the correct label. This dataset can be used for other commonsense tasks. We have true statements that might be useful.
+- The paper used GPT-2 to generate the explanations. They did not have access to newer versions of GPT by the time of the publication.
+- This dataset can be used to generate true statements. The explanations for wrong labels are probably useless.
+- The paper did a good job in what they did, especially Figure 1. The recipe is really about what they have in block S.
+- **Q:** How did they generate explanations for instances that had the wrong labels during training?
+  - ESNLI has explanations only for the correct label, and are not very complicated.
+  - They just use whatever is available. You cannot have a correct explanation for a wrong label.
+  - Project idea: Try to generate explanations for why this is not the correct label. Then build a processor that decides which of them makes more sense. Looks like other people have done this, this will be in discussion soon.
+- The explanation for the wrong label might make sense. There is some evidence in Figure 1.
+  - It is guaranteed to have non-sense explanations for the wrong labels.
+- Previous work generates labels and then generates an explanation.
+- The fundamental idea is that others have a tool to decide if an explanation is right or wrong.
+- The architecture has an explanation generator (GPT-2 that generates text for each label), and the explanation processor to take a label and generate scores using three different strategies.
+  - The loss is calculated after removing the separator token.
+- It’s empirical which one is better, and the result shows that the append is the winner.
+- We define a model as an architecture that has been tuned. **Q:** Do they use three different F_{ind}s or only one in the independent method? Why are they all labeled the same?
+  - Since they did not use $x$, probably it’s only one model.
+- You can make an argument for all three of the strategies if it's the winner. All three of them are justifiable.
+- How do you test if the explanation is good or not? There is no reliable metric for that.
+- Where is the proof of being faithful? There is no proof other than correct.
+- If you think the dataset is small, just point out other papers with 100 samples for the reviewers.
+- There should have been other models than SemBERT, it is unlikely that it has been the best model by that time.
+- An ablation system removes a component to show that it is useful. This paper has two components and removing one obviously decreases the numbers. Half a page for free.
+- 91.2 in the fourth column of Table 3 is very likely to be a typo as it makes the whole thing questionable.
+- The goal of the paper seems not to be using explanations to make predictions but rather to come up with valid explanations for a label.
+
+#### Discussion
+
+- **Q1:** One reason the authors chose NLI as the task was due to its availability of the dataset. Are there other tasks in NLP that has human explanations annotated, and if so do those tasks also focus on the aspect of explainability? Which NLP tasks benefit from focusing on the faithfulness?
+  - Sentiment analysis.
+  - Explainability and faithfulness are important for any task not only classification.
+  - For answering tricky questions (does this question have false assumptions? …) it might be useful to have an explanation like “Marie Curie did not discover Uranium” rather than “Marie Curie is not a human”.
+  - Some LLMs do check for false assumptions.
+- **Q:** The paper used generator GPT-2, should there be a focus on evaluating the faithfulness of LLMs?
+
+
 
 ### Minutes from Thursday, 01/18.2024
 (Minutes of the discussion from Thursday)
