@@ -44,9 +44,9 @@ These are the main papers to be discussed. Teams will choose two papers from thi
 
 (Team A will choose a paper from "Interesting papers to be discussed" by the Tuesday before)
 
-> (Citation)
+> Jannis Bulian, Christian Buck, Wojciech Gajewski, Benjamin Börschinger, and Tal Schuster. 2022. [Tomayto, Tomahto. Beyond Token-level Answer Equivalence for Question Answering Evaluation](https://aclanthology.org/2022.emnlp-main.20). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 291–305, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
-Justification: (Brief justification of the choice).
+Justification: We are interested in evaluation when multiple answers are correct and could be different from the ground truth.
 
 ## Team B choice
 
