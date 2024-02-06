@@ -60,22 +60,22 @@ Justification: (Brief justification of the choice).
 
 # Team A
 
-> (Citation again)
+> Jannis Bulian, Christian Buck, Wojciech Gajewski, Benjamin Börschinger, and Tal Schuster. 2022. [Tomayto, Tomahto. Beyond Token-level Answer Equivalence for Question Answering Evaluation](https://aclanthology.org/2022.emnlp-main.20). In Proceedings of the 2022 Conference on Empirical Methods in Natural Language Processing, pages 291–305, Abu Dhabi, United Arab Emirates. Association for Computational Linguistics.
 
 ## Summarizer
-(First and Last Name, by the Thursday before)
+(Urvika Gola, by the Thursday before)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
 
 ## Presenter
-(First and Last Name by Tuesday before class)
+(Oghenevovwe Ikumariegbe by Tuesday before class)
 
 (Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
 
 
 ## Discussion Lead
-(First and Last Name, by Tuesday before class)
+(Saiful Islam Salim, by Tuesday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
