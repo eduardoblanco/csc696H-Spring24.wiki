@@ -64,9 +64,76 @@ Justification: (Brief justification of the choice).
 
 ## Summarizer
 (Urvika Gola, by the Thursday before)
+### 1. Problem Statement:
+The problem lies within the calculation of accuracy of question-answering (QA) systems. The answer by the system/model is compared with the correct answers for each question. But this list is made by humans, it’s finite and it can't include every possible way to correctly answer the question. Due to this, a problem arises when the system might give a right answer but it’s not on the list of correct answers annotated by humans. Because of this, the system might seem like it's not performing as well as it actually is.
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+### 2. Solution?
+To try to fix this problem, there are ways beyond just checking if the answer matches exactly (Exact Match or EM). They use rules or a way of scoring based on how many of the words in the system's answer match words in the correct answer list (token-level F1). These methods help recognize more correct answers, but there's still room for improvement in accurately measuring how well QA systems are doing.
 
+### 3. Goal of the Paper:
+Authors present a detailed study that uses both 1) conceptual and 2) data-driven analysis to look into the problems with current methods of checking if answers from question-answering systems are similar based on their individual words. They're examining why these methods might not be good enough at deciding whether different answers are essentially the same.
+
+Steps the authors took to address the limitations of current methods:
+
+#### 3.1 Answer Equivalence (AE): 
+AE is about accepting answers that are either equivalent to or an improvement on a given reference answer. This approach recognizes that there can be multiple correct ways to answer a question, some of which might even provide better clarity or information than the original answer considered as the standard.
+
+#### 3.2 Data: 
+They collected over 23K human evaluations for answers produced by various QA systems on the SQuAD dataset. It helped to evaluate how well current F1 evaluation measures are capturing the true effectiveness of QA systems.
+
+#### 3.3 BERT Matching (BEM) Measure: 
+We know that collecting human evaluations (AE annotations) for every model is expensive, they propose a new measure using a BERT matching (BEM) measure to estimate answer equivalence. This task is simpler than answering questions directly, and authors found BEM to be more effective than F1 at approximating AE. BEM also provides a closer match to human judgments about QA system performance.
+
+#### 3.4 Practical Application: 
+The authors demonstrate the usefulness of their AE and BEM concepts in creating minimal accurate prediction sets. This application involves determining the minimum number of predicted answers needed to maintain high accuracy. Their methods significantly reduce the required number of answers—by up to 2.6x compared to traditional methods.
+
+##### For example:
+Previously (without author’s methods), you might have to look through a list of humanly annotated answers (lets say 10) to find a correct one to have accuracy of 90% sure you have the correct answer. But with the methods proposed by the authors (AE and BEM), you might only need to look through about 4 answers to achieve the same level of confidence. This reduction means the new method is more efficient at identifying which answers are truly helpful, allowing to find the correct answer faster and with less effort.
+
+#### 3.5 Limitations of the F1 Measure: 
+The result of performing human evaluation was that F1 score is giving a misleading sense of accuracy (a "false impression of graduality") and not accounting for how the relevance of an answer might depend on the specific question being asked.
+
+##### 3.5.1 False impression of graduality? 
+Misleading incremental improvement of F1 measure, because F1 score can make it appear as if answers are progressively getting better or closer to the "correct" answer in a linear or gradual way, based on how many tokens match between the predicted answer and the gold answer. However, this might not accurately reflect the true accuracy. Some answers might be fundamentally correct or more informative even if they don't match as many tokens (as mentioned in Problem Statement). This graduality implied by the F1 score doesn't necessarily correspond to real improvements in answer quality from the perspective of what's actually useful to a user.
+
+### 4. Summarizing Author's Contributions:
+#### 4.1 Defining the answer equivalence (AE) task:
+They introduced answer equivalence (AE), which is a new way to consider whether different answers to the same question can be seen as equally correct or even better than a reference answer. This approach acknowledges the complexity and variability of natural language and the fact that there can be multiple valid ways to answer a question.  A candidate answer that improves over the reference by either removing misleading or irrelevant information, or adding more relevant information, should receive full credit.
+
+#### 4.2 Releasing a large dataset with AE annotations:
+They compiled and made available a large dataset that includes over 23K human judgments on answers generated by QA systems. 
+
+#### 4.3 A data-driven analysis of the shortcomings of EM and F1 as evaluation measures for QA:
+Through detailed examination of their dataset, they highlighted the limitations of existing evaluation measures like Exact Match (EM) and F1 score. Their analysis shows where these measures fail to capture the true effectiveness of QA systems in providing valid answers. 
+Limitations of EM and F1 include: 
+##### 4.3.1 Strictness:
+EM is often too strict, especially when only a few gold answers are available. (eg. Napoleon’s vs Napoleon)
+##### 4.3.2 Granularity:
+Both EM and F1 do not distinguish between significant and insignificant span differences. (eg. Infrequent rain vs rain)
+##### 4.3.3 Assessment of numbers and units:
+Answers can be equivalent when they express identical values in different units. (eg. 50–140 cm 0.5–1.4 m)
+
+#### 4.4 learned AE measure (BEM) that better correlates with human judgments and enables practical improvements for QA-based applications:
+They developed a new measure, based on BERT called BERT matching (BEM) measure, to approximate the task of determining answer equivalence. This measure has been shown to align more closely with human judgment than traditional measures, indicating it is a more accurate tool for evaluating the performance of QA systems.
+
+
+### 5. Rating Task:
+The Rating Task involves a systematic approach to evaluate the equivalence of answers provided by QA systems. 
+- Setting Up the Task: Raters are shown a question, the context from which the question is derived (typically a Wikipedia article), a reference answer (the "first answer"), and a candidate answer (the "second answer").
+- Questions Asked to Raters: They assess the candidate answer by answering several yes/no questions like:
+- Is the second answer completely different from the first answer? If "yes," the evaluation stops.
+- Would using the second answer in place of the first answer convey at least the same information? This includes not leaving out any important details or adding misleading information. If important information is added or unnecessary information is removed in the second answer, it still qualifies as conveying the same information.
+- Does the second answer add misleading or excessive information? If "yes," the evaluation ends, and further questions are not considered.
+
+The goal of this task is to identify whether the candidate answer can be considered equivalent to the reference answer, based on its ability to convey the same core information without introducing inaccuracies or omitting crucial details. This approach allows for a more accurate evaluation of answers, recognizing that different phrasings can still accurately answer the question.
+
+### 6. Results:
+#### 6.1 Classification Accuracy of BEM:
+The BEM model showed high accuracy and correlation with human judgment across different QA systems. On the AE test set, BEM achieved an accuracy of 89.66% 
+#### 6.2 Comparison of Metrics on Full Dev Set: 
+The authors compared different metrics (EM, F1, BEM, and human judgment) across QA models like BiDAF, XLNet, and Luke. For XLNet, the comparison showed accuracies of 88.60% (EM), 94.15% (F1), and 96.00% (BEM) against human judgment at 96.67%. This illustrates BEM's closer alignment with human judgment.
+#### 6.3 Creating Minimal Prediction Sets: 
+To achieve a 90% accuracy target using SQuAD labels required an average of 11.31 answers per set, while incorporating AE labels reduced this to only 4.31 answers. 
 
 ## Presenter
 (Oghenevovwe Ikumariegbe by Tuesday before class)
