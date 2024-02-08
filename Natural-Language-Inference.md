@@ -235,6 +235,33 @@ Annotated paper and slide for reference.
 
 ### Minutes from Thursday, 01/18.2024
 (Minutes of the discussion from Thursday)
+- The brainstorming paper is focused on returning the less likely consequences, rather than the most likely. They focused on BrainMRI and common sense datasets.
+  - Looks like they started with BrianMRI and worked on common sense later.
+  - MRI is easier than commonsense because there are limited possibilities and you can list them.
+  - The reviewers need to see results on known and publicly available datasets.
+  - Publish your data for the sake of reproducibility
+- Less likely means:
+  - When something is less likely sequence of an event
+  - When the less likely outcome is impossible but might be true if certain counterfactual assumptions hold.
+    - If somebody gets into a car, the most likely next event is they start driving. But if there is no gas, they can’t drive.
+- We are smart in this paper because we can generate (borderline random) output that might be true!
+- Figure 1: If you generate anything that has “he” and “gym” can be true. Anything is fine as long as you don’t say something obvious.
+  - It would have been better if it was still less likely but more credible.
+- They are basically saying if you train a model with the less likely hypothesis, it will end up generating likely or irrelevant outputs.
+- This trick can be used for anything, when it is doing something that you don’t like and you want to make it not doing it (force not to do it) you should use contrastive loss.
+- Margin loss: Calculate the loss with the original and flip one.
+- Positive, other negative, and hard negative examples. Are other negative the irrelevant ones?
+  - This is probably from MRI where physicians labeled the data. It is also likely that it is coming from the corpora.
+  - There could be multiple less likely diagnoses possible. If there are multiple of them, the physicians all agree that one of them is very unlikely (impossible).
+- When using a dataset that is not so well known, you have to explain instead of just referring. Papers are supposed to be self-contained.
+- They want to have very different representations of the one that you want and do not want to be.
+- Table 1 is very informative and helps to understand if the models are comparable.
+- Two types of evaluation:
+  - Automatic using DeBERTa, accurate for 80-85%. PPL has nothing to do with content.
+- They are willing to accept to lower less likely and double the contradiction. They generated half contradicting for ART. It is a problem that they have more contradictions.
+- Human evaluation for the MRI dataset. They only had 1000 examples for evaluation.
+- There is more potential for this work.
+
 
 
 ## Discussion Lead
