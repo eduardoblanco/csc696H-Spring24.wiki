@@ -53,9 +53,9 @@ Justification: We are interested in evaluation when multiple answers are correct
 (Team B will choose another paper from "Interesting papers to be discussed" by the Thursday before)
 
 
-> (Citation)
+> Esin Durmus, Faisal Ladhak, and Tatsunori Hashimoto. 2022. Spurious Correlations in Reference-Free Evaluation of Text Generation. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1443–1454, Dublin, Ireland. Association for Computational Linguistics.
 
-Justification: (Brief justification of the choice).
+Justification: We are interested on spurious correlations in reference-free evaluation which offers a fresh perspective on assessing text generation quality without direct comparison to a human-written reference.
 
 
 # Team A
@@ -149,11 +149,11 @@ To achieve a 90% accuracy target using SQuAD labels required an average of 11.31
 
 # Team B
 
-> (Citation again)
+> Esin Durmus, Faisal Ladhak, and Tatsunori Hashimoto. 2022. Spurious Correlations in Reference-Free Evaluation of Text Generation. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1443–1454, Dublin, Ireland. Association for Computational Linguistics.
 
 
 ## Summarizer
-(First and Last Name, by Tuesday)
+Bhavya Sharma
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
