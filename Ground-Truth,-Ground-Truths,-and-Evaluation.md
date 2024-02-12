@@ -53,7 +53,7 @@ Justification: We are interested in evaluation when multiple answers are correct
 (Team B will choose another paper from "Interesting papers to be discussed" by the Thursday before)
 
 
-> Esin Durmus, Faisal Ladhak, and Tatsunori Hashimoto. 2022. Spurious Correlations in Reference-Free Evaluation of Text Generation. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1443–1454, Dublin, Ireland. Association for Computational Linguistics.
+> Esin Durmus, Faisal Ladhak, and Tatsunori Hashimoto. 2022. [Spurious Correlations in Reference-Free Evaluation of Text Generation](https://aclanthology.org/2022.acl-long.102). In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1443–1454, Dublin, Ireland. Association for Computational Linguistics.
 
 Justification: We are interested on spurious correlations in reference-free evaluation which offers a fresh perspective on assessing text generation quality without direct comparison to a human-written reference.
 
@@ -149,14 +149,36 @@ To achieve a 90% accuracy target using SQuAD labels required an average of 11.31
 
 # Team B
 
-> Esin Durmus, Faisal Ladhak, and Tatsunori Hashimoto. 2022. Spurious Correlations in Reference-Free Evaluation of Text Generation. In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1443–1454, Dublin, Ireland. Association for Computational Linguistics.
-
+> Esin Durmus, Faisal Ladhak, and Tatsunori Hashimoto. 2022. [Spurious Correlations in Reference-Free Evaluation of Text Generation](https://aclanthology.org/2022.acl-long.102). In Proceedings of the 60th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 1443–1454, Dublin, Ireland. Association for Computational Linguistics.
 
 ## Summarizer
 Bhavya Sharma
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+### 1. Introduction
+- Reliable automated evaluation metrics are crucial for the rapid development of better NLG systems.
+- Recent proposals of reference-free evaluation metrics aim to assess the quality of generated outputs without needing human references, showing high correlations with human evaluations.
+- It examines reference-free evaluation metrics for text summarization and dialog generation, revealing a potential overreliance on spurious correlations like word overlap, length, and perplexity.
+- This reliance on spurious correlations may explain robustness issues observed in recent works, despite high correlations with human judgments reported.
+- Analysis of reference-free faithfulness evaluation metrics shows that spurious correlations lead to errors in model selection and development. Word overlap, a spurious correlate, performs similarly to recent metrics in system-level ranking.
+- Learned metrics perform poorly in ranking systems that are both abstractive and faithful, indicating a need for metrics not overly dependent on word overlap for faithfulness prediction.
+- Investigating a mitigation strategy through adversarial training to avoid spurious correlates, the study finds it leads to a more robust metric, especially in ranking between abstractive and faithful systems, where existing metrics fail.
 
+### 2. Reference-free Evaluation of Text Generation
+- Reference-free evaluation metrics are used to score the quality of text output without comparing it to a reference text.
+- Such a metric, F(x, y), evaluates an output sequence y based on an input sequence x, aiming to reward desirable attributes like the faithfulness of a summary.
+- Challenges exist in measuring these metrics' quality, often assessed by how well they correlate with human judgments H(x, y).
+- Example-level evaluation involves computing correlations between human judgments and metric scores on specific examples to test the metric's effectiveness.
+- System-level evaluation looks at the metric's ability to rank different models accurately, matching human evaluations across model pairs.
+- Both evaluation types can be influenced by the distribution of examples or systems used in the assessment.
+- A spurious correlate is an attribute that correlates with human judgment in the evaluation set but not in carefully constructed test set, leading to misleading evaluation results.
+- A metric is considered spuriously correlated if it aligns closely with human judgment in the evaluation phase but not in the test phase, and still correlates with the spurious attribute in the test phase.
+
+### 3. Example-level Analysis of Learned Evaluation Metrics
+- Examines Spearman correlations at the example-level between human judgments and reference-free evaluation metrics designed for summarization and dialog generation tasks.
+- It compares these metrics with simple measures like word overlap, length, and perplexity to evaluate if the metrics offer improvements over these basic indicators and, it investigates the extent to which the proposed metrics are associated with these spurious measures.
+
+#### 3.1 Faithfulness Evaluation in Text Summarization
+#### 3.2 Learned Metrics for Dialog Generation
 
 ## Scribe
 (First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
