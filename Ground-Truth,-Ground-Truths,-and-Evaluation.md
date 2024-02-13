@@ -192,7 +192,39 @@ Bhavya Sharma
 - It compares these metrics with simple measures like word overlap, length, and perplexity to evaluate if the metrics offer improvements over these basic indicators and, it investigates the extent to which the proposed metrics are associated with these spurious measures.
 
 #### 3.1 Faithfulness Evaluation in Text Summarization
+- Development of Faithfulness Metrics -  New evaluation metrics like FactCC and DAE were developed to address unfaithfulness issues in text summarization models, where generated summaries often include inconsistent information not found in the source.
+- Limitations of Reference-Based Metrics - Traditional reference-based metrics fail to capture the consistency errors between source texts and summaries, motivating the shift towards specialized faithfulness evaluation.
+- Comparison with Spurious Correlates -  Despite their sophistication, learned metrics such as FactCC and DAE were compared to simple measures like word overlap (specifically coverage and density), revealing potential overreliance on spurious correlates.
+- Performance of Learned Metrics vs Simple Measures -  The analysis showed that simple spurious correlates could achieve similar, if not better, correlation with human judgments than more complex, trained metrics, indicating a need for improvement in capturing true faithfulness.
+
 #### 3.2 Learned Metrics for Dialog Generation
+- Dialog generation evaluation has shifted towards reference-free metrics due to poor correlation of reference-based metrics with human judgments.
+- DialogRPT and MAUDE are models designed for evaluating dialogue response quality without reference texts, with DialogRPT predicting human feedback types and MAUDE using pre-trained BERT to encode utterances and score responses.
+- USL-H and MNLI+Adv focus on decomposing response quality into aspects or evaluating groundedness (consistency with external context), respectively, aiming for higher correlation with human judgments.
+- Reference-free metrics are compared against spurious correlates like perplexity (PPL), length, and combinations thereof, revealing that these simple measures can sometimes perform similarly to or better than sophisticated learned metrics in correlation with human scores.
+- Results indicate that while learned metrics show promise, they often correlate more with spurious correlates than with human judgments, suggesting an overreliance on these non-essential factors and highlighting the need for further research to distinguish genuinely effective evaluation metrics.
+
+### 4. Learned Metrics in System-level Evaluation
+#### 4.1 Pairwise Ranking of Systems
+- The example-level analysis shows that learned evaluation metrics for text generation often have worse correlations with human judgments than simple spurious correlates like density and coverage.
+- It then extends to system-level rankings, particularly focusing on faithfulness across 16 summarization systems, utilizing human evaluation data to assess the accuracy of these metrics in ranking systems.
+- Initial findings at the system level confirm the example-level concerns: spurious correlates such as density perform comparably to, if not better than, learned metrics like FactCC and DAE in ranking accuracy.
+- The more detailed analysis within a specific group of systems—AF summarization systems reveals that both learned and spurious metrics struggle, with significantly lower ranking accuracy for these high-quality systems, indicating a challenge in effectively evaluating the most advanced summarization models.
+
+#### 4.2 Results
+- Overall Performance -  Faithfulness metrics like FactCC and DAE perform well in general pairwise ranking accuracy but do not outperform the spurious correlate of density in overall accuracy.
+- Challenges within AF Group- When focusing on the AF group—systems that are both abstractive and faithful—density becomes an inadequate measure, and the performance of learned metrics significantly decreases. This drop is attributed to the spurious correlation of these metrics with density.
+- Importance of Diverse System Analysis- The results emphasize the necessity of evaluating metrics across various system distributions. Although DAE and FactCC seem effective at a glance, a deeper look reveals their inadequacy in ranking the most advanced and relevant group of systems—AF systems.
+- Adversarial Training Success- An adversarially trained metric shows notably better performance in ranking AF systems compared to FactCC and DAE, indicating its effectiveness in overcoming the reliance on simple spurious measures like word overlap.
+
+### 5. Adversarial Model
+Learned metrics for evaluating text generation faithfulness were overly dependent on spurious correlates like density rather than aligning with human judgments, particularly at the example-level. This dependency extended to system-level analyses, where learned metrics failed to surpass the performance of density in ranking faithfulness across systems. Addressing the challenge of reducing reliance on these spurious correlates, the authors employed an adversarial training approach. They adapted a model to not only predict faithfulness but also to ensure its internal representations were poor predictors of density, effectively minimizing the influence of this spurious correlate. Utilizing an Electra model fine-tuned in this adversarial setup, they observed a marked improvement. The adversarially trained model demonstrated a significantly lower correlation with density and outperformed both the original FactCC and DAE models in ranking systems within the crucial abstractive faithful (AF) group, as well as in overall system rankings. This advancement suggests that it's indeed feasible to develop evaluation metrics for text generation that are less dependent on spurious correlates, achieving more reliable assessments of system faithfulness.
+
+### 6. Related Work
+The existing research on evaluation metrics has largely focused on reference-based metrics, highlighting issues such as sensitivity to outliers, the impact of uninformed use on deployment decisions, and robustness problems where automated metrics might overrate machine-generated texts over human-written ones. Critics have analyzed these metrics within various contexts, including machine translation and text summarization, across different datasets and application scenarios. In contrast, this work shifts attention to learned, reference-free evaluation metrics for summarization and dialog generation, particularly examining the role of spurious correlates in these evaluation tasks. Recent studies have assessed the effectiveness of reference-free metrics, but this research differentiates itself by explicitly investigating spurious correlations, suggesting they significantly affect metric robustness. Through initial findings, it proposes that addressing these spurious factors could lead to the development of more reliable evaluation metrics.
+
+### 7. Conclusion 
+The limitations of current reference-free evaluation metrics in summarization and dialog generation, demonstrating their inability to outperform simple spurious correlates and inadequacy in system-level rankings, particularly for state-of-the-art abstractive and faithful systems. It underscores the need for future metric development to consider evaluation data distribution, suggesting robustness tests across different systems and emphasizing large-scale human evaluation datasets for comprehensive metric analysis.
 
 ## Scribe
 (First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
