@@ -136,8 +136,8 @@ The authors compared different metrics (EM, F1, BEM, and human judgment) across 
 To achieve a 90% accuracy target using SQuAD labels required an average of 11.31 answers per set, while incorporating AE labels reduced this to only 4.31 answers. 
 
 ## Presenter
-(Oghenevovwe Ikumariegbe by Tuesday before class)
-[tomato-annotated.pdf](https://github.com/eduardoblanco/csc696H-Spring24/files/14270286/tomato-annotated.pdf)
+(Oghenevovwe Ikumariegbe by Tuesday before class) \
+Annotated paper: [tomato-annotated.pdf](https://github.com/eduardoblanco/csc696H-Spring24/files/14270286/tomato-annotated.pdf)
 
 ## Discussion Lead
 (Saiful Islam Salim, by Tuesday before class)
