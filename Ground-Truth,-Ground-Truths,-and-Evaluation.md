@@ -137,9 +137,7 @@ To achieve a 90% accuracy target using SQuAD labels required an average of 11.31
 
 ## Presenter
 (Oghenevovwe Ikumariegbe by Tuesday before class)
-
-(Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
-
+[tomato-annotated.pdf](https://github.com/eduardoblanco/csc696H-Spring24/files/14270286/tomato-annotated.pdf)
 
 ## Discussion Lead
 (Saiful Islam Salim, by Tuesday before class)
