@@ -144,6 +144,19 @@ Annotated paper: [tomato-annotated.pdf](https://github.com/eduardoblanco/csc696H
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
+1. What are the practical improvements enabled by BEM for QA-based applications? Could there be other ways to measure answer equivalence beyond BEM?
+
+2. How does BEM correlate with human judgments (Table 8 and Figure 2) compared to traditional metrics? Is there a way to incorporate more nuanced human judgments (for example, more detailed description in the context regarding the QAs) into the evaluation process?
+
+3. What are the computational requirements for implementing BEM, and how might this impact its use in resource-constrained environments?
+
+4. Could the paper's methodology be applied to other types of evaluation metrics beyond question answering? Is there potential for integrating BEM with other evaluation metrics to create a more comprehensive evaluation framework?
+
+5. How might biases in the training data affect the performance of BEM? What are the potential limitations or drawbacks of BEM?
+
+6. How might the dataset for measuring answer equivalence be expanded or refined in the future? How can the proposed methods be adapted for different languages or domains? 
+
+
 
 # Team B
 
