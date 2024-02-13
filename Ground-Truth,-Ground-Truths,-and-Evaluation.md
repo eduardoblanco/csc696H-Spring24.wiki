@@ -137,7 +137,8 @@ To achieve a 90% accuracy target using SQuAD labels required an average of 11.31
 
 ## Presenter
 (Oghenevovwe Ikumariegbe by Tuesday before class) \
-Annotated paper: [tomato-annotated.pdf](https://github.com/eduardoblanco/csc696H-Spring24/files/14270286/tomato-annotated.pdf)
+Annotated paper: [tomato-annotated.pdf](https://github.com/eduardoblanco/csc696H-Spring24/files/14270286/tomato-annotated.pdf) \
+[Additional info](https://colab.research.google.com/drive/1Jxvvfvs45gTNcRRJYbXRBal2cyWjzFYy?usp=sharing)
 
 ## Discussion Lead
 (Saiful Islam Salim, by Tuesday before class)
