@@ -261,10 +261,10 @@ The limitations of current reference-free evaluation metrics in summarization an
   - Project: Use a harder dataset that shows if context is necessary.
 - They mention BERTScore which is a sim score between text, obviously does worse.
 - Table 4: What is BEM symmetrized, 
-  - Also what is F1 tuned
+  - Also what is F1 tuned, Answer: Changing the threshold for binary classification to be optimal.
 - Table 7: which column is better 1 or All
 - Table 6: Shows that F1 and EM are not that bad actually even though they trash it. They both show roughly the same correlation to human. 
-- The metric will not work with other languages or other domains, why does this happen? Kinda obvious no reason to believe it would work.
+- The metric will not work with other languages or other domains, why does this happen? Kind of obvious no reason to believe it would work.
 
 ### Minutes from Thursday, 01/18.2024
 (Minutes of the discussion from Thursday)
