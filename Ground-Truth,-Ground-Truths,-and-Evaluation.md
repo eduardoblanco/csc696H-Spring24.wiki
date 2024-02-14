@@ -227,11 +227,44 @@ The existing research on evaluation metrics has largely focused on reference-bas
 The limitations of current reference-free evaluation metrics in summarization and dialog generation, demonstrating their inability to outperform simple spurious correlates and inadequacy in system-level rankings, particularly for state-of-the-art abstractive and faithful systems. It underscores the need for future metric development to consider evaluation data distribution, suggesting robustness tests across different systems and emphasizing large-scale human evaluation datasets for comprehensive metric analysis.
 
 ## Scribe
-(First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
+(Jacob Quintero, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/16/2024
-(Minutes of the discussion from Tuesday)
+# Tuesdays Meeting Notes
 
+## Paper: TTT
+
+- Asymmetric notion of answers equivalence:
+  - Confusing choice of words, later clarified in Section 2.2
+- Token F1 is not enough 
+- The data might be inconsistent because annotating is too expensive 
+- Model interpretability is a problem, how can you compare which between two models is better because answer sets are too large for any model
+- A project idea: Their model makes a task of how close two answers are equivalent, but it would be better to have that number and an interpretation
+- We don’t know what fused-head construction is: noun phrase where the head noun is missing and is said to be “fused” with its dependent modifier
+- Def 3.1: (ii) is very ambiguous, it is later shown in the process bit thee guidelines are not enough
+  - Here they kept repeating themselves, too long for what they are describing
+- In 3.1 “For XLNet predictions we collect up to 4 annotations’ confusing where annotations are coming from. 
+  - Clarified, discussion about whether for one question are 4 people being asked to annotate?
+  - If it is this then they need to show inter-annotator agreement
+- All the models that they use are old, is that okay?
+  - State of the art models can already answer Squad questions very accurately
+  - They define success as having models that correlate with human labels
+  - Or does that metric still work with other datasets
+- Why do they use BERT?
+- Is it beneficial to have smaller models, maybe they tried BERT first and it solved the problem so they didn’t use anything else.
+- In other similar harder tasks have other test metrics but their model would probably perform worse because the answers they look at are only extracted answers from the context, in other tasks, the answer could come from anything.
+  - Project: How do we define success when the answer comes from anywhere or for questions that have no answer
+- Figure 1: The chart shows that the problem is not solved. Inconsistent between reporting F1 as a percentage or float
+- Table 3: Do the numbers show that the context harms or is not helpful, 
+  - Empirically they show that the context is not useful but only in this case and how they use it.
+  - If you work with a harder QA dataset, then context might be more helpful, 
+  - Project: Use a harder dataset that shows if context is necessary.
+- They mention BERTScore which is a sim score between text, obviously does worse.
+- Table 4: What is BEM symmetrized, 
+  - Also what is F1 tuned
+- Table 7: which column is better 1 or All
+- Table 6: Shows that F1 and EM are not that bad actually even though they trash it. They both show roughly the same correlation to human. 
+- The metric will not work with other languages or other domains, why does this happen? Kinda obvious no reason to believe it would work.
 
 ### Minutes from Thursday, 01/18.2024
 (Minutes of the discussion from Thursday)
