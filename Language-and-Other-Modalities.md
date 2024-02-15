@@ -37,7 +37,7 @@ These are the main papers to be discussed. Teams will choose two papers from thi
 
 (Team A will choose a paper from "Interesting papers to be discussed" by the Tuesday before)
 
-> 1. Arushi Goel, Basura Fernando, Frank Keller, and Hakan Bilen. 2023. [Semi-supervised multimodal coreference resolution in image narrations](https://aclanthology.org/2023.emnlp-main.682). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 11067–11081, Singapore. Association for Computational Linguistics.
+> Arushi Goel, Basura Fernando, Frank Keller, and Hakan Bilen. 2023. [Semi-supervised multimodal coreference resolution in image narrations](https://aclanthology.org/2023.emnlp-main.682). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 11067–11081, Singapore. Association for Computational Linguistics.
 
 Justification: Interesting task!
 
@@ -55,7 +55,7 @@ Justification: (Brief justification of the choice).
 
 # Team A
 
-> 1. Arushi Goel, Basura Fernando, Frank Keller, and Hakan Bilen. 2023. [Semi-supervised multimodal coreference resolution in image narrations](https://aclanthology.org/2023.emnlp-main.682). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 11067–11081, Singapore. Association for Computational Linguistics.
+> Arushi Goel, Basura Fernando, Frank Keller, and Hakan Bilen. 2023. [Semi-supervised multimodal coreference resolution in image narrations](https://aclanthology.org/2023.emnlp-main.682). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 11067–11081, Singapore. Association for Computational Linguistics.
 
 ## Summarizer
 (MohammadHossein Rezaei, by the Thursday before)
