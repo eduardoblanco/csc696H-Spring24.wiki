@@ -46,7 +46,9 @@ Justification: (Brief justification of the choice).
 (Team B will choose another paper from "Interesting papers to be discussed" by the Thursday before)
 
 
-> (Citation)
+> David Chan, Austin Myers, Sudheendra Vijayanarasimhan, David Ross, and John Canny. 2023. [IC3: Image Captioning by Committee Consensus](https://aclanthology.org/2023.emnlp-main.556). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 8975–9003, Singapore. Association for Computational Linguistics.
+
+   Short summary: Simple idea to generate better captions. The authors define what a "good" caption is. This paper is also related to [[Ground-Truth, Ground-Truths, and-Evaluation]]
 
 Justification: (Brief justification of the choice).
 
@@ -75,17 +77,19 @@ Justification: (Brief justification of the choice).
 
 # Team B
 
-> (Citation again)
+> David Chan, Austin Myers, Sudheendra Vijayanarasimhan, David Ross, and John Canny. 2023. [IC3: Image Captioning by Committee Consensus](https://aclanthology.org/2023.emnlp-main.556). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 8975–9003, Singapore. Association for Computational Linguistics.
+
+   Short summary: Simple idea to generate better captions. The authors define what a "good" caption is. This paper is also related to [[Ground-Truth, Ground-Truths, and-Evaluation]]
 
 
 ## Summarizer
-(First and Last Name, by Tuesday)
+(Devesh Sawant, by Tuesday)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
 
 ## Scribe
-(First and Last Name, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
+(Elliot Justice, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
 ### Minutes from Tuesday, 01/16/2024
 (Minutes of the discussion from Tuesday)
@@ -96,7 +100,7 @@ Justification: (Brief justification of the choice).
 
 
 ## Discussion Lead
-(First and Last name, by Thursday before class)
+(Sarah Song, by Thursday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
