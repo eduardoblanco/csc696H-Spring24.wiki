@@ -37,9 +37,9 @@ These are the main papers to be discussed. Teams will choose two papers from thi
 
 (Team A will choose a paper from "Interesting papers to be discussed" by the Tuesday before)
 
-> (Citation)
+> 1. Arushi Goel, Basura Fernando, Frank Keller, and Hakan Bilen. 2023. [Semi-supervised multimodal coreference resolution in image narrations](https://aclanthology.org/2023.emnlp-main.682). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 11067–11081, Singapore. Association for Computational Linguistics.
 
-Justification: (Brief justification of the choice).
+Justification: Interesting task!
 
 ## Team B choice
 
@@ -55,22 +55,22 @@ Justification: (Brief justification of the choice).
 
 # Team A
 
-> (Citation again)
+> 1. Arushi Goel, Basura Fernando, Frank Keller, and Hakan Bilen. 2023. [Semi-supervised multimodal coreference resolution in image narrations](https://aclanthology.org/2023.emnlp-main.682). In Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing, pages 11067–11081, Singapore. Association for Computational Linguistics.
 
 ## Summarizer
-(First and Last Name, by the Thursday before)
+(MohammadHossein Rezaei, by the Thursday before)
 
 (Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
 
 
 ## Presenter
-(First and Last Name by Tuesday before class)
+(Reza (Rey) Sanayei by Tuesday before class)
 
 (Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
 
 
 ## Discussion Lead
-(First and Last Name, by Tuesday before class)
+(Mayank Singh, by Tuesday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
