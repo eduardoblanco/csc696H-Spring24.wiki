@@ -271,7 +271,7 @@ The limitations of current reference-free evaluation metrics in summarization an
 
 
 ## Discussion Lead
-(First and Last name, by Thursday before class)
+(Jay Schaffer)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
