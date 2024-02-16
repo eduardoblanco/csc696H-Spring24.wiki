@@ -268,6 +268,72 @@ The limitations of current reference-free evaluation metrics in summarization an
 
 ### Minutes from Thursday, 01/18.2024
 (Minutes of the discussion from Thursday)
+# Meeting notes
+
+- Anything that generates text (rather than extracting) a reference-free means that generated text has no gold label, i.e., the task is to test if something is correct without having a ground truth.
+
+- Some confusion on the notation of H(x,y) on why they need to use function notation when all they are doing is asking a human to give a score.
+
+- Argument: the automatic metrics such as perplexity are 
+
+- Example-based evaluation: give an example to both a human and a model and get the correlation to the human.
+
+- System-based
+
+- Section 3 title does not make sense.
+
+- Density is basically coverage at the sequence level, how much of the context is in the answer.
+
+- Figure 1: Word-overlap (coverage and density) does about the same as Models (DAE and FastCC), so these baselines are good enough.
+
+- Some questions on what is perplexity?
+
+- Table 2: What is the significance of combining 
+
+- Figure 2: D-RPT is so bad
+    - Maude does a better job 
+    - USL-H does even better
+    - All this hard work was for nothing as PP+L does way better.
+
+- Some people think that the whole range of a y needs to be shown.
+
+- Why these datasets? Probably because these datasets already have human evaluations. Then they just use some automatic metrics so they can show that they are not actually good.
+
+- Figure 3: Again Coverage and density are better than learned models.
+
+- Figure 4: What does it mean? 
+
+- What is the best evaluation of evaluation is best, example-based, All pairs systems, or Within AF?
+
+**BAD project Idea:**
+```
+                        ┌───────────────────────┐
+DAE    ────────────────►│                       │
+                        │                       │
+                        │           NN          │
+ PPL   ────────────────►│                       ├──────────► NUMBER
+                        │                       │
+Length ────────────────►│                       │
+                        │                       │
+                        └───────────────────────┘
+```
+**Better Project Idea:**
+```
+                        ┌───────────────────────┐
+TEXT    ───────────────►│                       │
+                        │                       │
+                        │          DAE          │
+SUMMARY    ────────────►│                       ├──────────► NUMBER
+                        │                       │
+                        │                       │
+                        │                       │
+                        └───────────────────────┘
+```
+Define loss so it does not correlate with length.
+
+- Has there been any work in general that perplexity is correlated to human scores?
+    - Do humans just score differently when fancier words are used?
+    - Does comparing with humans makes sense?
 
 
 ## Discussion Lead
