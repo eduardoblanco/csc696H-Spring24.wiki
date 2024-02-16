@@ -278,8 +278,6 @@ The limitations of current reference-free evaluation metrics in summarization an
 
 - Example-based evaluation: give an example to both a human and a model and get the correlation to the human.
 
-- System-based
-
 - Section 3 title does not make sense.
 
 - Density is basically coverage at the sequence level, how much of the context is in the answer.
@@ -287,8 +285,6 @@ The limitations of current reference-free evaluation metrics in summarization an
 - Figure 1: Word-overlap (coverage and density) does about the same as Models (DAE and FastCC), so these baselines are good enough.
 
 - Some questions on what is perplexity?
-
-- Table 2: What is the significance of combining 
 
 - Figure 2: D-RPT is so bad
     - Maude does a better job 
