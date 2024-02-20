@@ -86,28 +86,19 @@ Justification: (Brief justification of the choice).
 (Devesh Sawant, by Tuesday)
 
 * Introduction 
-
    * Authors intend to solve the question of generating a comprehensive summary of the image covering all the information from individual captions covering different viewpoints of that image. 
-
    * Existing work generate single viewpoint summaries that contain a subset of the relevant information, but not all. 
-
    * Propose a human expert consider a set of captions and generate new captions that utilize all the relevant info while filtering incorrect information. 
-
    * Use off the shelf VLMs for the sample captions along with LLMs to generate the 'multi view' captions. 
 
 * Related  
    * Previous work on image captioning models covers a variety of approaches ranging from trying to improve the diversity of output captions, create dense caption including the full description etc 
-
    * One work closest to the approach of the paper leverages a CLIP model to extract key tags from the image and uses GPT-3 to generate captions. 
-
    * This work in comparison  generates a single caption integrating captions from multiple sampled viewpoints using temperature sampling from a base image captioning model.
 
 * Methods 
-
    * Introduce IC3 - "Image  captioning by Committee Consensus". Use a standard captioning  model and then use a LLM to summarize into a single summary caption. 
-
    * Image captioning model – M, Image – I. Generates a set of tokens together called caption C.  
-
    * Traditional models used maximum likelihood estimation computed using beam search. However, beam search can generate bland, repetitive captions. 
    * Instead they use temperature sampling, where top k captions are chosen with highest likelihood. A temperature parameter is used to modulate the distance between the samples and the reference distribution. 
    * This caption set is summarized using a summarization model that does not see the image. A LLM is used with zero shot summarization.
@@ -119,7 +110,6 @@ Justification: (Brief justification of the choice).
 * Evaluation
    *Used two novel measures of caption quality as existing n gram matching scores do poorly (multiple references with respect to a caption will have lower overlap taken pairwise even though caption is a summary of the references) 
    * CLIP recall – compute the clip score (cosine similarity between image and caption embedding)  for the image and each generated caption and then rank the correct one of these. Then the mean reciprocal rank is computed – sum of inverse of rank of all queries (separate generated sets of caption in this case) 
-
    * Content coverage: measures total information provided by all the references in the summarized caption.  
       * One counts nouns/verbs in each caption from any reference caption and averages them over the set of verbs and nouns. 
       * One is fuzzy (uses threshold) 
