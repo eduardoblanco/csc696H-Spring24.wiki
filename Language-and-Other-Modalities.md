@@ -74,6 +74,15 @@ Justification: (Brief justification of the choice).
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
+7. How are mentions found? Not "mentioned" anywhere.
+2. Are the parameters of the text and visual encoders frozen or learned? I believe they are learned as they wouldn't need the ITC and MLM loss otherwise.
+3. The coreference loss (CR) seems to degrade performance in the ablation experiments. Why are the authors still using it?
+1. What is the point of the MLM loss? The authors are already initializing the text encoder with BERT parameters. They don't show an independent ablation for MLM. Probably, they want to learn the new data distribution of image narrations? What if we remove MLM and ITC from the final model?
+6. They don't define MUC, B^3 and CEAF anywhere in the paper. 
+4. The authors only conduct experiments with 20% labeled samples and get a score of 60.04 CoNLL F1 (Table 3) . This is almost equivalent to their final score of 61.79 (Table 1). Considering, the F1 for text-only model is 50.67 (Table 1), are we sure that the gain of almost 10 F1 is coming from labeled data (could it be coming from unlabeled data instead and labeled data is useless)? If my suspicion is correct, their assertion that they learnt a considerable amount from very few labeled data is wrong. Why did they not test with 0 labeled data? Similarly, what is the effect of labeled and unlabeled data separately on narrative grounding?
+5. What is the motivation behind the order of ablations? Why was BBR ablated before GD? Why were MLM and ITC not separately ablated? Why PCR before PGD? I think the ablations need more principled experiments.
+8. What is a singleton (in section 5.1)?
+9. There is no study provided on the mention-mention similarity threshold used to calculate pseudo-positives (U1).
 
 # Team B
 
