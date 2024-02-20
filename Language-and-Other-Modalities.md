@@ -74,7 +74,7 @@ Justification: (Brief justification of the choice).
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 
-7. How are mentions found? Not "mentioned" anywhere.
+1. How are mentions found? Not "mentioned" anywhere.
 2. Are the parameters of the text and visual encoders frozen or learned? I believe they are learned as they wouldn't need the ITC and MLM loss otherwise.
 3. The coreference loss (CR) seems to degrade performance in the ablation experiments. Why are the authors still using it?
 1. What is the point of the MLM loss? The authors are already initializing the text encoder with BERT parameters. They don't show an independent ablation for MLM. Probably, they want to learn the new data distribution of image narrations? What if we remove MLM and ITC from the final model?
