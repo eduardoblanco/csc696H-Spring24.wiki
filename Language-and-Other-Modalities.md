@@ -85,9 +85,66 @@ Justification: (Brief justification of the choice).
 ## Summarizer
 (Devesh Sawant, by Tuesday)
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+* Introduction 
 
+   * Authors intend to solve the question of generating a comprehensive summary of the image covering all the information from individual captions covering different viewpoints of that image. 
 
+   * Existing work generate single viewpoint summaries that contain a subset of the relevant information, but not all. 
+
+   * Propose a human expert consider a set of captions and generate new captions that utilize all the relevant info while filtering incorrect information. 
+
+   * Use off the shelf VLMs for the sample captions along with LLMs to generate the 'multi view' captions. 
+
+* Related  
+   * Previous work on image captioning models covers a variety of approaches ranging from trying to improve the diversity of output captions, create dense caption including the full description etc 
+
+   * One work closest to the approach of the paper leverages a CLIP model to extract key tags from the image and uses GPT-3 to generate captions. 
+
+   * This work in comparison  generates a single caption integrating captions from multiple sampled viewpoints using temperature sampling from a base image captioning model.
+
+* Methods 
+
+   * Introduce IC3 - "Image  captioning by Committee Consensus". Use a standard captioning  model and then use a LLM to summarize into a single summary caption. 
+
+   * Image captioning model – M, Image – I. Generates a set of tokens together called caption C.  
+
+   * Traditional models used maximum likelihood estimation computed using beam search. However, beam search can generate bland, repetitive captions. 
+   * Instead they use temperature sampling, where top k captions are chosen with highest likelihood. A temperature parameter is used to modulate the distance between the samples and the reference distribution. 
+   * This caption set is summarized using a summarization model that does not see the image. A LLM is used with zero shot summarization.
+   * Two  high quality image captioning image datasets used are OFA and BLIP which are fine tune for captioning on the MS COCO dataset. 
+   * Prompt selection: A  prompt encouraging the model to summarize as much information present in the input captions comprehensively and convey uncertainty in case scene is unclear.
+      - Used "This is a hard problem" to improve performance by a little. 
+      - Use phrases like "possibly incorrect" when uncertain. 
+
+* Evaluation
+   *Used two novel measures of caption quality as existing n gram matching scores do poorly (multiple references with respect to a caption will have lower overlap taken pairwise even though caption is a summary of the references) 
+   * CLIP recall – compute the clip score (cosine similarity between image and caption embedding)  for the image and each generated caption and then rank the correct one of these. Then the mean reciprocal rank is computed – sum of inverse of rank of all queries (separate generated sets of caption in this case) 
+
+   * Content coverage: measures total information provided by all the references in the summarized caption.  
+      * One counts nouns/verbs in each caption from any reference caption and averages them over the set of verbs and nouns. 
+      * One is fuzzy (uses threshold) 
+   * Human evaluation -  
+      * Helpfulness – how helpful is the image to someone who hasn't seen the image 
+      * Correctness – how factual is the caption in describing the image 
+   * Reference baseline – summarize human annotated references and evaluate these metrics on them. 
+
+* Results: 
+   * Two experiments were performed – head to head experiments and mean opinion score (https://en.wikipedia.org/wiki/Mean_opinion_score).  baselines are OFA,BLIP and reference. 
+   * IC-3 augmented models outperform baselines on the MS-COCO  dataset in head to head human evaluation and mean opinion score in helpfulness. Performance improvements with regards to correctness is potentially insignificant. 
+   * MRR- mean reciprocal recall  ,Hard MRR split – 200 challenging images for CLIP recall. 
+   * Also evaluated on a Hard MRR split (COCO) which showed IC3 outperforms OFA /BLIP baselines 
+   * On Hard MRR split (OFA and BLIP), IC3 outperform OFA and references on both helpfulness and correctness. However, still struggle with BLIP. IC3 manages noise better but still not completely. 
+   * Automated evaluations on MS-COCO and Flickr-30. 
+      * IC3 outperforms all baselines including human reference baseline on CLIP recall and content coverage (exact/fuzzy match). 
+      * On content coverage, IC3 prioritizes noun recall over verb. 
+
+* Limitations
+   * Captions can produce hallucinations induced by the base model. Inconsistent information among captions, and uncertainty between one object interpreted as multiple objects. 
+   * Captions depending on the context the image (like alt text)  seems to be hard to generate even though IC3 should be able to include the context and be controllable.  
+   * Evaluations/ experiments incur large costs if closed source LLMs like GPT-3 are used.
+* Conclusions
+   * IC3 is a novel method to generate a single caption by integrating multiple candidate captions from a distribution. It summarizes a lot of information while also increasing detail of the descriptions.   It is also simple to implement and relatively cost effective. 
+   
 ## Scribe
 (Elliot Justice, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
