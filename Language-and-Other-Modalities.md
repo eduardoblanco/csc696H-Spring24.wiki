@@ -111,7 +111,7 @@ Justification: (Brief justification of the choice).
    * Traditional models used maximum likelihood estimation computed using beam search. However, beam search can generate bland, repetitive captions. 
    * Instead they use temperature sampling, where top k captions are chosen with highest likelihood. A temperature parameter is used to modulate the distance between the samples and the reference distribution. 
    * This caption set is summarized using a summarization model that does not see the image. A LLM is used with zero shot summarization.
-   * Two  high quality image captioning image datasets used are OFA and BLIP which are fine tune for captioning on the MS COCO dataset. 
+   * Two  high quality image captioning image datasets used are OFA and BLIP which are fine tuned for captioning on the MS COCO dataset. 
    * Prompt selection: A  prompt encouraging the model to summarize as much information present in the input captions comprehensively and convey uncertainty in case scene is unclear.
       - Used "This is a hard problem" to improve performance by a little. 
       - Use phrases like "possibly incorrect" when uncertain. 
@@ -120,8 +120,8 @@ Justification: (Brief justification of the choice).
    *Used two novel measures of caption quality as existing n gram matching scores do poorly (multiple references with respect to a caption will have lower overlap taken pairwise even though caption is a summary of the references) 
    * CLIP recall – compute the clip score (cosine similarity between image and caption embedding)  for the image and each generated caption and then rank the correct one of these. Then the mean reciprocal rank is computed – sum of inverse of rank of all queries (separate generated sets of caption in this case) 
    * Content coverage: measures total information provided by all the references in the summarized caption.  
-      * One counts nouns/verbs in each caption from any reference caption and averages them over the set of verbs and nouns. 
-      * One is fuzzy (uses threshold) 
+      * One counts exact nouns/verbs in each caption from any reference caption and averages them over the set of verbs and nouns. 
+      * Other one is fuzzy (uses threshold) 
    * Human evaluation -  
       * Helpfulness – how helpful is the image to someone who hasn't seen the image 
       * Correctness – how factual is the caption in describing the image 
@@ -130,11 +130,11 @@ Justification: (Brief justification of the choice).
 * Results: 
    * Two experiments were performed – head to head experiments and mean opinion score (https://en.wikipedia.org/wiki/Mean_opinion_score).  baselines are OFA,BLIP and reference. 
    * IC-3 augmented models outperform baselines on the MS-COCO  dataset in head to head human evaluation and mean opinion score in helpfulness. Performance improvements with regards to correctness is potentially insignificant. 
-   * MRR- mean reciprocal recall  ,Hard MRR split – 200 challenging images for CLIP recall. 
-   * Also evaluated on a Hard MRR split (COCO) which showed IC3 outperforms OFA /BLIP baselines 
+   * _MRR_- mean reciprocal recall, _Hard MRR split_ – 200 challenging images for CLIP recall. 
+   * Also evaluated on a _Hard MRR split_ (COCO) which showed IC3 outperforms OFA /BLIP baselines 
    * On Hard MRR split (OFA and BLIP), IC3 outperform OFA and references on both helpfulness and correctness. However, still struggle with BLIP. IC3 manages noise better but still not completely. 
    * Automated evaluations on MS-COCO and Flickr-30. 
-      * IC3 outperforms all baselines including human reference baseline on CLIP recall and content coverage (exact/fuzzy match). 
+      * IC3 outperforms all baselines including human reference baseline on **CLIP recall** and **content coverage** (exact/fuzzy match). 
       * On content coverage, IC3 prioritizes noun recall over verb. 
 
 * Limitations
@@ -210,7 +210,7 @@ discussion
 (Sarah Song, by Thursday before class)
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
-
+1. The paper uses mean reciprocal recall to measure how much actual information from the captions are recorded. Is this the right/appropriate measure? which other measures can we think of that reflect well on the goals of the task?
 
 ### Additional papers on the topic
 
