@@ -147,8 +147,59 @@ Justification: (Brief justification of the choice).
 ## Scribe
 (Elliot Justice, discussion from Tuesday by Wednesday, discussion from Thursday by Friday)
 
-### Minutes from Tuesday, 01/16/2024
-(Minutes of the discussion from Tuesday)
+### Minutes from Tuesday, 02/20/2024
+Defined Co-reference and identified challenges with having languages models resolve correct targets
+
+Grounding: identifying which part of an image region is referred to within a textual description
+
+issues from prior work
+- other teams were using only overly simplistic samples/data sets
+- rule models from prior works fail on complex tasks
+- use of pre-trained object detectors (which paper under discussion also used)
+
+semi-supervised vs weakly-supervised - small amounts of labeled data and large amounts of unlabeled data used during training  
+
+
+complaint: task specific loss not preferred over a generic loss
+	"only real contribution here is the losses, everything else is boilerplate"
+
+debate: answer questions about features and text or to solve coreference problems?
+	unclear resolution, discussion trended towards preferring answering QA over just standalone co-reference resolution
+
+using synonyms to cause perturbations to preserve annotation consistency
+
+task overview: find image reasons for a text using fancy formula for co-reference scoring
+Question: is the dimensions/input is the narrative or with the narrative with mentions already identified
+(latter is easier since it avoids compounding errors) 
+
+common for researchers to focus nouns/noun phrases/pronouns and nothing else due to difficulty of coreference annotation 
+
+
+architecture setup
+- object detector isolates different regions
+- take encoding from image analysis and encodings from text/narrative then pass it all to a single model without modifications
+- use of many different loss functions: cross entropy,  co-reference loss, grounding loss, bounding box regression, marginal loss, pseudo grounding loss, image-text contrastive loss 
+
+experiments + results
+- 1k labeled 50k pseudo labeled, focused on nouns/pronouns for accuracy metrics
+- complaint about table one for including models that were never trained on co-reference modeling just to say "ours does better"
+- 6% improvement over works not set up for this task
+- pronoun co-reference harder than noun co-reference 
+- model training performance not gated by lack of labeled samples, and does better with more unlabeled samples
+- observation: is labeled data even necessary for this task?
+- lack of learning curve graph annoying
+- observation: ablation study results are inadequate, don't cover all combinations and don't analyze losses individually
+
+
+
+discussion
+- are the parameters of the text and visual encoders frozen (i.e pretrained) or learned for the task
+    - suspect they are learned for the task due to architecture discussion on the use of losses mentioned in the architecture section 
+- why is masked language modeling (MLM) even present in the paper under discussion since BERT is trained with MLM	
+    - inconclusive 
+- why not use co-reference loss for pseudo label ?
+    - avoid overfitting since grounding score was above a certain threshold
+
 
 
 ### Minutes from Thursday, 01/18.2024
