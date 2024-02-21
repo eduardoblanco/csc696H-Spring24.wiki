@@ -211,6 +211,13 @@ discussion
 
 (List of questions to be discussed about the paper. The Discussion Lead can also upload materials to be used (e.g., slides))
 1. The paper uses mean reciprocal recall to measure how much actual information from the captions are recorded. Is this the right/appropriate measure? which other measures can we think of that reflect well on the goals of the task?
+2. How is encouraging uncertainty helpful? Can we exclude those uncertain parts when generating the summary?
+3. Is the use of capitalization something only effective in GPT-3?
+4. Where do the human reference captions come from? Are there only one reference caption per image?
+5. For head-to-head evaluation, how are the two captions of the same image selected? What is the benefit of this over context-free evaluation? 
+6. Image captioning models BLIP and OFA are fine-tuned on the MS-COCO dataset. Is there a reason why they show lower performance on the MS-COCO test dataset than Flickr when evaluation with CLIP Recall?
+7. Can the noisy caption sampling method benefit Tuesday's paper task on coreference resolution in image narrations? 
+
 
 ### Additional papers on the topic
 
