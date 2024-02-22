@@ -66,7 +66,7 @@ Justification: (Brief justification of the choice).
 ## Presenter
 (Reza (Rey) Sanayei by Tuesday before class)
 
-(Materials to be used in the presentation, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]]. The materials could be slides, annotated paper, etc.)
+Here is the [annotated paper](https://github.com/eduardoblanco/csc696H-Spring24/files/14378529/2023.emnlp-main.682.pdf) used to present.
 
 
 ## Discussion Lead
