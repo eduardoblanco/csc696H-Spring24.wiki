@@ -130,7 +130,7 @@ Justification: (Brief justification of the choice).
 * Results: 
    * Two experiments were performed – head to head experiments and mean opinion score (https://en.wikipedia.org/wiki/Mean_opinion_score).  baselines are OFA,BLIP and reference. 
    * IC-3 augmented models outperform baselines on the MS-COCO  dataset in head to head human evaluation and mean opinion score in helpfulness. Performance improvements with regards to correctness is potentially insignificant. 
-   * _MRR_- mean reciprocal recall, _Hard MRR split_ – 200 challenging images for CLIP recall. 
+   * _MRR_- mean reciprocal recall, _Hard MRR split_ – 200 challenging images for CLIP recall that they chose by picking the 200 examples that had the worst MRR evaluated on the baseline. 
    * Also evaluated on a _Hard MRR split_ (COCO) which showed IC3 outperforms OFA /BLIP baselines 
    * On Hard MRR split (OFA and BLIP), IC3 outperform OFA and references on both helpfulness and correctness. However, still struggle with BLIP. IC3 manages noise better but still not completely. 
    * Automated evaluations on MS-COCO and Flickr-30. 
@@ -217,6 +217,10 @@ discussion
 5. For head-to-head evaluation, how are the two captions of the same image selected? What is the benefit of this over context-free evaluation? 
 6. Image captioning models BLIP and OFA are fine-tuned on the MS-COCO dataset. Is there a reason why they show lower performance on the MS-COCO test dataset than Flickr when evaluation with CLIP Recall?
 7. Can the noisy caption sampling method benefit Tuesday's paper task on coreference resolution in image narrations? 
+8. One of the limitations is the lack of controllability with respect to the summarized caption - generating different captions depending on the context of the image. They claim that when asked for details that differ significantly from the reference dataset, the model struggles (in Appendix I.2). Does the reasoning make sense with respect to the example?  What possible approaches can be applied to improve the performance?
+9. For evaluating how the model performs on hard captions, they pick a set of 200 samples that the baseline performs the worst on in MRR(recall) with captions generated using beam search. Why did the author pick beam search? would something like top k sampling give more 'useful' splits? Would the IC3 perform well in that case?
+10. The grounding component in the model of Tuesdays paper could possibly help the summarizer to select the appropriate entity in case of disagreement between captions. Are there any benefits or  drawbacks in the concept? What type of disagreement would this not help with?
+
 
 
 ### Additional papers on the topic
