@@ -203,7 +203,41 @@ discussion
 
 
 ### Minutes from Thursday, 01/18.2024
-(Minutes of the discussion from Thursday)
+
+generate a single caption from multiple sources
+offset previous work that only used a single source
+caption NN + LLM take an image generate a caption, produce different summaries, combine into final summary
+"summary of summaries"
+
+why important? single source models may not capture all useful/important details of the image
+dubious: authors claim their captions are semantically complete, but this is not realistic or provable
+
+models and prompts
+- GPT-3 for summarization with zero shot prompting
+- "student trains the teacher" approach 
+- temperature based sampling  used to diversify generated summaries
+
+complaint: unable to verify how often the captions used were just re-hashings of each other and not really diverse
+
+evaluation
+- authors don't do a through evaluation of the caption quality prior to the consensus model
+- evaluation done via human assessment and CLIP-recall
+- don't use n-gram matching since generated text has no overlap with gold-standard
+- overlap of nouns/verbs and word embedding distance to assess how well new caption captures details
+- humans separately evaluated helpfulness of caption and the correctness of the generated caption to the gold standard
+
+correctness vs helpfulness, off-and on debate about which is better, overall stance seems to lead towards correctfullness being preferred
+
+discussion/questions
+- can the sampling method in the Thursday paper benefit the results/methods of the Tuesday paper?
+    - possibly, but needs to use pronouns over nouns for some reason?
+
+
+
+Project comments
+- "how do you tell the caption is good or not before you implement it" since simplistic metrics (precision, recall, accuracy) don't apply well to generative text problems
+- suggested alternative approach , slice the image into blocks and summarize each block individually instead of generating multiple captions over the same image
+
 
 
 ## Discussion Lead
