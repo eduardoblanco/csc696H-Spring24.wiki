@@ -6,5 +6,5 @@
 | 4 |  | 
 | 5 |  | 
 | 6 | Sarah Song | 
-| 7 | Saiful Islam Salim, Urvika, Vovwe |
+| 7 | Saiful, Urvika, Vovwe |
 | 8 | Jacob and Bhavya |
