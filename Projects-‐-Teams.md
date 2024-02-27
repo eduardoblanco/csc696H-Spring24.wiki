@@ -3,8 +3,8 @@
 | 1 |  | 
 | 2 |  | 
 | 3 |  | 
-| 4 |Elliot, Devesh  | 
-| 5 |  | 
+| 4 | | 
+| 5 |Elliot, Devesh   | 
 | 6 | Sarah Song | 
 | 7 | Saiful, Urvika, Vovwe |
 | 8 | Jacob and Bhavya |
