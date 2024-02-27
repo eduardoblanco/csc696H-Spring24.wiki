@@ -60,7 +60,20 @@ Justification: (Brief justification of the choice).
 ## Summarizer
 (MohammadHossein Rezaei, by the Thursday before)
 
-(Summary of the paper, see [[Teams and Role Assignments|Paper-Discussion-‐-Roles]])
+### Proposed Method
+* Vision-Language Framework: Integrates visual and textual data for MCR, leveraging a semi-supervised learning approach to improve mention grounding and disambiguation.
+* Semi-Supervised Learning: Combines a small set of annotated data with a larger set of unannotated data, enhancing the model's ability to learn from complex multimodal contexts.
+* Task-Specific Losses: Introduces novel loss functions tailored to the unique challenges of MCR, focusing on improving the precision of coreference chains and the accuracy of visual grounding.
+
+### Experiments and Evaluation
+* Dataset and Metrics: Utilizes the Coreferenced Image Narratives (CIN) dataset, employing comprehensive metrics to evaluate the performance of coreference resolution and mention grounding.
+* Baseline Comparisons: Benchmarks against existing models and approaches, demonstrating significant improvements in accuracy and efficiency.
+* Qualitative Analysis: Presents detailed case studies to illustrate the model's effectiveness in challenging scenarios, highlighting its ability to resolve ambiguous references and accurately link textual mentions to visual entities.
+
+### Discussion and Future Work
+* Insights and Implications: Discusses the implications of the findings for the field of multimodal coreference resolution, emphasizing the potential for semi-supervised learning in advancing MCR research.
+* Limitations and Challenges: Acknowledges current limitations, including the dependency on high-quality visual data and the need for further refinement of task-specific losses.
+* Future Directions: Exploring more diverse datasets, refining the learning framework, and extending the model to other languages and modalities.
 
 
 ## Presenter
