@@ -1,10 +1,7 @@
 | Project | Students | Topic |
 | --- | --- | --- |
-| 1 |  | 
-| 2 |  | 
-| 3 |  | 
-| 4 | Mayank Singh | 
-| 5 |Elliot, Devesh   | 
-| 6 | Sarah Song | 
-| 7 | Saiful, Urvika, Vovwe |
-| 8 | Jacob and Bhavya |
+| 1 | Mayank Singh | 
+| 2 |Elliot, Devesh   | 
+| 3 | Sarah Song | 
+| 4 | Saiful, Urvika, Vovwe |
+| 5 | Jacob and Bhavya |
