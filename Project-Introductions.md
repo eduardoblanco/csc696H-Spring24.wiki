@@ -4,5 +4,5 @@
 | 2 | [File(s)](https://docs.google.com/presentation/d/1csWyJMhS9Uo_-SCERqIVc5be_-61tuaS/edit#slide=id.p1) |
 | 3 | [File(s)](https://docs.google.com/presentation/d/1nJ0itXYqMH6XlEb5eOzh80hn40owD1jTHB1dFWmHv4A/edit?usp=sharing) |
 | 4 | [LLM Prompt Recovery](https://github.com/eduardoblanco/csc696H-Spring24/files/14706876/LLM.Prompt.Recovery.pptx)
-| 5 | File(s) |
+| 5 | [Beating (QA)^2.pdf](https://github.com/eduardoblanco/csc696H-Spring24/files/14763904/Beating.QA.2.pdf)|
 
