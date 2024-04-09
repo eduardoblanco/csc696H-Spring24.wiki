@@ -14,4 +14,4 @@
 |    | Th 4/18 | Project Presentations, Follow-ups | Project 2 and Project 5 |
 | 14 | Tu 4/23 | Project Discussions | Project 1 and Project 2 |
 |    | Th 4/25 | Project Discussions | Project 3 and Project 4 |
-| 15 | Tu 4/30 | Project Discussions | Project 5 (and discussion of all projects |
+| 15 | Tu 4/30 | Project Discussions | Project 5 (and discussion of all projects) |
